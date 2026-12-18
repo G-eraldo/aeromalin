@@ -33,8 +33,7 @@ export interface OfficialParking {
   day1: number
   days2: number
   extraDay3to7: number
-  days8: number
-  extraDayAfter8: number
+  days14: number
   notes?: string
   isLivePrice: boolean
   verifiedAt: string
@@ -88,6 +87,8 @@ export interface AirportData {
   lastVerified: string
   shuttles: ShuttleOption[]
   officialParkings: OfficialParking[]
+  /** Prix de réservation relevés sur le site officiel pour 7 jours (midi à midi). */
+  officialWeekQuotes: { verifiedAt: string; quotes: { period: string; p4: number; p3: number }[] }
   privateParkingEstimate: PrivateParkingEstimate
   privateTransfers: PrivateTransfer[]
   /** Partenaire d'indemnisation des vols ; absent = encart AirHelp masqué. */

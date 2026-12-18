@@ -10,8 +10,8 @@ import {
 
 const bva = useBeauvaisData()
 const verifiedFr = formatDateFr(bva.lastVerified)
-const p3 = bva.officialParkings.find((p) => p.id === 'p3')!
 const p4 = bva.officialParkings.find((p) => p.id === 'p4')!
+const p3 = bva.officialParkings.find((p) => p.id === 'p3')!
 const a01 = bva.shuttles.find((s) => s.id === 'aerobus-a01')!
 const a04 = bva.shuttles.find((s) => s.id === 'aerobus-a04')!
 
@@ -36,7 +36,7 @@ const verdictPoints = [
   {
     label: 'Accès sans attente',
     value: 'P3 (< 4 min) ou P4 (10 min)',
-    detail: `À pied, sans dépendre d’une navette. P4 réf. : ${formatEur(calculateOfficialParkingPrice(p4, 7))}/7j ; P3 : ${formatEur(calculateOfficialParkingPrice(p3, 7))}/7j.`,
+    detail: `À pied, sans dépendre d’une navette. P4 en ligne : ${formatEur(calculateOfficialParkingPrice(p4, 7))}/7j ; P3 : ${formatEur(calculateOfficialParkingPrice(p3, 7))}/7j.`,
     badge: 'Autonomie',
     highlight: true
   },
@@ -177,7 +177,7 @@ const faqItems: FaqItem[] = [
             </p>
             <ul class="mt-3 space-y-1.5 text-xs text-muted">
               <li>• <strong>Officiel P3 :</strong> moins de 4 min à pied du T2 ({{ formatEur(calculateOfficialParkingPrice(p3, 7)) }} / 7 j).</li>
-              <li>• <strong>Officiel P4 :</strong> 10 min à pied, réservation en ligne obligatoire ({{ formatEur(calculateOfficialParkingPrice(p4, 7)) }} / 7 j réf.).</li>
+              <li>• <strong>Officiel P4 :</strong> 10 min à pied, réservation en ligne obligatoire ({{ formatEur(calculateOfficialParkingPrice(p4, 7)) }} en général / 7 j).</li>
               <li>• <strong>Parking privé 24/24 :</strong> confirmer la navette nocturne et l’absence de supplément de nuit (<span class="font-semibold text-foreground">À vérifier</span>).</li>
             </ul>
           </div>

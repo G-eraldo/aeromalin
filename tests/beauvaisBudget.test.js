@@ -45,5 +45,5 @@ test('Le budget du groupe compare toujours la meilleure voiture à l’Aérobus'
   assert.equal(six.choices[1].id, 'official_p3')
   assert.match(six.verdict, /56,10 € de moins que l’Aérobus/)
   const parking = simulate({ adults: 5, carMode: 'parking_only' })
-  assert.equal(parking.verdict, 'Parking privé · 41 € de moins que le parking P3 · Aérobus hors classement')
+  assert.equal(parking.verdict, 'Parking privé · 35 € de moins que le parking P3 · Aérobus hors classement')
 })

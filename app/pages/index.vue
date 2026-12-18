@@ -8,8 +8,9 @@ const line = id => airport.shuttles.find(item => item.id === id)
 const [a01, a04, flibco] = ['aerobus-a01', 'aerobus-a04', 'flibco-paris'].map(line)
 const parkingPrices = [
   ['Parking privé avec navette', '≈ ' + formatEur(calculatePrivateParkingEstimate(airport.privateParkingEstimate, 7))],
-  ['P4, barème de référence', formatEur(calculateOfficialParkingPrice(lot('p4'), 7))],
-  ['P3, tarif officiel', formatEur(calculateOfficialParkingPrice(lot('p3'), 7))]
+  ['P4, en ligne', formatEur(calculateOfficialParkingPrice(lot('p4'), 7))],
+  ['P3, en ligne', formatEur(calculateOfficialParkingPrice(lot('p3'), 7))],
+  ['P1 / P2, en ligne', formatEur(calculateOfficialParkingPrice(lot('p1-p2'), 7))]
 ]
 const shuttlePrices = [
   ['Aérobus A04, La Villette', formatEur(a04.adultReturn) + ' A/R'],
@@ -45,7 +46,7 @@ useAeroSeo({
         </p>
         <NuxtLink class="am-link col-span-2 sm:col-span-1" to="/paris-beauvais">Voir le comparatif →</NuxtLink>
         <p class="col-span-full text-xs text-muted">
-          {{ result.group }} · {{ result.scope }} · {{ result.car.estimate ? 'Parking privé estimé.' : result.car.privateLot ? 'Devis personnalisé.' : 'Tarif P3 sur place.' }}
+          {{ result.group }} · {{ result.scope }} · {{ result.car.estimate ? 'Parking privé estimé.' : result.car.privateLot ? 'Devis personnalisé.' : 'Tarif officiel du P3.' }}
           {{ result.shuttleScopeNote }}
         </p>
       </div>

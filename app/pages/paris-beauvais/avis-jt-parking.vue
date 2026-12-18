@@ -79,7 +79,7 @@ const faqItems: FaqItem[] = [
   {
     question: 'Quelle est la meilleure alternative officielle si je ne veux pas de navette ?',
     answer:
-      'Le parking officiel P4 (10 min à pied du T2, 78,50 € en barème de référence pour 7 jours, réservation en ligne obligatoire) et le P3 (moins de 4 min à pied, 111 € pour 7 jours) permettent de garder vos clés et de rejoindre le terminal à pied.'
+      'Le parking officiel P4 (10 min à pied du T2, 105 € en général pour 7 jours, réservation en ligne obligatoire) et le P3 (moins de 4 min à pied, 105 € en ligne pour 7 jours) permettent de garder vos clés et de rejoindre le terminal à pied.'
   }
 ]
 </script>
@@ -197,7 +197,7 @@ const faqItems: FaqItem[] = [
         </div>
 
         <div class="rounded-2xl border border-border bg-background p-4">
-          <p class="text-xs font-semibold uppercase text-primary">Officiel P4 (réf.)</p>
+          <p class="text-xs font-semibold uppercase text-primary">Officiel P4 (en ligne)</p>
           <p class="mt-1 text-2xl font-extrabold text-foreground">
             {{ formatEur(calculateOfficialParkingPrice(p4, 7)) }}
           </p>

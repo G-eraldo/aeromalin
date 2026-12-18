@@ -34,7 +34,7 @@ const verdictPoints = [
   {
     label: 'Parkings officiels P1–P4',
     value: 'Clés conservées 100 %',
-    detail: `Vous garez votre véhicule et gardez vos clés. P4 réf. : ${formatEur(calculateOfficialParkingPrice(p4, 7))} / 7 j.`,
+    detail: `Vous garez votre véhicule et gardez vos clés. P4 en ligne : ${formatEur(calculateOfficialParkingPrice(p4, 7))} / 7 j.`,
     badge: 'Garanti',
     highlight: true
   },
@@ -122,8 +122,8 @@ const faqItems: FaqItem[] = [
               sur l’enceinte de l’aéroport, fermez votre voiture et rejoignez votre terminal à pied.
             </p>
             <ul class="mt-3 space-y-1.5 text-xs text-muted">
-              <li>• <strong>P4 (référence)</strong> : {{ formatEur(calculateOfficialParkingPrice(p4, 7)) }} pour 7 j (10 min à pied, en ligne).</li>
-              <li>• <strong>P3 (publié)</strong> : {{ formatEur(calculateOfficialParkingPrice(p3, 7)) }} pour 7 j (moins de 4 min à pied).</li>
+              <li>• <strong>P4 (en ligne)</strong> : {{ formatEur(calculateOfficialParkingPrice(p4, 7)) }} en général pour 7 j (10 min à pied).</li>
+              <li>• <strong>P3 (en ligne)</strong> : {{ formatEur(calculateOfficialParkingPrice(p3, 7)) }} pour 7 j (moins de 4 min à pied).</li>
             </ul>
           </div>
           <div class="mt-4 pt-3 border-t border-border">

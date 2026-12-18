@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { EDITORIAL_YEAR } from '~/config/site'
-import { calculatePrivateParkingEstimate, compareAirportOptions, formatDateFr, formatEur } from '~/utils/calculator'
+import { calculateOfficialParkingPrice, calculatePrivateParkingEstimate, compareAirportOptions, formatDateFr, formatEur } from '~/utils/calculator'
 
 const bva = useBeauvaisData()
 const example = compareAirportOptions(bva, { adults: 4, children: 0, days: 7, carMode: 'thermal' })
 const bus = example.options.find((option) => option.id === 'aerobus')!
 const car = example.options.find((option) => option.id === 'private_parking')!
+const p4 = bva.officialParkings.find((p) => p.id === 'p4')!
 const verifiedFr = formatDateFr(bva.lastVerified)
 
 useAeroSeo({
@@ -94,12 +95,9 @@ const breadcrumbs = [
               calcul retient la ligne la moins chère.
             </li>
             <li>
-              <strong>Parking officiel P3</strong> : 27,50 € (1 j), 46 € (2 j), +13 €/j du 3e au 7e j,
-              126 € (8 j), puis +11 €/j au-delà.
-            </li>
-            <li>
-              <strong>Parking officiel P4 (référence)</strong> : 15 € (1 j), 28,50 € (2 j), +10 €/j du
-              3e au 7e j, 80 € (8 j), puis +5 €/j au-delà. Tarif variable en ligne selon les dates.
+              <strong>Parkings officiels P3 et P4, en ligne</strong> : {{ formatEur(p4.day1) }} (1 j), {{ formatEur(p4.days2) }} (2 j),
+              puis +{{ formatEur(p4.extraDay3to7) }}/j jusqu’à {{ formatEur(calculateOfficialParkingPrice(p4, 7)) }} pour 7 jours ; {{ formatEur(p4.days14) }} pour 14 jours.
+              Prix de base relevés le {{ formatDateFr(p4.verifiedAt) }}, variables selon les dates ; entre 7 et 14 jours et au-delà, estimation.
             </li>
           </ul>
         </div>
