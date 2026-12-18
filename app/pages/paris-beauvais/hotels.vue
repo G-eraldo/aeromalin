@@ -27,7 +27,7 @@ const { result, days } = useBeauvaisBudget()
         <p>{{ hotel.access }}</p>
         <p class="my-3">{{ hotel.parking }}</p>
         <div class="mt-auto">
-          <AffiliateCTA affiliate-key="booking-bva" placement="bva_hotels" full-width />
+          <AffiliateCTA affiliate-key="booking-bva" placement="bva_hotels" label="Voir les hôtels sur Booking.com" full-width />
         </div>
       </article>
     </div>
@@ -45,19 +45,17 @@ const { result, days } = useBeauvaisBudget()
         </div>
       </div>
       <p class="mb-4 text-sm text-muted">Exemples pour une chambre double au tarif de départ, hors taxe de séjour, repas et trajet en voiture. Tarifs hôteliers consultés le {{ formatDateLongFr(hotels.verifiedAt) }}. Vérifiez le tarif de votre nuit et l’heure d’arrivée possible avant de réserver.</p>
-      <AffiliateCTA affiliate-key="booking-bva" placement="bva_hotels" />
+      <AffiliateCTA affiliate-key="booking-bva" placement="bva_hotels" label="Voir les hôtels sur Booking.com" />
       <div class="mt-4"><AffiliateDisclosure /></div>
     </section>
     <NuxtLink class="am-link" to="/paris-beauvais/vol-matinal">Préparer un départ à 4 h →</NuxtLink>
     <NuxtLink class="am-link mt-3 block" to="/paris-beauvais/parking#calculateur">Comparer les parkings avec votre devis →</NuxtLink>
-    <aside class="mt-6 text-sm text-muted">
-      <strong>Sources</strong>
-      <p v-for="hotel in hotels.items" :key="hotel.code" class="mt-1">
-        {{ hotel.name }} ·
-        <a class="am-link" :href="'https://all.accor.com/hotel/' + hotel.code + '/index.fr.shtml'">Accor</a> ·
-        <a class="am-link" :href="'https://www.visitbeauvais.fr/fiche/' + hotel.source + '/'">Office de tourisme</a>
-      </p>
-    </aside>
+    <p class="mt-6 text-sm text-muted">
+      <strong>Sources</strong> · Office de tourisme de Beauvais
+      <template v-for="hotel in hotels.items" :key="hotel.code">
+        · <a class="am-link" :href="'https://www.visitbeauvais.fr/fiche/' + hotel.source + '/'">{{ hotel.name }}</a>
+      </template>
+    </p>
     <SiloNavCard :current-path="path" />
   </div>
 </template>
