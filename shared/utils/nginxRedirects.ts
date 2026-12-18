@@ -1,10 +1,7 @@
-import { AFFILIATES, resolveAffiliateUrl, type AffiliateSlug } from '../data/affiliates.ts'
+import { affiliateRedirects } from './affiliateRoutes.js'
 
-export function buildNginxAffiliateRedirects(): string {
-  const slugs = Object.keys(AFFILIATES) as AffiliateSlug[]
-
-  const blocks = slugs.map((slug) => {
-    const targetUrl = resolveAffiliateUrl(slug)
+export function buildNginxAffiliateRedirects() {
+  const blocks = Array.from(affiliateRedirects(), ([slug, targetUrl]) => {
     const parsed = new URL(targetUrl)
 
     if (parsed.protocol !== 'https:' || /["\r\n$]/.test(targetUrl)) {
