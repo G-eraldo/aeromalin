@@ -41,19 +41,6 @@ export interface ComparisonOption {
   ctaLabel: string
 }
 
-export interface P4ReferenceInfo {
-  id: 'official_p4'
-  label: string
-  subtitle: string
-  onlineReferencePrice: number
-  carTripCost: number
-  isCheapest: false
-  excludedFromRanking: true
-  affiliateKey: AffiliateKey
-  ctaLabel: string
-  notes: string
-}
-
 export interface CalculatorComparison {
   normalizedInput: {
     adults: number
@@ -69,7 +56,6 @@ export interface CalculatorComparison {
   scopeSummary: string
   shuttleScopeNote: string
   options: ComparisonOption[]
-  p4Reference: P4ReferenceInfo
   cheapest: ComparisonOption
   secondBest: ComparisonOption | null
   savingsVsSecondBest: number
@@ -138,9 +124,6 @@ export function formatEur(amount: number): string {
   }).format(rounded)
 }
 
-/** Au-delà de 7 jours, seul le prix à 14 jours est relevé : les autres durées sont estimées. */
-export const isOfficialPriceEstimated = (days: number): boolean => days > 7 && days !== 14
-
 /** Prix de base en ligne d'un parking officiel, hors promotion. */
 export function calculateOfficialParkingPrice(
   parking: OfficialParking,
@@ -148,12 +131,8 @@ export function calculateOfficialParkingPrice(
 ): number {
   const d = clampInt(days, 1, 30)
   if (d === 1) return parking.day1
-
-  const week = parking.days2 + 5 * parking.extraDay3to7
   if (d <= 7) return parking.days2 + (d - 2) * parking.extraDay3to7
-
-  // shortcut: droite entre 7 et 14 jours, prolongée au-delà ; à remplacer si d'autres durées sont relevées
-  return Math.round(week + ((d - 7) * (parking.days14 - week)) / 7)
+  return parking.day8 + (d - 8) * parking.extraDayAfter8
 }
 
 /**
@@ -267,10 +246,9 @@ export function compareAirportOptions(
   }
 
   const [aerobus, ...otherAerobus] = aerobusLinesByPrice(airport, adults, children)
-  const p4 = airport.officialParkings.find((p) => p.id === 'p4')
   const p3 = airport.officialParkings.find((p) => p.id === 'p3')
 
-  if (!aerobus || !p4 || !p3) {
+  if (!aerobus || !p3) {
     throw new Error(`Données incomplètes pour l'aéroport ${airport.slug}`)
   }
 
@@ -278,7 +256,6 @@ export function compareAirportOptions(
   const comparableWithShuttle = input.carMode !== 'parking_only'
 
   const aerobusBase = calculateAerobusReturnPrice(aerobus, adults, children)
-  const p4Online = calculateOfficialParkingPrice(p4, days)
   const p3Base = calculateOfficialParkingPrice(p3, days)
 
   const shuttleScopeNote = [
@@ -311,16 +288,17 @@ export function compareAirportOptions(
     ctaLabel: 'Comparer les privés'
   }
 
+  // P3 et P4 partagent le même prix de base (vérifié par un test) : une seule ligne pour les deux
   const officialP3Opt: Omit<ComparisonOption, 'isCheapest' | 'diffFromCheapest'> = {
     id: 'official_p3',
-    label: 'Parking officiel P3',
-    subtitle: 'Moins de 4 min à pied du T2 • non couvert, sans navette',
+    label: 'Parking officiel P3 ou P4',
+    subtitle: 'Même prix de base • P3 à moins de 4 min du T2, P4 à 10 min',
     basePrice: p3Base,
     carTripCost,
     totalPrice: roundEur(p3Base + carTripCost),
     priceType: p3.priceType,
     badgeLabel: 'Prix de base en ligne',
-    isEstimated: isOfficialPriceEstimated(days),
+    isEstimated: false,
     excludedFromRanking: false,
     affiliateKey: 'official_bva_parking',
     ctaLabel: 'Voir le parking officiel'
@@ -372,20 +350,6 @@ export function compareAirportOptions(
   const cheapest = rankedOptions[0]!
   const secondBest = rankedOptions[1] ?? null
 
-  const p4Reference: P4ReferenceInfo = {
-    id: 'official_p4',
-    label: 'Parking officiel P4 (Longue durée)',
-    subtitle: '10 min à pied du T2 • non couvert, sans navette, en ligne uniquement',
-    onlineReferencePrice: p4Online,
-    carTripCost,
-    isCheapest: false,
-    excludedFromRanking: true,
-    affiliateKey: 'official_bva_parking',
-    ctaLabel: 'Vérifier sur le site officiel',
-    notes:
-      'Tarif réservable variable selon vos dates ; exclu du classement car il dépend de la réservation en ligne.'
-  }
-
   return {
     normalizedInput,
     carTripCost,
@@ -393,7 +357,6 @@ export function compareAirportOptions(
     scopeSummary,
     shuttleScopeNote,
     options,
-    p4Reference,
     cheapest,
     secondBest,
     savingsVsSecondBest: secondBest ? roundEur(secondBest.totalPrice - cheapest.totalPrice) : 0,

@@ -46,7 +46,7 @@ useAeroSeo({
         </p>
         <NuxtLink class="am-link col-span-2 sm:col-span-1" to="/paris-beauvais">Voir le comparatif →</NuxtLink>
         <p class="col-span-full text-xs text-muted">
-          {{ result.group }} · {{ result.scope }} · {{ result.car.estimate ? 'Parking privé estimé.' : result.car.privateLot ? 'Devis personnalisé.' : 'Tarif officiel du P3.' }}
+          {{ result.group }} · {{ result.scope }} · {{ result.car.estimate ? 'Parking privé estimé.' : result.car.privateLot ? 'Devis personnalisé.' : 'Tarif officiel des P3 et P4.' }}
           {{ result.shuttleScopeNote }}
         </p>
       </div>
@@ -112,7 +112,7 @@ useAeroSeo({
       <section class="mt-7 text-sm leading-relaxed text-muted">
         <h2 class="mb-1 text-lg font-bold text-foreground">Comment estimons-nous votre budget ?</h2>
         <p>Nous comparons les billets Aérobus aller-retour du groupe au coût du stationnement et du trajet en voiture, énergie et péage compris.
-          Le <NuxtLink class="am-link" to="/paris-beauvais/parking-p4">parking P4</NuxtLink> reste hors classement car son prix varie selon les dates.</p>
+          Les parkings officiels P3 et <NuxtLink class="am-link" to="/paris-beauvais/parking-p4">P4</NuxtLink> ont le même prix de base, variable selon les dates.</p>
         <p class="mt-1">Tarifs vérifiés le {{ result.lastVerifiedFr }} · <NuxtLink class="am-link" to="/a-propos">Découvrir notre méthode →</NuxtLink></p>
       </section>
     </div>

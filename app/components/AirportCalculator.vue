@@ -78,9 +78,9 @@ function normalize(event, field) {
       <p class="my-3 text-xs text-muted">{{ result.shuttleScopeNote }} Une voiture pour le groupe. Écarts estimés avant arrondi.</p>
       <p v-if="placement !== 'budget_dialog'" class="mb-3 text-xs text-muted">Certains liens sont affiliés, sans surcoût pour vous. <NuxtLink class="am-link" to="/a-propos">En savoir plus →</NuxtLink></p>
       <div class="rounded-xl bg-white p-3 text-sm">
-        <strong>P4 · Prix selon vos dates</strong>
-        <p class="my-2 text-xs text-muted">Hors classement. Comptez environ {{ formatEur(result.p4Reference.onlineReferencePrice) }} en ligne pour {{ days }} jour{{ days > 1 ? 's' : '' }}, hors trajet. Le prix exact dépend de vos dates.</p>
-        <AffiliateCTA affiliate-key="official_bva_parking" label="Vérifier le tarif P4" :placement="placement + '_official_p4'" variant="outline" size="sm" />
+        <strong>P3 et P4 · Prix selon vos dates</strong>
+        <p class="my-2 text-xs text-muted">Ils ont le même prix de base en ligne, mais l’un peut être moins cher que l’autre à vos dates.</p>
+        <AffiliateCTA affiliate-key="official_bva_parking" label="Vérifier les tarifs P3 et P4" :placement="placement + '_official_p4'" variant="outline" size="sm" />
       </div>
     </div>
   </div>

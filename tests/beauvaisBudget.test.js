@@ -36,7 +36,7 @@ test('Le devis remplace l’estimation et les égalités sont explicites', () =>
 test('Le hub compare le meilleur parking chiffré au bus, sauf en stationnement seul', () => {
   const short = simulate({ days: 1, adults: 4 })
   assert.equal(short.car.id, 'official_p3')
-  assert.match(short.verdict, /Voiture \+ parking P3/)
+  assert.match(short.verdict, /Voiture \+ parking P3 ou P4/)
   assert.match(simulate({ carMode: 'parking_only' }).verdict, /hors classement/)
 })
 
@@ -45,5 +45,5 @@ test('Le budget du groupe compare toujours la meilleure voiture à l’Aérobus'
   assert.equal(six.choices[1].id, 'official_p3')
   assert.match(six.verdict, /56,10 € de moins que l’Aérobus/)
   const parking = simulate({ adults: 5, carMode: 'parking_only' })
-  assert.equal(parking.verdict, 'Parking privé · 35 € de moins que le parking P3 · Aérobus hors classement')
+  assert.equal(parking.verdict, 'Parking privé · 35 € de moins que le parking P3 ou P4 · Aérobus hors classement')
 })

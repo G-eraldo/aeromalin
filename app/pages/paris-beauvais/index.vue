@@ -52,7 +52,7 @@ useAeroSeo({
               <AffiliateCTA affiliate-key="aerobus_official" placement="hub_aerobus" variant="outline" label="Aérobus" class="grow" />
               <AffiliateCTA affiliate-key="flibco-bva" placement="hub_flibco" variant="outline" :label="'Flibco, dès ' + formatEur(flibco.adultOneWayMin) + ' l’aller'" class="grow" />
             </div>
-            <AffiliateCTA v-else :affiliate-key="option.affiliateKey" placement="hub_parking" variant="outline" full-width :label="option.privateLot ? 'Voir les offres Looking4Parking' : 'Voir le parking P3'" />
+            <AffiliateCTA v-else :affiliate-key="option.affiliateKey" placement="hub_parking" variant="outline" full-width :label="option.privateLot ? 'Voir les offres Looking4Parking' : 'Voir les parkings P3 et P4'" />
             <NuxtLink class="am-link mt-4 block text-sm" :to="option.bus ? '/paris-beauvais/navette-paris' : '/paris-beauvais/parking'">
               {{ option.bus ? 'Comparer les navettes et les arrêts' : 'Comparer les parkings privés et officiels' }} →
             </NuxtLink>
@@ -62,7 +62,7 @@ useAeroSeo({
       <div class="am-strip" :class="{ 'bg-savings-50': result.comparableWithShuttle }">
         <div>
           <p class="font-bold" :class="result.comparableWithShuttle ? 'text-savings-dark' : 'text-primary'" aria-live="polite">{{ result.verdict }}</p>
-          <p class="mt-1 text-xs text-muted">Une voiture pour le groupe. <span v-if="result.comparableWithShuttle">Écart estimé avant arrondi.</span> P4 hors classement. {{ result.shuttleScopeNote }}</p>
+          <p class="mt-1 text-xs text-muted">Une voiture pour le groupe. <span v-if="result.comparableWithShuttle">Écart estimé avant arrondi.</span> {{ result.shuttleScopeNote }}</p>
         </div>
         <button class="am-link" @click="open = true">Détail du calcul →</button>
       </div>
