@@ -123,6 +123,17 @@ export const AFFILIATES = defineAffiliates({
     affiliateUrl: 'https://kiwitaxi.tpk.lv/RLzEiWq8',
     fallbackUrl: 'https://kiwitaxi.com/fr/france/paris-transfert-aeroport-beauvais'
   },
+  // Lien provisoire : à remplacer par celui au sous-ID aeromalin_bva_airhelp.
+  airhelp_bva: {
+    slug: 'airhelp_bva',
+    name: 'AirHelp',
+    network: 'travelpayouts',
+    category: 'compensation',
+    airport: 'BVA',
+    status: 'active',
+    affiliateUrl: 'https://airhelp.tpk.lv/oxaWNm1e',
+    fallbackUrl: 'https://www.airhelp.com/fr/'
+  },
   omio: {
     slug: 'omio',
     name: 'Omio',

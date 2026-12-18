@@ -14,6 +14,7 @@ const DEFAULT_PARTNER_LABELS: Record<AffiliateSlug, string> = {
   'welcome-pickups': 'Estimer un transfert privé Welcome Pickups',
   welcome_pickups_bva: 'Voir les tarifs',
   kiwitaxi_bva: 'Voir les tarifs',
+  airhelp_bva: 'Vérifier mon éligibilité',
   omio: 'Comparer les billets de train et bus sur Omio',
   'booking-bva': 'Voir les hôtels proches de Beauvais-Tillé',
   discovercars: 'Comparer les locations de voiture sur Discover Cars',

@@ -237,6 +237,8 @@ const faqItems: FaqItem[] = [
 
     <FaqAccordion title="Questions fréquentes — Parking officiel P4 Beauvais" :items="faqItems" />
 
+    <AirHelpNotice :airport="bva" placement="bva_p4_airhelp" />
+
     <SiloNavCard current-path="/paris-beauvais/parking-p4" />
   </div>
 </template>

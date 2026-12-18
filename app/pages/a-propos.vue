@@ -92,11 +92,13 @@ const breadcrumbs = [
           Aérobus officiel, TER SNCF) n’utilisent jamais l’attribut <code class="rounded bg-background px-1.5 py-0.5 text-xs text-foreground">sponsored</code>.
         </p>
         <p class="mt-2 text-sm leading-relaxed text-muted">
-          Les liens vers les services de transferts privés Welcome Pickups et Kiwitaxi passent par le
-          réseau d’affiliation Travelpayouts. Cette affiliation n’a aucun impact sur nos comparatifs.
+          Les liens vers les services de transferts privés (Welcome Pickups et Kiwitaxi) et
+          d’accompagnement aux demandes d’indemnisation des vols (AirHelp) passent par le réseau
+          d’affiliation Travelpayouts. Cette affiliation n’a aucun impact sur nos comparatifs ni sur
+          nos calculateurs.
         </p>
         <p class="mt-2 text-sm leading-relaxed text-muted">
-          Si vous effectuez une réservation après avoir cliqué sur l’un de ces liens, AeroMalin peut
+          Si vous effectuez une réservation ou utilisez un service après avoir cliqué sur l’un de ces liens, AeroMalin peut
           percevoir une commission de la part du partenaire, <strong>sans aucun surcoût sur le prix que
           vous payez</strong>. Ce modèle ne modifie jamais l’ordre des résultats de notre calculateur.
         </p>

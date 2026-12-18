@@ -81,6 +81,9 @@ lien (`parkmundo_beauvais`). Google risque de n'en garder qu'une, ou aucune.
 > [`docs/etude-openseo-2026-12.md`](../docs/etude-openseo-2026-12.md) (relevé OpenSEO FR du 17/12/2026)
 > et ne publier un nouvel aéroport qu’après relevé manuel daté des grilles officielles, privées et navettes.
 
+- [ ] AirHelp BVA : remplacer le lien provisoire par celui au sous-ID `aeromalin_bva_airhelp` (`shared/data/affiliates.ts`)
+- [ ] Installer ou confirmer le script Umami : sans lui, `affiliate_click` n’est envoyé nulle part
+
 ### Silo 1 — Paris-Beauvais (BVA) · Actif (validation Lot 0 + 28 j Search Console)
 Mots-clés prioritaires OpenSEO (KD 0–7) déjà mappés sur les pages :
 - `/paris-beauvais/parking` → `parking aeroport beauvais` (22 200, KD 0), `parking aeroport beauvais prix` (590, KD 0), `tarif parking aeroport beauvais` (480, KD 0), `parking pas cher aeroport beauvais` (320, KD 0), `parking aeroport beauvais reservation` (210, KD 0)
