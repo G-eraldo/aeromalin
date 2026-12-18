@@ -7,6 +7,12 @@ defineProps<Props>()
 
 const siloPages = [
   {
+    to: '/paris-beauvais/hotels',
+    title: 'Dormir près de Beauvais-Tillé',
+    tag: 'Hôtels',
+    description: 'Prix de la nuit, accès à pied et budget avec parking.'
+  },
+  {
     to: '/paris-beauvais/parking',
     title: 'Comparatif Parkings Paris-Beauvais',
     tag: 'Comparatif + Simulateur',

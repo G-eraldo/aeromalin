@@ -132,5 +132,12 @@ Préparer en parallèle du Lot 0, publier après validation Search Console de Be
 - [x] Encadré des deux fiches retiré de la page parking (fiches non rémunérées en direct, conservées pour Google)
 - [ ] Mars 2027 : garder, regrouper ou supprimer les deux fiches selon Search Console, clics affiliés et accord ParkMundo
 - [ ] ParkMundo via Tradedoubler et Flibco via Awin : demander l'accès, puis activer les liens.
-- [ ] Référence Search Console (`sc-domain:aeromalin.fr`) : données encore en cours de traitement chez Google au 18/12/2026, à relever d’ici un à deux jours. Sitemap lu le 18/12 (12 pages). Sur 10 pages inspectées, 6 sont indexées ; `/outils`, `parking-p4`, `avis-jt-parking` et `avis-air-parking` sont encore inconnues de Google.
+- [ ] Référence Search Console (`sc-domain:aeromalin.fr`) : données encore en cours de traitement chez Google au 18/12/2026, à relever d’ici un à deux jours. Sitemap lu le 18/12 (12 pages). Les quatre pages à recontrôler `/outils`, `parking-p4`, `avis-jt-parking` et `avis-air-parking` sont désormais indexées.
 - Contrôles : `npm run check` (43 tests), `npm run generate` (30 routes), 9 pages de 320 à 1 440 px sans débordement.
+
+### Beauvais — suivi du 18 décembre
+- [x] 24 alertes npm (22 tar, 2 minimatch) liées à la construction, dépendances absentes de l’image Nginx finale.
+- [ ] Mettre à jour la chaîne de construction et revérifier Dependabot.
+- [x] Adapter boutons et conseils, contrôler GA4 et les redirections Takeads.
+- [x] Sourcer le guide hôtels, vérifier les totaux, les liens, le mobile et Search Console.
+- [ ] Confirmer calculator_result dans GA4 et l’attribution des conversions par SubID dès que les rapports le permettent.

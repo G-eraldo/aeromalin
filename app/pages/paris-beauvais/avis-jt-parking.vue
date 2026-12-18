@@ -120,7 +120,6 @@ const faqItems: FaqItem[] = [
       <div class="mt-4 flex flex-wrap gap-3">
         <AffiliateCTA
           affiliate-key="looking4-bva"
-          label="Vérifier disponibilités & tarifs privés"
           placement="bva_jt_hero_compare"
         />
         <NuxtLink

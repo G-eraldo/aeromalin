@@ -103,7 +103,7 @@ function handleClick() {
     @click="handleClick"
     @auxclick.middle="handleClick"
   >
-    <span>{{ buttonLabel }}</span>
+    <span class="min-w-0 wrap-anywhere">{{ buttonLabel }}</span>
     <svg
       class="h-4 w-4 shrink-0"
       viewBox="0 0 24 24"

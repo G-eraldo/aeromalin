@@ -64,6 +64,7 @@ function normalize(event, field) {
       <p aria-live="polite" class="mt-3 rounded-xl p-3 font-bold" :class="result.comparableWithShuttle ? 'bg-savings-100 text-savings-dark' : 'bg-white text-primary'">
         {{ result.verdict }}
       </p>
+      <p class="mt-2 text-sm leading-relaxed" aria-live="polite">{{ result.parkingTip }}</p>
       <div v-for="option in result.choices" :key="option.id" class="flex flex-wrap items-center justify-between gap-2 border-b py-3">
         <div>
           <b class="text-sm text-primary">{{ option.label }}{{ option.excludedFromRanking ? ' · repère' : '' }}</b>
@@ -72,7 +73,7 @@ function normalize(event, field) {
         <NuxtLink v-if="placement === 'budget_dialog'" class="am-link whitespace-nowrap" :to="option.bus ? '/paris-beauvais/navette-paris' : '/paris-beauvais/parking'" @click="selectResult(option)">{{ option.total }} →</NuxtLink>
         <div v-else class="flex items-center gap-3">
           <strong class="whitespace-nowrap text-primary">{{ option.total }}</strong>
-          <AffiliateCTA :affiliate-key="option.affiliateKey" :label="option.bus ? 'Aérobus' : option.privateLot ? 'Looking4Parking' : 'Site officiel'" :placement="placement + '_' + option.id" variant="outline" size="sm" />
+          <AffiliateCTA :affiliate-key="option.affiliateKey" :label="option.bus ? 'Aérobus' : option.privateLot ? 'Prix sur Looking4Parking' : 'Site officiel'" :placement="placement + '_' + option.id" variant="outline" size="sm" />
         </div>
       </div>
       <p class="my-3 text-xs text-muted">{{ result.shuttleScopeNote }} Une voiture pour le groupe. Écarts estimés avant arrondi.</p>

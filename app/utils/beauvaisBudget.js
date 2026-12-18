@@ -37,7 +37,16 @@ export function budgetFor(airport, input) {
   const verdict = driving
     ? budgetVerdict(car, bus)
     : budgetVerdict(choices[0], choices[1]) + ' · Aérobus hors classement'
-  return { ...result, choices, car, bus, verdict, group: group.join(' et '), scope }
+  const privateLot = choices.find(option => option.privateLot)
+  const official = choices.find(option => option.id === 'official_p3')
+  const gap = Math.round((official.basePrice - privateLot.basePrice) * 100) / 100
+  const duration = trip.days + (trip.days === 1 ? ' jour' : ' jours')
+  const advice = gap > 0
+    ? 'Le privé revient à ' + formatEur(gap) + ' de moins que le P3 ou P4. Vérifiez les suppléments et la première navette.'
+    : (gap ? 'Le P3 ou P4 coûte ' + formatEur(-gap) + ' de moins que le privé.' : 'Les deux parkings sont au même prix.') +
+      ' Au P3, vous gardez vos clés et rejoignez le terminal à pied.'
+  const parkingTip = 'Stationnement sur ' + duration + ' · ' + (privateLot.estimate ? 'Estimation' : 'Avec votre devis') + ' — ' + advice
+  return { ...result, parkingTip, choices, car, bus, verdict, group: group.join(' et '), scope }
 }
 
 // Valide la saisie en quittant le champ, puis réaffiche la valeur réellement retenue.

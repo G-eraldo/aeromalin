@@ -3,6 +3,29 @@
   "name": "Paris-Beauvais",
   "iata": "BVA",
   "lastVerified": "2026-12-17",
+  "hotels": {
+    "verifiedAt": "2026-12-18",
+    "items": [
+      {
+        "name": "ibis budget Beauvais Aéroport",
+        "street": "53 rue du Moulin, Tillé",
+        "price": 92,
+        "access": "Comptez environ 8 minutes à pied (600 m) jusqu’à l’aéroport. Pour une arrivée au terminal à 4 h, prévoyez aussi le temps de quitter la chambre et de marcher avec vos bagages.",
+        "parking": "Le stationnement gratuit couvre la nuit passée sur place. Si vous laissez la voiture pendant le voyage, prévoyez un parking séparé.",
+        "code": "B632",
+        "source": "ibis-budget-beauvais-aeroport"
+      },
+      {
+        "name": "ibis Beauvais Aéroport",
+        "street": "1 rue Jacques Goddet, Beauvais",
+        "price": 133,
+        "access": "À 4 km de l’aéroport, cet hôtel est desservi par une navette publique devant l’entrée. Pour un départ avant le premier passage, prévoyez un taxi réservé ou conduisez jusqu’au parking.",
+        "parking": "Le parking est gratuit pendant le séjour. Pour prolonger le stationnement, l’hôtel indique une réservation distincte via OnePark. Ajoutez alors le transfert aller-retour.",
+        "code": "6889",
+        "source": "ibis-beauvais"
+      }
+    ]
+  },
   "shuttles": [
     {
       "id": "aerobus-a01",
