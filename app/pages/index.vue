@@ -104,8 +104,8 @@ useAeroSeo({
           </article>
         </div>
         <p class="mt-4 text-sm leading-relaxed text-muted">
-          Seul ou à deux, la navette revient généralement moins cher que la voiture. À partir de quatre voyageurs, partager une voiture et un parking devient souvent plus avantageux.
-          À trois, l’écart se joue à quelques euros : <NuxtLink class="am-link" to="/outils">faites le calcul avec vos dates →</NuxtLink>
+          Pour une semaine, la navette revient généralement moins cher que la voiture jusqu’à trois adultes. À partir de cinq, partager une voiture et un parking devient souvent plus avantageux.
+          À quatre, l’écart se joue à quelques euros : <NuxtLink class="am-link" to="/outils">faites le calcul avec vos dates →</NuxtLink>
         </p>
       </section>
       <section class="mt-7 text-sm leading-relaxed text-muted">

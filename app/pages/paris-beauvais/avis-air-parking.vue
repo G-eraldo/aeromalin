@@ -195,7 +195,7 @@ const faqItems: FaqItem[] = [
           <p class="mt-1 text-2xl font-extrabold text-foreground">
             ~{{ formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 7)) }}
           </p>
-          <p class="mt-1 text-xs text-muted">Estimation moyenne 7 jours (base 30 € / 3 j).</p>
+          <p class="mt-1 text-xs text-muted">Estimation 7 jours (base {{ formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 3)) }} / 3 j).</p>
         </div>
 
         <div class="rounded-2xl border border-border bg-background p-4">

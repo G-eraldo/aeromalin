@@ -93,12 +93,12 @@
   "privateParkingEstimate": {
     "name": "Parking privé avec navette (hypothèse)",
     "priceType": "estimated_range",
-    "base3Days": 30,
-    "base7Days": 52,
-    "extraDayPrice": 6,
+    "base3Days": 55,
+    "base7Days": 70,
+    "extraDayPrice": 5,
     "isLivePrice": false,
-    "verifiedAt": "2026-12-17",
-    "notes": "Hypothèse indicative modifiable hors pics saisonniers ; ajustez-la selon le devis constaté pour vos dates.",
+    "verifiedAt": "2026-12-18",
+    "notes": "Médiane de 4 parkings avec navette (Tilt Park sur Looking4Parking ; Mélissandre, Argun et Fly Park sur ParkMundo), relevée pour janvier et mars 2027, arrondie à 5 € près. Hypothèse modifiable hors pics saisonniers ; ajustez-la selon le devis constaté pour vos dates.",
     "sourceUrl": "https://www.parkmundo.fr/parking-aeroport-beauvais",
     "affiliateKey": "looking4-bva"
   },

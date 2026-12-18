@@ -12,18 +12,18 @@ function simulate(overrides = {}) {
 
 test('Le prix de la voiture est arrondi uniquement pour la présentation', () => {
   const { car, verdict, scope } = simulate()
-  assert.match(car.total, /^≈ 86/)
+  assert.match(car.total, /^≈ 104/)
   assert.match(car.detail, /Parking estimé/)
-  assert.equal(car.totalPrice, 86.1)
+  assert.equal(car.totalPrice, 104.1)
   assert.match(scope, /170 km A\/R/)
-  assert.equal(verdict, 'Aérobus · 32,70 € de moins que la voiture + parking privé')
+  assert.equal(verdict, 'Aérobus · 50,70 € de moins que la voiture + parking privé')
 })
 
 test('Le verdict suit le groupe et le tarif enfant', () => {
-  assert.equal(simulate({ adults: 3 }).verdict, 'Aérobus · 6 € de moins que la voiture + parking privé')
+  assert.equal(simulate({ adults: 3 }).verdict, 'Aérobus · 24 € de moins que la voiture + parking privé')
   const four = simulate({ adults: 4 })
   assert.ok(four.car.isCheapest)
-  assert.equal(four.verdict, 'Voiture + parking privé · 20,70 € de moins que l’Aérobus')
+  assert.equal(four.verdict, 'Voiture + parking privé · 2,70 € de moins que l’Aérobus')
   assert.equal(simulate({ children: 1 }).bus.totalPrice, 70)
 })
 
@@ -43,7 +43,7 @@ test('Le hub compare le meilleur parking chiffré au bus, sauf en stationnement 
 test('Le budget du groupe compare toujours la meilleure voiture à l’Aérobus', () => {
   const six = simulate({ adults: 6 })
   assert.equal(six.choices[1].id, 'official_p3')
-  assert.match(six.verdict, /74,10 € de moins que l’Aérobus/)
+  assert.match(six.verdict, /56,10 € de moins que l’Aérobus/)
   const parking = simulate({ adults: 5, carMode: 'parking_only' })
-  assert.equal(parking.verdict, 'Parking privé · 59 € de moins que le parking P3 · Aérobus hors classement')
+  assert.equal(parking.verdict, 'Parking privé · 41 € de moins que le parking P3 · Aérobus hors classement')
 })

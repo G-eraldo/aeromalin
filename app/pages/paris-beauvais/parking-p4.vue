@@ -187,7 +187,7 @@ const faqItems: FaqItem[] = [
           aeroportparisbeauvais.com
         </a>
         (vérifié le {{ verifiedFr }}). Le P4 applique une tarification dynamique en ligne selon les
-        dates ; les parkings privés restent une estimation moyenne hors pics saisonniers.
+        dates ; les parkings privés restent une estimation hors pics saisonniers.
       </p>
     </section>
 
@@ -202,7 +202,7 @@ const faqItems: FaqItem[] = [
       <div class="rounded-2xl border border-border bg-background p-5">
         <h3 class="text-base font-bold text-primary">Quand le P4 officiel est pertinent</h3>
         <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-muted">
-          <li>Séjour court de 1 à 2 jours (15 € à 28,50 € en référence) où les forfaits privés démarrent souvent autour de 30 €.</li>
+          <li>Séjour court de 1 à 2 jours (15 € à 28,50 € en référence) où un parking privé avec navette revient à environ {{ formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 3)) }}.</li>
           <li>Vol très tôt le matin (4 h) si vous souhaitez marcher directement au terminal sans dépendre d’une navette.</li>
           <li>Volonté absolue de <NuxtLink to="/paris-beauvais/parking-sans-cles" class="font-semibold text-primary underline">garder vos clés</NuxtLink> sur un terrain officiel.</li>
         </ul>
@@ -211,7 +211,7 @@ const faqItems: FaqItem[] = [
       <div class="rounded-2xl border border-border bg-background p-5">
         <h3 class="text-base font-bold text-primary">Quand préférer un parking privé ou le P3</h3>
         <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-muted">
-          <li>Séjour de 7 jours ou plus : l’estimation moyenne d’un parking privé avec navette (~52 €) est inférieure au barème de référence du P4 (78,50 €).</li>
+          <li>Séjour de 7 jours ou plus : l’estimation d’un parking privé avec navette (~{{ formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 7)) }}) est inférieure au barème de référence du P4 (78,50 €).</li>
           <li>Bagages encombrants, pluie ou mobilité réduite : 10 minutes à pied à découvert peuvent peser ; le P3 (moins de 4 min à pied) ou une navette privée deviennent plus confortables.</li>
         </ul>
         <div class="mt-4 flex flex-wrap gap-2.5">

@@ -64,7 +64,7 @@ const breadcrumbs = [
           <li>
             <strong>Distinction visuelle stricte :</strong> chaque montant précise s’il s’agit d’un
             <em>tarif officiel publié</em>, d’un <em>barème officiel de référence</em> (cas du P4 dont
-            le prix en ligne varie selon les dates) ou d’une <em>estimation moyenne</em> (parkings
+            le prix en ligne varie selon les dates) ou d’une <em>estimation</em> (parkings
             privés avec navette).
           </li>
           <li>
