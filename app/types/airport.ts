@@ -90,6 +90,8 @@ export interface AirportData {
   officialParkings: OfficialParking[]
   privateParkingEstimate: PrivateParkingEstimate
   privateTransfers: PrivateTransfer[]
+  /** Partenaire d'indemnisation des vols ; absent = encart AirHelp masqué. */
+  flightCompensationKey?: AffiliateSlug
   carCost: CarCostConfig
 }
 

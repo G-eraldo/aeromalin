@@ -23,6 +23,7 @@ const props = withDefaults(defineProps<Props>(), {
   fullWidth: false
 })
 
+const route = useRoute()
 const { trackAffiliateClick } = useTracking()
 
 const affiliateSlug = computed<AffiliateSlug | null>(() =>
@@ -84,8 +85,8 @@ function handleClick() {
   takeEarlyClick()
   trackAffiliateClick({
     airport: props.airport,
-    merchant: entry.value.merchant,
-    pageType: props.pageType,
+    merchant: props.affiliateKey,
+    pageType: props.pageType ?? (route.path.split('/').filter(Boolean).at(-1) || 'accueil'),
     placement: props.placement
   })
 }

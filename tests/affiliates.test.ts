@@ -21,12 +21,13 @@ describe('shared/data/affiliates.ts — catalogue et résolution des liens', () 
     'airhelp'
   ]
 
-  it('contient les 10 programmes pending avec fallback https et les 2 transferts actifs', () => {
+  it('contient les 10 programmes pending avec fallback https et les 3 partenaires Travelpayouts actifs', () => {
     expect(Object.keys(AFFILIATES).sort()).toEqual(
-      [...pendingSlugs, 'welcome_pickups_bva', 'kiwitaxi_bva'].sort()
+      [...pendingSlugs, 'welcome_pickups_bva', 'kiwitaxi_bva', 'airhelp_bva'].sort()
     )
     expect(resolveAffiliateUrl('welcome_pickups_bva')).toBe('https://tpk.lv/2F8WruU1')
     expect(resolveAffiliateUrl('kiwitaxi_bva')).toBe('https://kiwitaxi.tpk.lv/RLzEiWq8')
+    expect(resolveAffiliateUrl('airhelp_bva')).toBe('https://airhelp.tpk.lv/oxaWNm1e')
 
     for (const slug of pendingSlugs) {
       const entry = AFFILIATES[slug]

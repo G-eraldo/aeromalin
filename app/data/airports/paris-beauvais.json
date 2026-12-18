@@ -102,6 +102,7 @@
     "sourceUrl": "https://www.parkmundo.fr/parking-aeroport-beauvais",
     "affiliateKey": "parkmundo-bva"
   },
+  "flightCompensationKey": "airhelp_bva",
   "privateTransfers": [
     {
       "id": "welcome_pickups_bva",

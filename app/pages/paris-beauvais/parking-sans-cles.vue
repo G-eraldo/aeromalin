@@ -202,6 +202,8 @@ const faqItems: FaqItem[] = [
 
     <FaqAccordion title="Questions fréquentes — Garder ses clés à Beauvais" :items="faqItems" />
 
+    <AirHelpNotice :airport="bva" placement="bva_sans_cles_airhelp" />
+
     <SiloNavCard current-path="/paris-beauvais/parking-sans-cles" />
   </div>
 </template>
