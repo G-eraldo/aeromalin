@@ -17,7 +17,7 @@ const p3 = mrs.officialParkings.find((p) => p.id === 'p3')!
 useAeroSeo({
   title: `Parking Éco, Super Éco & P4 Marseille (${EDITORIAL_YEAR}) : Prix & Avis`,
   description:
-    'Parkings longue durée Marseille-Provence : Éco (P5/P7/P8 à 13,90 €/j), Super Éco (8–13 min à pied, dès 6–7 €/j), P4 couvert et privés avec navette.',
+    'Parkings longue durée Marseille-Provence : Éco (P5/P7/P8 à 13,90 €/j), Super Éco (8–10 min à pied, dès 7 €/j), P4 couvert et privés avec navette.',
   path: '/marseille-provence/parking-eco-super-eco',
   image: '/images/og-p4.jpg',
   imageAlt: 'Parking longue durée Éco et Super Éco à l’aéroport Marseille-Provence',
@@ -48,8 +48,8 @@ const gridRows = computed(() =>
 const verdictPoints = [
   {
     label: 'Super Éco (ex-Chèque Parking)',
-    value: 'Dès 6–7 €/j',
-    detail: '8–13 min à pied sans navette • en ligne uniquement • 4 j min. (~44–61 €/7 j hors pics).',
+    value: 'Dès 7 €/j',
+    detail: '8–10 min à pied sans navette • en ligne uniquement • 4 j min..',
     badge: 'Officiel le moins cher',
     highlight: true
   },
@@ -71,7 +71,7 @@ const faqItems: FaqItem[] = [
   {
     question: 'Quelle différence entre Parking Éco (P5/P7/P8) et Super Éco à Marseille ?',
     answer:
-      'Les parkings Éco (P5 et P7 accessibles sur place ou en ligne, P8 en ligne) affichent un barème public de 13,90 €/24h sans durée minimale. Le Super Éco (anciennement Chèque Parking) est réservé aux séjours d’au moins 4 jours en ligne uniquement, avec une tarification dynamique démarrant autour de 6–7 €/jour.'
+      'Les parkings Éco (P5 et P7 accessibles sur place ou en ligne, P8 en ligne) affichent un barème public de 13,90 €/24h sans durée minimale. Le Super Éco (anciennement Chèque Parking) est réservé aux séjours d’au moins 4 jours en ligne uniquement, avec une tarification dynamique démarrant autour de 7 €/jour.'
   },
   {
     question: 'Le parking P4 de Marseille-Provence est-il intéressant pour 7 jours ?',
@@ -81,7 +81,7 @@ const faqItems: FaqItem[] = [
   {
     question: 'Que se passe-t-il si mon vol retour a du retard au Super Éco ?',
     answer:
-      'Les réservations Super Éco incluent une tolérance de 4 heures avant l’heure d’entrée et jusqu’à 4 heures après l’heure de sortie prévue sans surcoût. Au-delà, le dépassement est facturé sur la base journalière en vigueur (environ 13,90 €/jour, toute journée entamée étant due).'
+      'Les réservations Super Éco incluent une tolérance de 4 heures avant l’heure d’entrée et jusqu’à 4 heures après l’heure de sortie prévue sans surcoût. Au-delà, un supplément peut être demandé à la sortie.'
   }
 ]
 </script>
@@ -125,8 +125,10 @@ const faqItems: FaqItem[] = [
         Comparatif des barèmes publiés : Éco (P5/P7) vs P3 vs P4 vs Privé
       </h2>
       <p class="mt-1 text-sm text-muted">
-        Le Super Éco variant selon les dates (dès 6–7 €/j à partir de 4 jours), le tableau
+        Le Super Éco variant selon les dates (dès 7 €/j à partir de 4 jours), le tableau
         ci-dessous compare les barèmes officiels fixes publiés à l’hypothèse parking privé.
+        Si vous avez reçu un coupon, vérifiez
+        <NuxtLink to="/marseille-provence/code-promo-cheque-parking" class="text-primary underline">comment appliquer une remise sur votre réservation</NuxtLink>.
       </p>
 
       <div class="mt-4 overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
@@ -190,6 +192,8 @@ const faqItems: FaqItem[] = [
         :items="faqItems"
       />
     </div>
+
+    <AirHelpNotice :airport="mrs" placement="mrs_eco_airhelp" />
 
     <SiloNavCard
       current-path="/marseille-provence/parking-eco-super-eco"

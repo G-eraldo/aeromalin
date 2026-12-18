@@ -81,6 +81,9 @@ lien (`parkmundo_beauvais`). Google risque de n'en garder qu'une, ou aucune.
 > [`docs/etude-openseo-2026-12.md`](../docs/etude-openseo-2026-12.md) (relevé OpenSEO FR du 17/12/2026)
 > et ne publier un nouvel aéroport qu’après relevé manuel daté des grilles officielles, privées et navettes.
 
+- [ ] AirHelp BVA : remplacer le lien provisoire par celui au sous-ID `aeromalin_bva_airhelp` (`shared/data/affiliates.ts`)
+- [ ] Installer ou confirmer le script Umami : sans lui, `affiliate_click` n’est envoyé nulle part
+
 ### Silo 1 — Paris-Beauvais (BVA) · Actif (validation Lot 0 + 28 j Search Console)
 Mots-clés prioritaires OpenSEO (KD 0–7) déjà mappés sur les pages :
 - `/paris-beauvais/parking` → `parking aeroport beauvais` (22 200, KD 0), `parking aeroport beauvais prix` (590, KD 0), `tarif parking aeroport beauvais` (480, KD 0), `parking pas cher aeroport beauvais` (320, KD 0), `parking aeroport beauvais reservation` (210, KD 0)
@@ -99,11 +102,14 @@ Mots-clés prioritaires OpenSEO (KD 0–7) déjà mappés sur les pages :
   - `/marseille-provence/parking-p1` → `parking p1 aéroport marseille provence` (1 600, KD 6, CPC 1,01 $)
   - `/marseille-provence/code-promo-cheque-parking` → `code promo parking aeroport marseille` (1 000, KD 0), `cheque parking marseille aeroport` (390, KD 0)
   - `/marseille-provence/parking-sans-cles` → `parking aeroport marseille sans laisser ses cles`
+- [x] Préparation locale MRS du 18/12/2026 — P1, promotions, accès et repères Super Éco actualisés. Six pages générées avec noindex, canonical, H1 et liens internes vérifiés, absentes du sitemap.
+- [x] Maillage local sur la branche (accueil, index, navigation, simulateurs et guides). Génération locale vérifiée, liens et ancres valides, noindex maintenu pour Marseille et /aeroports.
+- [ ] Avant ouverture, confirmer les montants A1 et les devis privés, vérifier les codes promo, dissocier les dates du sitemap de Beauvais et contrôler le rendu mobile.
 - [ ] **Avant mise en ligne (cible : février 2027, après 28 j Search Console sur Beauvais)** :
   - Revérifier les grilles 2027 sur `marseille.aeroport.fr` + Navette A1 et avancer `lastVerified` / `datePublished`
   - Retirer `noindex: true` sur les 6 pages `app/pages/marseille-provence/*.vue`
-  - Ajouter la carte active Marseille-Provence dans `app/pages/aeroports.vue`, retirer `noindex: true` et retirer `'/aeroports'` de `sitemap.exclude` dans `nuxt.config.ts`
-  - Généraliser la navigation globale (`app/layouts/default.vue` : menu, bouton simulateur, footer multi-aéroports)
+  - Dans `app/pages/aeroports.vue`, retirer `noindex: true` et retirer `'/aeroports'` de `sitemap.exclude` dans `nuxt.config.ts`
+  - Welcome Pickups MRS : confirmer le sens ville → aéroport (renseigner alors `toAirportSourceUrl`)
   - Merger `feat/silo-marseille-provence` dans `main` et déployer
 
 ### Silo 3 — Bordeaux-Mérignac (BOD) · Juste derrière (4 960 req./mois en KD 0–6 · 6 260 en KD 0–11)

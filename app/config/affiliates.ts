@@ -15,6 +15,11 @@ const DEFAULT_PARTNER_LABELS: Record<AffiliateSlug, string> = {
   'looking4-mrs': 'Voir les offres Looking4Parking Marseille',
   'booking-mrs': 'Voir les hôtels proches de Marseille-Provence',
   'welcome-pickups': 'Estimer un transfert privé Welcome Pickups',
+  welcome_pickups_bva: 'Voir les tarifs',
+  kiwitaxi_bva: 'Voir les tarifs',
+  welcome_pickups_mrs: 'Vérifier le tarif et la disponibilité',
+  airhelp_bva: 'Vérifier mon éligibilité',
+  airhelp_mrs: 'Vérifier mon éligibilité',
   omio: 'Comparer les billets de train et bus sur Omio',
   'booking-bva': 'Voir les hôtels proches de Beauvais-Tillé',
   discovercars: 'Comparer les locations de voiture sur Discover Cars',
@@ -67,7 +72,7 @@ export const OFFICIAL_LINKS: Record<OfficialLinkKey, AffiliateEntry> = {
   }
 }
 
-export const AFFILIATE_REL = 'sponsored noopener noreferrer'
+export const AFFILIATE_REL = 'nofollow sponsored noopener noreferrer'
 export const OFFICIAL_REL = 'noopener noreferrer'
 
 export function getAffiliateEntry(key: AffiliateKey): AffiliateEntry {

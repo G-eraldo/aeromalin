@@ -133,7 +133,7 @@ onBeforeUnmount(() => {
   <section
     id="calculateur"
     aria-labelledby="calculator-title"
-    class="overflow-hidden rounded-2xl border border-border bg-background shadow-md"
+    class="scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-background shadow-md"
   >
     <div class="bg-gradient-to-r from-primary-dark via-primary to-primary-light px-5 py-4 text-white sm:px-6 sm:py-5">
       <div class="flex flex-wrap items-center justify-between gap-2">

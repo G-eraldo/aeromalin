@@ -8,6 +8,7 @@ interface Props {
   label?: string
   airport?: string
   placement: string
+  pageType?: string
   variant?: 'cta' | 'primary' | 'outline'
   size?: 'sm' | 'md' | 'lg'
   fullWidth?: boolean
@@ -16,11 +17,13 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   label: undefined,
   airport: 'paris-beauvais',
+  pageType: undefined,
   variant: 'cta',
   size: 'md',
   fullWidth: false
 })
 
+const route = useRoute()
 const { trackAffiliateClick } = useTracking()
 
 const affiliateSlug = computed<AffiliateSlug | null>(() =>
@@ -63,10 +66,27 @@ const computedClasses = computed(() => [
   props.fullWidth ? 'w-full' : ''
 ])
 
+// Un clic avant l'hydratation échappe à Vue : l'attribut inline le note, onMounted le transmet.
+const earlyClickAttrs = { onclick: 'this.dataset.earlyClick=1' }
+const instance = getCurrentInstance()
+
+function takeEarlyClick(): boolean {
+  const link = instance?.proxy?.$el as HTMLElement | undefined
+  const clicked = Boolean(link?.dataset?.earlyClick)
+  if (clicked) delete link!.dataset.earlyClick
+  return clicked
+}
+
+onMounted(() => {
+  if (takeEarlyClick()) handleClick()
+})
+
 function handleClick() {
+  takeEarlyClick()
   trackAffiliateClick({
     airport: props.airport,
-    merchant: entry.value.merchant,
+    merchant: props.affiliateKey,
+    pageType: props.pageType ?? (route.path.split('/').filter(Boolean).at(-1) || 'accueil'),
     placement: props.placement
   })
 }
@@ -76,6 +96,7 @@ function handleClick() {
   <AffiliateLink
     v-if="affiliateSlug"
     :slug="affiliateSlug"
+    v-bind="earlyClickAttrs"
     :class="computedClasses"
     @click="handleClick"
   >
@@ -101,6 +122,7 @@ function handleClick() {
     :href="entry.url"
     target="_blank"
     :rel="OFFICIAL_REL"
+    v-bind="earlyClickAttrs"
     :class="computedClasses"
     @click="handleClick"
   >

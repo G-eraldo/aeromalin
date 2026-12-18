@@ -277,13 +277,12 @@ const faqItems: FaqItem[] = [
                   Variable selon trafic
                 </td>
                 <td class="whitespace-nowrap px-4 py-4 text-right align-top">
-                  <AffiliateCTA
-                    affiliate-key="welcome-pickups"
-                    label="Estimer Welcome Pickups"
-                    placement="bva_navette_vtc"
-                    variant="outline"
-                    size="sm"
-                  />
+                  <a
+                    href="#transfert-prive"
+                    class="text-xs font-semibold text-primary underline hover:no-underline"
+                  >
+                    Comparer les 2 services ↓
+                  </a>
                 </td>
               </tr>
             </tbody>
@@ -318,6 +317,63 @@ const faqItems: FaqItem[] = [
         >
           flibco.com
         </a>.
+      </p>
+    </section>
+
+    <section id="transfert-prive" class="mt-10 scroll-mt-24" aria-labelledby="private-transfer-heading">
+      <h2 id="private-transfer-heading" class="text-xl font-bold text-foreground sm:text-2xl">
+        Taxi, VTC ou transfert privé : deux services à comparer
+      </h2>
+      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
+        Un transfert privé se réserve à l’avance pour un trajet porte-à-porte. Comparez le montant
+        total pour votre groupe : il peut dépasser nettement celui des navettes, surtout à une ou
+        deux personnes.
+      </p>
+
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        <article
+          v-for="transfer in bva.privateTransfers"
+          :key="transfer.id"
+          class="flex flex-col justify-between rounded-2xl border border-border bg-background p-5 shadow-sm"
+        >
+          <div>
+            <h3 class="text-lg font-bold text-foreground">{{ transfer.name }}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{{ transfer.description }}</p>
+            <p v-if="transfer.example" class="mt-3 text-sm font-bold text-foreground">
+              Exemple : {{ transfer.example.isStartingPrice ? 'dès ' : '' }}{{ formatEur(transfer.example.price) }}
+              pour {{ transfer.example.passengers }} passagers, soit
+              {{ formatEur(transfer.example.price / transfer.example.passengers) }} par personne
+            </p>
+            <p v-if="transfer.example" class="mt-1 text-xs leading-relaxed text-muted">
+              Sens aéroport Paris-Beauvais → Paris{{ transfer.example.conditions ? `, ${transfer.example.conditions}` : '' }}
+              • ~{{ transfer.example.durationMin }} min annoncées • relevé le
+              {{ formatDateFr(transfer.example.verifiedAt) }} sur
+              <a
+                :href="transfer.example.sourceUrl"
+                target="_blank"
+                rel="nofollow noopener noreferrer"
+                class="font-medium text-primary underline"
+              >le site de {{ transfer.name }}</a>.
+              Prix indicatif, non actualisé en temps réel : il varie selon le trajet, la date, l’horaire
+              et le véhicule.
+            </p>
+          </div>
+          <div class="mt-4 border-t border-border pt-4">
+            <AffiliateCTA
+              :affiliate-key="transfer.id"
+              label="Voir les tarifs"
+              :aria-label="`Voir les tarifs ${transfer.name} (nouvel onglet)`"
+              page-type="navette-paris"
+              placement="bva_navette_transfert_prive"
+              variant="outline"
+              size="sm"
+              full-width
+            />
+          </div>
+        </article>
+      </div>
+      <p class="mt-3 text-xs text-muted">
+        Liens affiliés. L’ordre de présentation ne constitue pas un classement.
       </p>
     </section>
 

@@ -7,9 +7,9 @@ const mrs = useMarseilleData()
 const verifiedFr = formatDateFr(mrs.lastVerified)
 
 useAeroSeo({
-  title: `Code promo & Chèque Parking Marseille (${EDITORIAL_YEAR}) : Guide Super Éco`,
+  title: `Code promo parking aéroport Marseille (${EDITORIAL_YEAR}) et Super Éco`,
   description:
-    'Chèque Parking Marseille devenu Super Éco : tarifs dès 6–7 €/j (4 j min.), accès à pied 8–13 min, tolérance ±4 h, annulation 24 h et vraies remises.',
+    'Comment vérifier un code promo parking à Marseille-Provence et comparer le prix final avec le Super Éco, ancien Chèque Parking, dès 4 jours.',
   path: '/marseille-provence/code-promo-cheque-parking',
   image: '/images/og-parking.jpg',
   imageAlt: 'Bons plans, code promo et Chèque Parking Super Éco à Marseille-Provence',
@@ -28,8 +28,8 @@ const breadcrumbs = [
 const verdictPoints = [
   {
     label: 'Chèque Parking = Super Éco',
-    value: 'Dès 6–7 €/j',
-    detail: 'Rebaptisé Super Éco sur la boutique AMP • 4 j min., 8–13 min à pied sans navette.',
+    value: 'Dès 7 €/j',
+    detail: 'Rebaptisé Super Éco sur la boutique AMP • 4 j min., 8–10 min à pied sans navette.',
     badge: 'Officiel',
     highlight: true
   },
@@ -56,7 +56,7 @@ const faqItems: FaqItem[] = [
   {
     question: 'Existe-t-il de vrais codes promo pour le parking de l’aéroport de Marseille ?',
     answer:
-      'La plupart des sites de coupons affichent des codes expirés. Les vraies réductions proviennent de trois leviers fiables : réserver le Super Éco ou le P3 plusieurs semaines à l’avance (tarification dynamique), surveiller les campagnes officielles de la boutique AMP, ou comparer avec les parkings privés de Marignane hors pics.'
+      'Si vous avez reçu un code, vérifiez les dates de réservation et de stationnement, le parking éligible et la durée minimale. Comparez le total avant et après saisie du code, avant de payer.'
   },
   {
     question: 'Comment accéder au parking après avoir réservé un Super Éco ?',
@@ -72,18 +72,18 @@ const faqItems: FaqItem[] = [
 
     <header class="max-w-3xl">
       <div class="inline-flex items-center gap-2 rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary">
-        <span>Bons plans vérifiés • MRS</span>
+        <span>Réductions parking • MRS</span>
         <span aria-hidden="true">•</span>
         <span>Relevé du {{ verifiedFr }}</span>
       </div>
       <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-        Code Promo &amp; Chèque Parking Marseille-Provence ({{ EDITORIAL_YEAR }}) : Ce qui marche vraiment
+        Code promo parking à l’aéroport Marseille-Provence et Chèque Parking ({{ EDITORIAL_YEAR }})
       </h1>
       <p class="mt-3 text-base leading-relaxed text-muted">
-        Si vous cherchez un <strong>code promo parking Marseille</strong> ou l’ancien
-        <strong>Chèque Parking</strong>, inutile de perdre du temps sur des coupons expirés :
-        l’offre a été rebaptisée <strong>Super Éco</strong> et repose surtout sur l’anticipation
-        de votre réservation en ligne.
+        <strong>Au {{ verifiedFr }}, nous n’avons trouvé aucun code public sur la
+          <a class="text-primary underline" href="https://store.marseille.aeroport.fr/fr_FR/reservation/parking/stationnement/">page de réservation de l’aéroport</a>.</strong>
+        Le Chèque Parking désigne l’ancienne offre devenue Super Éco. Vous pouvez réserver
+        ce parking dès quatre jours sans saisir de coupon.
       </p>
     </header>
 
@@ -105,24 +105,25 @@ const faqItems: FaqItem[] = [
       aria-labelledby="mrs-promo-levers"
     >
       <h2 id="mrs-promo-levers" class="text-xl font-bold text-foreground sm:text-2xl">
-        Les 3 leviers réels pour payer moins cher son parking à Marignane
+        Comment vérifier que la remise vaut le coup
       </h2>
       <div class="mt-5 grid gap-4 md:grid-cols-3">
         <div class="rounded-xl border border-border bg-background p-5">
           <p class="text-xs font-bold uppercase tracking-wide text-primary">Levier 1</p>
           <h3 class="mt-1 text-base font-bold text-foreground">Réserver le Super Éco tôt</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">
-            Pour 4 jours ou plus, le tarif dynamique démarre autour de 6–7 €/jour (environ
-            44–61 € / 7 j hors vacances scolaires) si vous réservez plusieurs semaines avant le vol.
+            Relevez le montant du
+            <NuxtLink class="text-primary underline" to="/marseille-provence/parking-eco-super-eco">Super Éco</NuxtLink>
+            pour vos horaires exacts. Le prix affiché à partir de 7 €/jour varie selon les dates.
           </p>
         </div>
 
         <div class="rounded-xl border border-border bg-background p-5">
           <p class="text-xs font-bold uppercase tracking-wide text-primary">Levier 2</p>
-          <h3 class="mt-1 text-base font-bold text-foreground">Vérifier les promos officielles P3</h3>
+          <h3 class="mt-1 text-base font-bold text-foreground">Vérifier le prix après remise</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">
-            En dehors du Super Éco, la boutique officielle AMP propose régulièrement des tarifs
-            web réduits sur le P3 et le P8, avec annulation gratuite jusqu’à 24 h avant l’arrivée.
+            Exemple fictif pour un même séjour. Une remise de 10 % sur 80 € ramène le prix à
+            72 €. Si le Super Éco est proposé à 65 €, vous économisez encore 7 € en le choisissant.
           </p>
         </div>
 
@@ -130,8 +131,8 @@ const faqItems: FaqItem[] = [
           <p class="text-xs font-bold uppercase tracking-wide text-savings-dark">Levier 3</p>
           <h3 class="mt-1 text-base font-bold text-foreground">Comparer les privés avec navette</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">
-            Lorsque le Super Éco grimpe en haute saison ou pour un séjour de moins de 4 jours,
-            les parkings privés autour de Marignane restent souvent entre 41 € et 50 € la semaine.
+            Pour moins de quatre jours, comparez le P3 et les parkings privés. Ajoutez au devis
+            les éventuels frais de nuit ou de passager supplémentaire avant de choisir.
           </p>
         </div>
       </div>

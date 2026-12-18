@@ -8,7 +8,7 @@ const verifiedFr = formatDateFr(bva.lastVerified)
 useAeroSeo({
   title: `Calculateur Parking vs Navette Aéroport (${EDITORIAL_YEAR}) | AeroMalin`,
   description:
-    `Estimez et comparez le coût de votre accès à l’aéroport Paris-Beauvais (BVA) en ${EDITORIAL_YEAR} : parking privé, Aérobus A/R, P4, P3, carburant et péage.`,
+    `Calculez le coût du parking et de la navette à Paris-Beauvais ou Marseille-Provence en ${EDITORIAL_YEAR} selon vos dates et le nombre de voyageurs.`,
   path: '/outils',
   schemaType: 'webpage',
   dateModified: bva.lastVerified
@@ -29,11 +29,19 @@ const breadcrumbs = [
         Calculateur d’accès aéroport ({{ EDITORIAL_YEAR }})
       </h1>
       <p class="mt-3 text-base leading-relaxed text-muted">
-        Estimez et comparez en quelques secondes le coût de votre stationnement (parking privé avec
-        navette, officiel P4 ou P3) face à l’Aérobus A/R en ligne, avec option carburant/électricité
-        et péage A/R.
+        Sélectionnez votre aéroport pour comparer le prix du parking, le trajet en voiture
+        et les billets de navette aller-retour pour votre groupe.
       </p>
     </header>
+
+    <nav id="choisir-aeroport" aria-label="Choisir un simulateur" class="mt-6 flex scroll-mt-24 flex-wrap gap-3">
+      <NuxtLink to="/outils#calculateur" class="rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white">
+        Paris-Beauvais · Aérobus et parkings
+      </NuxtLink>
+      <NuxtLink to="/marseille-provence/parking#calculateur" class="rounded-lg border border-primary px-4 py-3 text-sm font-semibold text-primary hover:bg-primary-50">
+        Marseille-Provence · Navette A1 et parkings
+      </NuxtLink>
+    </nav>
 
     <div class="mt-8">
       <AirportCalculator :airport="bva" placement="outils_hub" />
@@ -45,7 +53,7 @@ const breadcrumbs = [
 
     <section class="mt-10 rounded-2xl border border-border bg-surface p-6" aria-labelledby="calc-hypotheses">
       <h2 id="calc-hypotheses" class="text-lg font-bold text-foreground">
-        Hypothèses de calcul transparentes (vérifiées le {{ verifiedFr }})
+        Hypothèses de calcul pour Paris-Beauvais (vérifiées le {{ verifiedFr }})
       </h2>
       <div class="mt-4 grid gap-4 text-sm text-muted md:grid-cols-2">
         <div class="rounded-xl border border-border bg-background p-4">

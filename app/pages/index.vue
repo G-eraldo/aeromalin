@@ -8,14 +8,25 @@ import {
 } from '~/utils/calculator'
 
 const bva = useBeauvaisData()
-const verifiedFr = formatDateFr(bva.lastVerified)
+const mrs = useMarseilleData()
 const p4 = bva.officialParkings.find((p) => p.id === 'p4')!
 const aerobus = bva.shuttles.find((s) => s.id === 'aerobus-a01')!
 
+const airports = [
+  { data: bva, shuttle: 'Aérobus', fare: aerobus.adultReturn, parking: 'P4', reference: p4 },
+  {
+    data: mrs,
+    shuttle: 'A1',
+    fare: mrs.shuttles[0]?.adultReturn,
+    parking: 'Éco',
+    reference: mrs.officialParkings.find((parking) => parking.id === 'eco')
+  }
+]
+
 useAeroSeo({
-  title: 'AeroMalin : parking ou navette pour Paris-Beauvais ?',
+  title: 'AeroMalin : parking ou navette à Beauvais et Marseille ?',
   description:
-    'Comparez parking officiel, parking privé avec navette et Aérobus pour Paris-Beauvais (BVA). Simulateur gratuit basé sur les grilles vérifiées.',
+    'Comparez le coût du parking et de la navette à Paris-Beauvais et Marseille-Provence selon la durée du séjour et le nombre de voyageurs.',
   path: '/',
   schemaType: 'home'
 })
@@ -63,7 +74,6 @@ const upcomingAirports = [
   { name: 'Bordeaux-Mérignac', iata: 'BOD' },
   { name: 'Bâle-Mulhouse', iata: 'BSL' },
   { name: 'Lyon-Saint-Exupéry', iata: 'LYS' },
-  { name: 'Marseille-Provence', iata: 'MRS' },
   { name: 'Nantes-Atlantique', iata: 'NTE' },
   { name: 'Bruxelles-Charleroi', iata: 'CRL' }
 ]
@@ -96,7 +106,7 @@ const upcomingAirports = [
         <div class="max-w-2xl">
           <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-white ring-1 ring-white/25 backdrop-blur-sm">
             <span class="h-2 w-2 rounded-full bg-savings" aria-hidden="true" />
-            Édition {{ EDITORIAL_YEAR }} • Grilles Paris-Beauvais vérifiées le {{ verifiedFr }}
+            Édition {{ EDITORIAL_YEAR }} • Paris-Beauvais et Marseille-Provence
           </span>
 
           <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -104,7 +114,7 @@ const upcomingAirports = [
           </h1>
 
           <p class="mt-3 text-base leading-relaxed text-primary-50 sm:text-lg">
-            Comparez parkings officiels, parkings privés avec navette et bus depuis Paris pour
+            Comparez les parkings officiels, les parkings privés et les navettes pour
             estimer le budget de votre départ en quelques secondes.
           </p>
 
@@ -113,13 +123,13 @@ const upcomingAirports = [
               to="/paris-beauvais/parking"
               class="inline-flex items-center gap-2 rounded-lg bg-cta px-5 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-cta-hover focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary-dark"
             >
-              Comparer les parkings BVA
+              Parkings Paris-Beauvais
             </NuxtLink>
             <NuxtLink
-              to="/paris-beauvais/navette-paris"
+              to="/marseille-provence/parking"
               class="inline-flex items-center gap-2 rounded-lg border border-white/40 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary-dark"
             >
-              Voir les navettes Paris – BVA
+              Parkings Marseille-Provence
             </NuxtLink>
           </div>
         </div>
@@ -128,6 +138,12 @@ const upcomingAirports = [
 
     <!-- Calculateur central remonté dans le flux du hero -->
     <div class="relative z-10 mx-auto -mt-12 max-w-6xl px-4 sm:-mt-16 sm:px-6">
+      <div class="flex flex-wrap gap-x-3 gap-y-1 rounded-t-2xl bg-background px-5 py-3 text-sm font-semibold">
+        <span>Simulateur Paris-Beauvais</span>
+        <NuxtLink class="text-primary underline" to="/marseille-provence/parking#calculateur">
+          Simuler un départ de Marseille-Provence →
+        </NuxtLink>
+      </div>
       <AirportCalculator :airport="bva" placement="home_hero" compact-header />
     </div>
 
@@ -255,48 +271,51 @@ const upcomingAirports = [
             Choisissez votre aéroport
           </h2>
           <p class="mt-1.5 text-sm text-muted">
-            Nous ouvrons chaque aéroport uniquement après vérification manuelle des grilles de
-            stationnement et des liaisons de transport.
+            Retrouvez les plans, les tarifs et les accès par terminal dans
+            <NuxtLink class="text-primary underline" to="/aeroports">nos guides par aéroport</NuxtLink>.
           </p>
         </div>
 
         <div class="mt-6 grid gap-5 lg:grid-cols-12">
-          <!-- Aéroport disponible : Paris-Beauvais -->
-          <article class="flex flex-col justify-between rounded-2xl border border-primary-200 bg-background p-5 shadow-sm sm:p-6 lg:col-span-5">
+          <article
+            v-for="airport in airports"
+            :key="airport.data.iata"
+            class="flex flex-col justify-between rounded-2xl border border-primary-200 bg-background p-5 shadow-sm sm:p-6 lg:col-span-6"
+          >
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1.5 rounded-full bg-savings-solid px-3 py-0.5 text-xs font-bold text-white">
                   Disponible
                 </span>
                 <span class="rounded-md bg-primary-50 px-2.5 py-0.5 text-xs font-bold text-primary">
-                  BVA
+                  {{ airport.data.iata }}
                 </span>
               </div>
 
               <h3 class="mt-3 text-xl font-extrabold text-foreground">
-                Aéroport {{ bva.name }}
+                Aéroport {{ airport.data.name }}
               </h3>
               <p class="mt-1.5 text-sm leading-relaxed text-muted">
-                7 guides pratiques et notre simulateur complet vérifiés le {{ verifiedFr }}.
+                Tarifs relevés le {{ formatDateFr(airport.data.lastVerified) }}.
               </p>
 
               <dl class="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-warm p-3 text-center">
                 <div>
-                  <dt class="text-[11px] text-muted">Aérobus A/R</dt>
+                  <dt class="text-[11px] text-muted">{{ airport.shuttle }} A/R</dt>
                   <dd class="mt-0.5 text-sm font-extrabold tabular-nums text-primary">
-                    {{ formatEur(aerobus.adultReturn ?? 29.9) }}
+                    {{ airport.fare == null ? 'Sur devis' : formatEur(airport.fare) }}
                   </dd>
                 </div>
                 <div>
                   <dt class="text-[11px] text-muted">Privé (7 j est.)</dt>
                   <dd class="mt-0.5 text-sm font-extrabold tabular-nums text-savings-dark">
-                    ~{{ formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 7)) }}
+                    ~{{ formatEur(calculatePrivateParkingEstimate(airport.data.privateParkingEstimate, 7)) }}
                   </dd>
                 </div>
                 <div>
-                  <dt class="text-[11px] text-muted">P4 (7 j réf.)</dt>
+                  <dt class="text-[11px] text-muted">{{ airport.parking }} (7 j réf.)</dt>
                   <dd class="mt-0.5 text-sm font-extrabold tabular-nums text-foreground">
-                    {{ formatEur(calculateOfficialParkingPrice(p4, 7)) }}
+                    {{ airport.reference ? formatEur(calculateOfficialParkingPrice(airport.reference, 7)) : '—' }}
                   </dd>
                 </div>
               </dl>
@@ -304,22 +323,22 @@ const upcomingAirports = [
 
             <div class="mt-5 flex flex-wrap gap-2.5">
               <NuxtLink
-                to="/paris-beauvais/parking"
+                :to="`/${airport.data.slug}/parking`"
                 class="inline-flex flex-1 items-center justify-center rounded-lg bg-cta px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-cta-hover"
               >
-                Comparer Beauvais
+                Comparer {{ airport.data.iata }}
               </NuxtLink>
               <NuxtLink
-                to="/paris-beauvais"
+                :to="`/${airport.data.slug}`"
                 class="inline-flex items-center justify-center rounded-lg border border-primary px-4 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary-50"
               >
-                Tous les guides
+                Guides {{ airport.data.name }}
               </NuxtLink>
             </div>
           </article>
 
           <!-- Prochains aéroports (non cliquables, zéro page vide) -->
-          <div class="rounded-2xl border border-border bg-background p-5 sm:p-6 lg:col-span-7">
+          <div class="rounded-2xl border border-border bg-background p-5 sm:p-6 lg:col-span-12">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-base font-bold text-foreground">
                 Prochains aéroports en préparation

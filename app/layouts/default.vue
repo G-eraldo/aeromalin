@@ -1,18 +1,18 @@
 <script setup lang="ts">
+import { airportLinks } from '~/config/airportLinks.js'
 import { EDITORIAL_YEAR } from '~/config/site'
 
 const route = useRoute()
 const mobileMenuOpen = ref(false)
 
-const navLinks = [
-  { label: 'Parkings', to: '/paris-beauvais/parking' },
-  { label: 'Navettes', to: '/paris-beauvais/navette-paris' },
-  { label: 'Calculateur', to: '/outils' },
-  { label: 'Aéroports', to: '/aeroports' }
-]
+const navLinks = [...airportLinks, { name: 'Aéroports', to: '/aeroports' }]
+const currentAirport = computed(() => airportLinks.find((airport) => isActive(airport.to)))
+const simulatorLink = computed(() =>
+  currentAirport.value ? `${currentAirport.value.to}/parking#calculateur` : '/outils#choisir-aeroport'
+)
 
 watch(
-  () => route.path,
+  () => route.fullPath,
   () => {
     mobileMenuOpen.value = false
   }
@@ -56,7 +56,7 @@ function isActive(to: string): boolean {
           </span>
         </NuxtLink>
 
-        <nav class="hidden items-center gap-1 md:flex" aria-label="Navigation principale">
+        <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
           <NuxtLink
             v-for="link in navLinks"
             :key="link.to"
@@ -68,22 +68,22 @@ function isActive(to: string): boolean {
                 : 'text-foreground hover:bg-surface hover:text-primary'
             "
           >
-            {{ link.label }}
+            {{ link.name }}
           </NuxtLink>
         </nav>
 
-        <div class="hidden items-center md:flex">
+        <div class="hidden items-center lg:flex">
           <NuxtLink
-            to="/paris-beauvais/parking#calculateur"
+            :to="simulatorLink"
             class="inline-flex items-center gap-1.5 rounded-lg bg-cta px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-cta-hover"
           >
-            Simuler mon accès BVA
+            {{ currentAirport ? `Simuler mon accès ${currentAirport.iata}` : 'Choisir mon simulateur' }}
           </NuxtLink>
         </div>
 
         <button
           type="button"
-          class="inline-flex items-center justify-center rounded-lg border border-border p-2 text-foreground transition hover:bg-surface md:hidden"
+          class="inline-flex items-center justify-center rounded-lg border border-border p-2 text-foreground transition hover:bg-surface lg:hidden"
           :aria-expanded="mobileMenuOpen"
           aria-controls="mobile-navigation"
           :aria-label="mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'"
@@ -117,7 +117,7 @@ function isActive(to: string): boolean {
       <nav
         v-if="mobileMenuOpen"
         id="mobile-navigation"
-        class="border-t border-border bg-background px-4 py-3 md:hidden"
+        class="border-t border-border bg-background px-4 py-3 lg:hidden"
         aria-label="Navigation mobile"
       >
         <div class="flex flex-col gap-1">
@@ -131,14 +131,16 @@ function isActive(to: string): boolean {
                 ? 'bg-primary-50 text-primary'
                 : 'text-foreground hover:bg-surface'
             "
+            @click="mobileMenuOpen = false"
           >
-            {{ link.label }}
+            {{ link.name }}
           </NuxtLink>
           <NuxtLink
-            to="/paris-beauvais/parking#calculateur"
+            :to="simulatorLink"
             class="mt-2 inline-flex items-center justify-center rounded-lg bg-cta px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-cta-hover"
+            @click="mobileMenuOpen = false"
           >
-            Simuler mon accès BVA
+            {{ currentAirport ? `Simuler mon accès ${currentAirport.iata}` : 'Choisir mon simulateur' }}
           </NuxtLink>
         </div>
       </nav>
@@ -164,57 +166,21 @@ function isActive(to: string): boolean {
             </p>
           </div>
 
-          <div>
+          <div v-for="airport in airportLinks" :key="airport.iata">
             <h2 class="text-xs font-bold uppercase tracking-wider text-foreground">
-              Guides Paris-Beauvais (BVA)
+              <NuxtLink :to="airport.to" class="hover:text-primary">
+                Guides {{ airport.name }} ({{ airport.iata }})
+              </NuxtLink>
             </h2>
             <ul class="mt-3 space-y-2 text-xs">
               <li>
-                <NuxtLink to="/paris-beauvais" class="transition hover:text-primary">
-                  Hub Paris-Beauvais (BVA)
+                <NuxtLink :to="`${airport.to}/parking`" class="transition hover:text-primary">
+                  Comparatif des parkings {{ airport.iata }}
                 </NuxtLink>
               </li>
-              <li>
-                <NuxtLink to="/paris-beauvais/parking" class="transition hover:text-primary">
-                  Comparatif parkings BVA
-                </NuxtLink>
-              </li>
-              <li>
-                <NuxtLink to="/paris-beauvais/parking-p4" class="transition hover:text-primary">
-                  Guide parking officiel P4
-                </NuxtLink>
-              </li>
-              <li>
-                <NuxtLink to="/paris-beauvais/parking-sans-cles" class="transition hover:text-primary">
-                  Parkings sans laisser ses clés
-                </NuxtLink>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 class="text-xs font-bold uppercase tracking-wider text-foreground">
-              Accès &amp; Fiches pratiques
-            </h2>
-            <ul class="mt-3 space-y-2 text-xs">
-              <li>
-                <NuxtLink to="/paris-beauvais/navette-paris" class="transition hover:text-primary">
-                  Navette Paris – Beauvais (Aérobus, Flibco)
-                </NuxtLink>
-              </li>
-              <li>
-                <NuxtLink to="/paris-beauvais/vol-matinal" class="transition hover:text-primary">
-                  Vol tôt / arriver à 4h du matin
-                </NuxtLink>
-              </li>
-              <li>
-                <NuxtLink to="/paris-beauvais/avis-jt-parking" class="transition hover:text-primary">
-                  Analyse JT Parking Beauvais
-                </NuxtLink>
-              </li>
-              <li>
-                <NuxtLink to="/paris-beauvais/avis-air-parking" class="transition hover:text-primary">
-                  Analyse Air Parking BVA
+              <li v-for="guide in airport.guides" :key="guide.slug">
+                <NuxtLink :to="`${airport.to}/${guide.slug}`" class="transition hover:text-primary">
+                  {{ guide.label }}
                 </NuxtLink>
               </li>
             </ul>
@@ -252,7 +218,7 @@ function isActive(to: string): boolean {
         <div class="mt-10 border-t border-border pt-6 text-xs text-muted">
           <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <p>
-              © 2026–{{ EDITORIAL_YEAR }} AeroMalin.fr — Site éditorial indépendant, non affilié à la SAGEB / Aéroport Paris-Beauvais.
+              © 2026–{{ EDITORIAL_YEAR }} AeroMalin.fr — Site éditorial indépendant, sans affiliation avec les aéroports de Paris-Beauvais et Marseille-Provence.
             </p>
             <p>
               Certains liens sortants sont affiliés sans surcoût pour vous.

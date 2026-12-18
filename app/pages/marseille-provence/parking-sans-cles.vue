@@ -10,7 +10,7 @@ const eco = mrs.officialParkings.find((p) => p.id === 'eco')!
 useAeroSeo({
   title: `Parking Marseille sans laisser ses clés (${EDITORIAL_YEAR}) : Guide`,
   description:
-    'Garder ses clés à Marseille-Provence : officiels AMP (P1 à Super Éco) garantis clés en poche, option payante chez certains privés (+10 €) et voituriers.',
+    'Garder ses clés à Marseille-Provence : comparez les parkings officiels, les options des parkings privés et les conditions du service voiturier.',
   path: '/marseille-provence/parking-sans-cles',
   image: '/images/og-parking.jpg',
   imageAlt: 'Stationnement sans remise de clés à l’aéroport Marseille-Provence',
@@ -29,15 +29,15 @@ const breadcrumbs = [
 const verdictPoints = [
   {
     label: 'Tous les officiels AMP',
-    value: 'Clés conservées 100 %',
+    value: 'Stationnement autonome',
     detail: `P1, P3, P4, Éco (${formatEur(calculateOfficialParkingPrice(eco, 7))}/7j) et Super Éco : vous gardez toujours vos clés.`,
     badge: 'Garanti',
     highlight: true
   },
   {
     label: 'Privés avec navette',
-    value: 'Souvent +10 € en option',
-    detail: 'Plusieurs parkings privés sur ParkMundo facturent l’option « garder ses clés » autour de +10 €/séjour.',
+    value: 'Selon le devis',
+    detail: 'Vérifiez si le tarif inclut la conservation des clés et si un supplément est requis.',
     badge: 'À vérifier'
   },
   {
@@ -104,15 +104,15 @@ const faqItems: FaqItem[] = [
       </h2>
       <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-muted">
         <li>• <strong>Mention explicite « clés conservées »</strong> sur la confirmation de réservation (et non uniquement dans un descriptif générique).</li>
-        <li>• <strong>Supplément éventuel</strong> : sur ParkMundo, plusieurs exploitants privés autour de Marignane facturent l’option « garder ses clés » environ <strong>+10 € par séjour</strong> ; intégrez-le au comparatif.</li>
+        <li>• <strong>Supplément éventuel</strong> : par exemple, une offre à 46 € avec une option à 10 € revient à <strong>56 €</strong>. Comparez ce total aux offres qui incluent déjà la conservation des clés.</li>
         <li>• <strong>État des lieux</strong> : si vous optez finalement pour un voiturier ou un dépôt de clés, photographiez la carrosserie et le compteur kilométrique à la remise.</li>
-        <li>• <strong>Alternative zéro doute</strong> : le parking officiel <strong>Super Éco</strong> (dès 6–7 €/j en ligne, 4 j min., 8–13 min à pied sans navette) combine prix bas et conservation garantie des clés.</li>
+        <li>• <strong>Stationnement autonome</strong> : le parking officiel <NuxtLink to="/marseille-provence/parking-eco-super-eco" class="font-bold text-primary underline">Super Éco</NuxtLink> (dès 7 €/j en ligne, 4 j min., 8–10 min à pied sans navette) vous permet de vous garer vous-même.</li>
       </ul>
 
       <div class="mt-6 flex flex-wrap gap-3">
         <AffiliateCTA
           affiliate-key="official_mrs_parking"
-          label="Voir les officiels AMP (100 % clés en poche)"
+          label="Voir les parkings officiels AMP"
           airport="marseille-provence"
           placement="mrs_keyless_official"
           variant="outline"

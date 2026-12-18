@@ -177,7 +177,8 @@ describe('calculator.ts — fiabilité du classement, P4 exclu et hypothèse mod
     expect(formatDateLongFr('2026-12-17')).toBe('17 décembre 2026')
   })
 
-  it('applique rel="sponsored noopener noreferrer" uniquement sur les liens commerciaux affiliés', () => {
+  it('applique rel="nofollow sponsored noopener noreferrer" uniquement sur les liens commerciaux affiliés', () => {
+    expect(AFFILIATE_REL).toBe('nofollow sponsored noopener noreferrer')
     expect(getLinkRel(getAffiliateEntry('parkmundo-bva'))).toBe(AFFILIATE_REL)
     expect(getLinkRel(getAffiliateEntry('flibco-bva'))).toBe(AFFILIATE_REL)
     expect(getAffiliateEntry('flibco-bva').url).toBe('/go/flibco-bva')

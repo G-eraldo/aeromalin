@@ -133,6 +133,57 @@ export const AFFILIATES = defineAffiliates({
     affiliateUrl: null,
     fallbackUrl: 'https://www.welcomepickups.com/fr/'
   },
+  welcome_pickups_bva: {
+    slug: 'welcome_pickups_bva',
+    name: 'Welcome Pickups',
+    network: 'travelpayouts',
+    category: 'transfer',
+    airport: 'BVA',
+    status: 'active',
+    affiliateUrl: 'https://tpk.lv/2F8WruU1',
+    fallbackUrl: 'https://www.welcomepickups.com/fr/paris/aeroport-paris-beauvais-au-centre-ville/'
+  },
+  kiwitaxi_bva: {
+    slug: 'kiwitaxi_bva',
+    name: 'Kiwitaxi',
+    network: 'travelpayouts',
+    category: 'transfer',
+    airport: 'BVA',
+    status: 'active',
+    affiliateUrl: 'https://kiwitaxi.tpk.lv/RLzEiWq8',
+    fallbackUrl: 'https://kiwitaxi.com/fr/france/paris-transfert-aeroport-beauvais'
+  },
+  welcome_pickups_mrs: {
+    slug: 'welcome_pickups_mrs',
+    name: 'Welcome Pickups',
+    network: 'travelpayouts',
+    category: 'transfer',
+    airport: 'MRS',
+    status: 'active',
+    affiliateUrl: 'https://tpk.lv/siQRNrBV',
+    fallbackUrl: 'https://www.welcomepickups.com/fr/marseille/airport-taxi/'
+  },
+  // Lien provisoire partagé avec MRS : à remplacer par un lien au sous-ID aeromalin_bva_airhelp.
+  airhelp_bva: {
+    slug: 'airhelp_bva',
+    name: 'AirHelp',
+    network: 'travelpayouts',
+    category: 'compensation',
+    airport: 'BVA',
+    status: 'active',
+    affiliateUrl: 'https://airhelp.tpk.lv/oxaWNm1e',
+    fallbackUrl: 'https://www.airhelp.com/fr/'
+  },
+  airhelp_mrs: {
+    slug: 'airhelp_mrs',
+    name: 'AirHelp',
+    network: 'travelpayouts',
+    category: 'compensation',
+    airport: 'MRS',
+    status: 'active',
+    affiliateUrl: 'https://airhelp.tpk.lv/oxaWNm1e',
+    fallbackUrl: 'https://www.airhelp.com/fr/'
+  },
   omio: {
     slug: 'omio',
     name: 'Omio',

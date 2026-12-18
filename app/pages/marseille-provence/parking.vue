@@ -43,8 +43,8 @@ const verdictPoints = [
   },
   {
     label: 'Super Éco (en ligne)',
-    value: 'Dès 6–7 €/j',
-    detail: 'Ex-Chèque Parking • 4 jours minimum, environ 44–61 € / 7 j hors pics, tolérance ±4 h.',
+    value: 'Dès 7 €/j',
+    detail: 'Ex-Chèque Parking • 4 jours minimum, tarif selon les dates, tolérance ±4 h.',
     badge: 'Officiel en ligne'
   },
   {
@@ -59,17 +59,17 @@ const faqItems: FaqItem[] = [
   {
     question: 'Quel est le parking le moins cher à l’aéroport Marseille-Provence ?',
     answer:
-      'Côté parkings officiels, le Super Éco (anciennement Chèque Parking) est le plus économique dès 4 jours de séjour (à partir de 6–7 €/jour en réservation anticipée sur la boutique officielle AMP). Côté parkings privés autour de Marignane avec navette, les offres hors pics tournent généralement entre 41 € et 50 € la semaine.'
+      'Côté parkings officiels, le Super Éco (anciennement Chèque Parking) est le plus économique dès 4 jours de séjour (à partir de 7 €/jour en réservation anticipée sur la boutique officielle AMP). Côté parkings privés autour de Marignane avec navette, les offres hors pics tournent généralement entre 41 € et 50 € la semaine.'
   },
   {
     question: 'Faut-il réserver son parking à l’aéroport de Marseille à l’avance ?',
     answer:
-      'Oui. Le Super Éco et le P8 ne sont accessibles que sur réservation en ligne. Pour les autres parkings (P1, P3, P4, P5, P7), réserver à l’avance garantit votre place même en haute saison et permet souvent d’obtenir un tarif inférieur au barème sur place, avec annulation ou modification gratuite jusqu’à 24 h avant l’arrivée.'
+      'Oui. Le Super Éco et le P8 ne sont accessibles que sur réservation en ligne. Pour les autres parkings (P1, P3, P4, P5, P6, P7), réserver à l’avance garantit votre place même en haute saison et permet souvent d’obtenir un tarif inférieur au barème sur place, avec annulation ou modification gratuite jusqu’à 24 h avant l’arrivée.'
   },
   {
     question: 'Comment s’y retrouver sur le plan des parkings de Marseille-Provence ?',
     answer:
-      'Les parkings sont répartis le long des deux terminaux : P6 (couvert) et P5 (Éco) sont côte à côte, côté arrivées du Terminal 1 ; P1 (couvert) est devant les départs du Terminal 1, à côté du P4 ; P4 (couvert) et P3 sont situés côté gare routière, entre le Terminal 1 et le Terminal 2 ; P7, P8 et le Super Éco (8 à 13 minutes à pied, sans navette) couvrent les zones longue durée.'
+      'Les parkings sont répartis le long des deux terminaux : P6 (majoritairement couvert) et P5 (Éco) sont côte à côte, côté arrivées du Terminal 1 ; P1 (couvert) est devant les départs du Terminal 1, à côté du P4 ; P4 (couvert) et P3 sont situés côté gare routière, entre le Terminal 1 et le Terminal 2 ; P7, P8 et le Super Éco (8 à 10 minutes à pied, sans navette) couvrent les zones longue durée.'
   },
   {
     question: 'Voiture + parking ou Navette A1 (L91) depuis Marseille Saint-Charles ?',
@@ -137,10 +137,10 @@ const faqItems: FaqItem[] = [
       <div class="mt-5 grid gap-4 md:grid-cols-3">
         <div class="rounded-xl border border-primary-200 bg-background p-4">
           <p class="text-xs font-bold uppercase tracking-wide text-primary">Côté Terminal 1</p>
-          <h3 class="mt-1 text-sm font-bold text-foreground">P1, P6 (couverts) &amp; P5 (Éco)</h3>
+          <h3 class="mt-1 text-sm font-bold text-foreground">P1, P6 &amp; P5 (Éco)</h3>
           <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-muted">
-            <li>• <strong>P1 (22 €/j)</strong> : couvert, devant les départs du T1, à côté du P4.</li>
-            <li>• <strong>P6 (20,50 €/j)</strong> : couvert, côté arrivées T1.</li>
+            <li>• <NuxtLink to="/marseille-provence/parking-p1" class="font-bold text-primary underline">P1 (22 €/j)</NuxtLink> : couvert, devant les départs du T1, à côté du P4.</li>
+            <li>• <strong>P6 (20,50 €/j)</strong> : majoritairement couvert, côté arrivées T1.</li>
             <li>• <strong>P5 (13,90 €/j)</strong> : zone Éco juste à côté du P6, très pratique pour le T1.</li>
           </ul>
         </div>
@@ -160,7 +160,7 @@ const faqItems: FaqItem[] = [
           <h3 class="mt-1 text-sm font-bold text-foreground">P7, P8, Super Éco &amp; Privés</h3>
           <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-muted">
             <li>• <strong>P7 / P8 (13,90 €/j)</strong> : zones Éco officielles (P8 en ligne uniquement).</li>
-            <li>• <strong>Super Éco (dès 6–7 €/j, 4 j min.)</strong> : 8 à 13 min à pied sans navette.</li>
+            <li>• <NuxtLink to="/marseille-provence/parking-eco-super-eco" class="font-bold text-primary underline">Super Éco (dès 7 €/j, 4 j min.)</NuxtLink> : 8 à 10 min à pied sans navette.</li>
             <li>• <strong>Privés Marignane (~41–50 €/7 j)</strong> : hors site, transfert navette inclus.</li>
           </ul>
         </div>
@@ -198,6 +198,8 @@ const faqItems: FaqItem[] = [
         />
       </div>
     </section>
+
+    <PrivateTransferNotice :airport="mrs" placement="mrs_parking_transfert_prive" />
 
     <div class="mt-10">
       <FaqAccordion

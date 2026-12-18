@@ -8,7 +8,7 @@ import {
 import { buildNginxAffiliateRedirects } from '#shared/utils/nginxRedirects'
 
 describe('shared/data/affiliates.ts — catalogue et résolution des liens', () => {
-  const expectedSlugs: AffiliateSlug[] = [
+  const pendingSlugs: AffiliateSlug[] = [
     'flibco-bva',
     'flixbus-bsl',
     'parclick-bva',
@@ -24,10 +24,22 @@ describe('shared/data/affiliates.ts — catalogue et résolution des liens', () 
     'airhelp'
   ]
 
-  it('contient exactement les programmes attendus en statut pending avec fallback https', () => {
-    expect(Object.keys(AFFILIATES)).toEqual(expectedSlugs)
+  it('contient les programmes pending avec fallback https et les partenaires Travelpayouts actifs', () => {
+    const activeUrls = {
+      welcome_pickups_bva: 'https://tpk.lv/2F8WruU1',
+      kiwitaxi_bva: 'https://kiwitaxi.tpk.lv/RLzEiWq8',
+      welcome_pickups_mrs: 'https://tpk.lv/siQRNrBV',
+      airhelp_bva: 'https://airhelp.tpk.lv/oxaWNm1e',
+      airhelp_mrs: 'https://airhelp.tpk.lv/oxaWNm1e'
+    } as const
+    expect(Object.keys(AFFILIATES).sort()).toEqual(
+      [...pendingSlugs, ...Object.keys(activeUrls)].sort()
+    )
+    for (const [slug, url] of Object.entries(activeUrls)) {
+      expect(resolveAffiliateUrl(slug as AffiliateSlug)).toBe(url)
+    }
 
-    for (const slug of expectedSlugs) {
+    for (const slug of pendingSlugs) {
       const entry = AFFILIATES[slug]
       expect(entry.slug).toBe(slug)
       expect(entry.status).toBe('pending')

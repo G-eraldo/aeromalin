@@ -87,7 +87,7 @@ const SILO_CONFIGS: Record<'paris-beauvais' | 'marseille-provence', SiloConfig> 
         to: '/marseille-provence/parking-eco-super-eco',
         title: 'Parkings Éco (P5/P7/P8), Super Éco & P4',
         tag: 'Longue durée',
-        description: 'Comparatif des offres longue durée officielles (8–13 min à pied) face aux privés.'
+        description: 'Comparatif des offres longue durée officielles (8–10 min à pied) face aux privés.'
       },
       {
         to: '/marseille-provence/parking-p1',
@@ -105,7 +105,7 @@ const SILO_CONFIGS: Record<'paris-beauvais' | 'marseille-provence', SiloConfig> 
         to: '/marseille-provence/parking-sans-cles',
         title: 'Parkings sans laisser ses clés',
         tag: 'Sécurité véhicule',
-        description: 'Officiels 100 % clés en poche, privés avec option clés et différence avec les voituriers.'
+        description: 'Stationnement autonome, privés avec option clés et différence avec les voituriers.'
       }
     ]
   }

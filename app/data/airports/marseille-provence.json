@@ -4,7 +4,7 @@
   "iata": "MRS",
   "lastVerified": "2026-12-18",
   "officialParkingLinkKey": "official_mrs_parking",
-  "officialParkingSourceUrl": "https://www.marseille.aeroport.fr/parkings-et-acces/parkings",
+  "officialParkingSourceUrl": "https://www.marseille.aeroport.fr/parkings-et-acces/parkings/tarifs-plans",
   "officialParkingSourceDomain": "marseille.aeroport.fr",
   "rankedOfficialParkingId": "eco",
   "variableOfficialParkingId": "super-eco",
@@ -34,7 +34,7 @@
     {
       "id": "p1",
       "name": "Parking officiel P1 (Couvert — Proximité)",
-      "access": "Couvert, au plus près des terminaux (à pied, sans navette)",
+      "access": "Couvert, à 1 min du T1 et 5 min du T2 à pied",
       "priceType": "published_onsite_grid",
       "day1": 22,
       "days2": 44,
@@ -44,12 +44,12 @@
       "notes": "Barème public sur place : 22 €/24h. Idéal pour les courts séjours ou un accès rapide au Terminal 1.",
       "isLivePrice": false,
       "verifiedAt": "2026-12-18",
-      "sourceUrl": "https://www.marseille.aeroport.fr/parkings-et-acces/parkings"
+      "sourceUrl": "https://www.marseille.aeroport.fr/parkings-et-acces/parkings/tarifs-plans"
     },
     {
       "id": "p4",
-      "name": "Parkings officiels P4 / P6 (Couverts — Proximité)",
-      "access": "Couverts, proximité intermédiaire des terminaux (à pied, sans navette)",
+      "name": "Parkings officiels P4 / P6 (Proximité)",
+      "access": "P4 couvert à 2 min du T2, P6 majoritairement couvert à 2 min du T1",
       "priceType": "published_onsite_grid",
       "day1": 20.5,
       "days2": 41,
@@ -59,7 +59,7 @@
       "notes": "Barème public sur place : 20,50 €/24h. Des remises sont parfois proposées en réservation anticipée sur la boutique AMP.",
       "isLivePrice": false,
       "verifiedAt": "2026-12-18",
-      "sourceUrl": "https://www.marseille.aeroport.fr/parkings-et-acces/parkings"
+      "sourceUrl": "https://www.marseille.aeroport.fr/parkings-et-acces/parkings/tarifs-plans"
     },
     {
       "id": "p3",
@@ -74,7 +74,7 @@
       "notes": "Barème public sur place : 15,90 €/24h. Offres en ligne ponctuelles sur la boutique AMP.",
       "isLivePrice": false,
       "verifiedAt": "2026-12-18",
-      "sourceUrl": "https://www.marseille.aeroport.fr/parkings-et-acces/parkings"
+      "sourceUrl": "https://www.marseille.aeroport.fr/parkings-et-acces/parkings/tarifs-plans"
     },
     {
       "id": "eco",
@@ -89,12 +89,12 @@
       "notes": "Barème public de référence : 13,90 €/24h sur P5/P7. Option officielle la plus équilibrée sans contrainte de durée minimale.",
       "isLivePrice": false,
       "verifiedAt": "2026-12-18",
-      "sourceUrl": "https://www.marseille.aeroport.fr/parkings-et-acces/parkings"
+      "sourceUrl": "https://www.marseille.aeroport.fr/parkings-et-acces/parkings/tarifs-plans"
     },
     {
       "id": "super-eco",
       "name": "Parking officiel Super Éco (ex-Chèque Parking)",
-      "access": "8 à 13 min à pied des terminaux (sans navette), réservation en ligne obligatoire (4 jours min.)",
+      "access": "8 à 10 min à pied des terminaux (sans navette), réservation en ligne obligatoire (4 jours min.)",
       "priceType": "published_reference_grid",
       "day1": 13.9,
       "days2": 27.8,
@@ -103,10 +103,10 @@
       "extraDayAfter8": 13.9,
       "minDays": 4,
       "variableDisplayLabel": "Selon dates",
-      "notes": "Tarif en ligne variable dès 6–7 €/jour (environ 44–61 € la semaine hors pics, 4 jours minimum). Accès à pied (8–13 min) sans navette, tolérance ±4 h incluse ; dépassement ~13,90 €/j.",
+      "notes": "Tarif en ligne variable dès 7 €/jour (4 jours minimum). Accès à pied (8–10 min) sans navette, tolérance ±4 h incluse.",
       "isLivePrice": false,
       "verifiedAt": "2026-12-18",
-      "sourceUrl": "https://www.marseille.aeroport.fr/parkings-et-acces/parkings"
+      "sourceUrl": "https://store.marseille.aeroport.fr/fr_FR/reservation/parking/stationnement/"
     }
   ],
   "privateParkingEstimate": {
@@ -121,6 +121,18 @@
     "sourceUrl": "https://www.parkmundo.fr/parking-aeroport-marseille",
     "affiliateKey": "parkmundo-mrs"
   },
+  "flightCompensationKey": "airhelp_mrs",
+  "privateTransfers": [
+    {
+      "id": "welcome_pickups_mrs",
+      "name": "Welcome Pickups",
+      "description": "Transfert avec chauffeur, à réserver à l’avance. Une alternative à envisager en famille, en groupe (véhicules jusqu’à 8 personnes annoncés par l’opérateur), avec des bagages ou à une heure où la navette ne vous convient pas.",
+      "priceType": "variable_online",
+      "isLivePrice": false,
+      "verifiedAt": "2026-12-18",
+      "sourceUrl": "https://www.welcomepickups.com/fr/marseille/airport-taxi/"
+    }
+  ],
   "carCost": {
     "defaultDistanceKm": 27,
     "thermalCostPerKm": 0.13,

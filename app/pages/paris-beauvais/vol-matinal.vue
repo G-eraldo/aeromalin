@@ -236,6 +236,60 @@ const faqItems: FaqItem[] = [
       </div>
     </section>
 
+    <section class="mt-10" aria-labelledby="morning-transfer-heading">
+      <h2 id="morning-transfer-heading" class="text-xl font-bold text-foreground sm:text-2xl">
+        Autre possibilité : le transfert privé de nuit
+      </h2>
+      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
+        Si aucune navette matinale ne correspond à votre vol et que vous ne souhaitez pas dormir à
+        l’hôtel, un transfert privé peut être une alternative. Vérifiez que le sens Paris → Beauvais et
+        votre heure de prise en charge sont proposés : le tarif dépend de l’adresse, de la date, de
+        l’horaire et du véhicule.
+      </p>
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        <article
+          v-for="transfer in bva.privateTransfers"
+          :key="transfer.id"
+          class="flex flex-col justify-between rounded-2xl border border-border bg-background p-5 shadow-sm"
+        >
+          <div>
+            <h3 class="text-lg font-bold text-foreground">{{ transfer.name }}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{{ transfer.description }}</p>
+            <p class="mt-2 text-xs leading-relaxed text-muted">
+              <strong class="text-foreground">Sens Paris → Beauvais :</strong>
+              <template v-if="transfer.toAirportSourceUrl">
+                trajet
+                <a
+                  :href="transfer.toAirportSourceUrl"
+                  target="_blank"
+                  rel="nofollow noopener noreferrer"
+                  class="font-medium text-primary underline"
+                >référencé par {{ transfer.name }}</a>, horaire de nuit à vérifier.
+              </template>
+              <template v-else>
+                non confirmé à ce jour ; seul le sens aéroport → Paris a été vérifié.
+              </template>
+            </p>
+          </div>
+          <div class="mt-4 border-t border-border pt-4">
+            <AffiliateCTA
+              :affiliate-key="transfer.id"
+              label="Vérifier le tarif et la disponibilité"
+              :aria-label="`Vérifier le tarif et la disponibilité ${transfer.name} (nouvel onglet)`"
+              page-type="vol-matinal"
+              placement="bva_morning_transfert_prive"
+              variant="outline"
+              size="sm"
+              full-width
+            />
+          </div>
+        </article>
+      </div>
+      <p class="mt-3 text-xs text-muted">
+        Liens affiliés. L’ordre de présentation ne constitue pas un classement.
+      </p>
+    </section>
+
     <!-- Check-list 4h du matin -->
     <section class="mt-10 rounded-2xl border border-border bg-surface p-6" aria-labelledby="checklist-4am">
       <h2 id="checklist-4am" class="text-lg font-bold text-foreground">

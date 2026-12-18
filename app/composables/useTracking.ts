@@ -10,6 +10,7 @@ export interface CalculatorResultEvent {
 export interface AffiliateClickEvent {
   airport: string
   merchant: string
+  pageType?: string
   placement: string
 }
 
@@ -58,6 +59,7 @@ export function useTracking() {
     sendEvent('affiliate_click', {
       airport: params.airport,
       merchant: params.merchant,
+      ...(params.pageType && { page_type: params.pageType }),
       placement: params.placement
     })
   }
