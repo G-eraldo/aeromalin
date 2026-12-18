@@ -22,10 +22,10 @@ const breadcrumbs = [
 ]
 
 const upcomingAirports = [
+  { name: 'Marseille-Provence', iata: 'MRS', status: 'En préparation' },
   { name: 'Bordeaux-Mérignac', iata: 'BOD', status: 'Bientôt' },
   { name: 'Bâle-Mulhouse', iata: 'BSL', status: 'Bientôt' },
   { name: 'Lyon-Saint-Exupéry', iata: 'LYS', status: 'Bientôt' },
-  { name: 'Marseille-Provence', iata: 'MRS', status: 'Bientôt' },
   { name: 'Nantes-Atlantique', iata: 'NTE', status: 'Bientôt' },
   { name: 'Bruxelles-Charleroi', iata: 'CRL', status: 'Bientôt' }
 ]
