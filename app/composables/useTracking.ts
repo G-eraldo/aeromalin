@@ -10,23 +10,24 @@ export interface CalculatorResultEvent {
 export interface AffiliateClickEvent {
   airport: string
   merchant: string
-  pageType?: string
+  pageType: string
   placement: string
 }
 
 declare global {
   interface Window {
-    umami?: {
-      track: (eventName: string, data?: Record<string, string | number | boolean>) => void
-    }
+    dataLayer?: unknown[]
+    gtag?: (...args: unknown[]) => void
   }
 }
 
 /**
- * Tracking léger sans cookies, prêt pour Cloudflare Web Analytics ou Umami.
- * Aucun cookie ni identifiant personnel n'est stocké ou transmis en V1.
+ * Événements GA4, envoyés uniquement si l'accord du visiteur est valable au moment de l'action.
+ * Un événement antérieur à l'accord est perdu, jamais transmis après coup.
  */
 export function useTracking() {
+  const { read } = useConsent()
+
   const sendEvent = (
     eventName: 'calculator_result' | 'affiliate_click',
     payload: Record<string, string | number | boolean>
@@ -35,8 +36,8 @@ export function useTracking() {
       return
     }
 
-    if (typeof window !== 'undefined' && window.umami?.track) {
-      window.umami.track(eventName, payload)
+    if (read()?.analytics) {
+      window.gtag?.('event', eventName, payload)
     }
 
     if (import.meta.dev) {
@@ -59,7 +60,7 @@ export function useTracking() {
     sendEvent('affiliate_click', {
       airport: params.airport,
       merchant: params.merchant,
-      ...(params.pageType && { page_type: params.pageType }),
+      page_type: params.pageType,
       placement: params.placement
     })
   }

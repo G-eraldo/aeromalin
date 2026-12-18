@@ -39,7 +39,7 @@ app/
 ├── composables/
 │   ├── useAeroSeo.ts            # SEO, canonicals, og:image et JSON-LD (Organization/WebSite/Article)
 │   ├── useBeauvaisData.ts       # Accès typé aux données vérifiées BVA
-│   └── useTracking.ts           # Événements sans cookies (prêt Cloudflare Web Analytics / Umami)
+│   └── useTracking.ts           # Événements GA4, envoyés avec l'accord du visiteur
 ├── config/
 │   ├── affiliates.ts            # URLs sortantes centralisées (rel affiliés vs sources officielles)
 │   └── site.ts                  # Constantes globales (SITE_URL, EDITORIAL_YEAR, DEFAULT_OG_IMAGE)
@@ -54,6 +54,13 @@ public/
 tests/
 └── calculator.test.ts           # Suite de tests unitaires Vitest
 ```
+
+## Mesure d’audience et consentement
+
+- `NUXT_PUBLIC_GA_ID=G-XXXXXXXXXX` (identifiant public), lu **au build** car le site est statique. Valeur de production dans le `Dockerfile`, surchargeable par un *build argument* Dokploy (l’onglet Environment n’a pas d’effet). Vide en local : aucun GA4.
+- GA4 et le script Travelpayouts (Mitgo) ne sont chargés qu’après accord, chacun séparément (`app/plugins/consent.client.ts`).
+- Dans le flux GA4, désactiver les **mesures améliorées** : le site envoie lui-même `page_view`, elles créeraient des doublons.
+- Dimensions personnalisées (portée événement) à déclarer : `airport`, `merchant`, `page_type`, `placement`.
 
 ## Maintenance éditoriale
 

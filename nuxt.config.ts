@@ -19,6 +19,13 @@ export default defineNuxtConfig({
     strict: true
   },
 
+  runtimeConfig: {
+    public: {
+      // Identifiant de mesure GA4 (G-XXXXXXXXXX, public), surchargé par NUXT_PUBLIC_GA_ID. Vide : aucun GA4.
+      gaId: ''
+    }
+  },
+
   site: {
     url: 'https://aeromalin.fr',
     name: 'AeroMalin',

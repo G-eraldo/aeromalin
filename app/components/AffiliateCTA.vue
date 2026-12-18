@@ -8,7 +8,6 @@ interface Props {
   label?: string
   airport?: string
   placement: string
-  pageType?: string
   variant?: 'cta' | 'primary' | 'outline'
   size?: 'sm' | 'md' | 'lg'
   fullWidth?: boolean
@@ -17,7 +16,6 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   label: undefined,
   airport: 'paris-beauvais',
-  pageType: undefined,
   variant: 'cta',
   size: 'md',
   fullWidth: false
@@ -67,7 +65,10 @@ const computedClasses = computed(() => [
 ])
 
 // Un clic avant l'hydratation échappe à Vue : l'attribut inline le note, onMounted le transmet.
-const earlyClickAttrs = { onclick: 'this.dataset.earlyClick=1' }
+const earlyClickAttrs = {
+  onclick: 'this.dataset.earlyClick=1',
+  onauxclick: 'if(event.button===1)this.dataset.earlyClick=1'
+}
 const instance = getCurrentInstance()
 
 function takeEarlyClick(): boolean {
@@ -86,7 +87,7 @@ function handleClick() {
   trackAffiliateClick({
     airport: props.airport,
     merchant: props.affiliateKey,
-    pageType: props.pageType ?? (route.path.split('/').filter(Boolean).at(-1) || 'accueil'),
+    pageType: route.path.split('/').filter(Boolean).pop() ?? 'accueil',
     placement: props.placement
   })
 }
@@ -99,6 +100,7 @@ function handleClick() {
     v-bind="earlyClickAttrs"
     :class="computedClasses"
     @click="handleClick"
+    @auxclick.middle="handleClick"
   >
     <span>{{ buttonLabel }}</span>
     <svg
@@ -122,9 +124,7 @@ function handleClick() {
     :href="entry.url"
     target="_blank"
     :rel="OFFICIAL_REL"
-    v-bind="earlyClickAttrs"
     :class="computedClasses"
-    @click="handleClick"
   >
     <span>{{ buttonLabel }}</span>
     <svg

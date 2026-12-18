@@ -276,7 +276,6 @@ const faqItems: FaqItem[] = [
               :affiliate-key="transfer.id"
               label="Vérifier le tarif et la disponibilité"
               :aria-label="`Vérifier le tarif et la disponibilité ${transfer.name} (nouvel onglet)`"
-              page-type="vol-matinal"
               placement="bva_morning_transfert_prive"
               variant="outline"
               size="sm"

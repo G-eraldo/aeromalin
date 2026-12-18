@@ -3,6 +3,7 @@ import { EDITORIAL_YEAR } from '~/config/site'
 
 const route = useRoute()
 const mobileMenuOpen = ref(false)
+const { bannerOpen } = useConsent()
 
 const navLinks = [
   { label: 'Parkings', to: '/paris-beauvais/parking' },
@@ -245,6 +246,11 @@ function isActive(to: string): boolean {
                   Mentions légales &amp; confidentialité
                 </NuxtLink>
               </li>
+              <li>
+                <button type="button" class="transition hover:text-primary" @click="bannerOpen = true">
+                  Gérer mes cookies
+                </button>
+              </li>
             </ul>
           </div>
         </div>
@@ -264,5 +270,9 @@ function isActive(to: string): boolean {
         </div>
       </div>
     </footer>
+
+    <ClientOnly>
+      <ConsentBanner v-if="bannerOpen" />
+    </ClientOnly>
   </div>
 </template>

@@ -363,7 +363,6 @@ const faqItems: FaqItem[] = [
               :affiliate-key="transfer.id"
               label="Voir les tarifs"
               :aria-label="`Voir les tarifs ${transfer.name} (nouvel onglet)`"
-              page-type="navette-paris"
               placement="bva_navette_transfert_prive"
               variant="outline"
               size="sm"

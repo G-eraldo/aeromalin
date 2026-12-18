@@ -7,7 +7,7 @@ const lastVerifiedLongFr = formatDateLongFr(bva.lastVerified)
 useAeroSeo({
   title: 'Mentions légales, Confidentialité & Contact | AeroMalin',
   description:
-    'Mentions légales d’AeroMalin.fr (La Fabrique du Code — Gérald François), hébergement IONOS, confidentialité sans cookies publicitaires et contact.',
+    'Mentions légales d’AeroMalin.fr (La Fabrique du Code — Gérald François), hébergement IONOS, cookies, confidentialité et contact.',
   path: '/mentions-legales',
   schemaType: 'webpage',
   dateModified: bva.lastVerified
@@ -17,6 +17,8 @@ const breadcrumbs = [
   { label: 'Accueil', to: '/' },
   { label: 'Mentions légales & Confidentialité', to: '/mentions-legales' }
 ]
+
+const { analyticsOffered, bannerOpen } = useConsent()
 </script>
 
 <template>
@@ -116,17 +118,39 @@ const breadcrumbs = [
         </p>
       </section>
 
-      <section class="rounded-2xl border border-border bg-background p-6">
+      <section id="cookies" class="scroll-mt-24 rounded-2xl border border-border bg-background p-6">
         <h2 class="text-lg font-bold text-foreground">4. Données personnelles &amp; Cookies</h2>
         <p class="mt-2">
-          En V1, AeroMalin.fr n’utilise <strong>aucun cookie publicitaire</strong>, aucun traceur
-          inter-sites et ne collecte aucune donnée personnelle via formulaire ou compte utilisateur.
+          AeroMalin.fr ne collecte aucune donnée via formulaire ou compte utilisateur. Les services
+          ci-dessous ne sont chargés <strong>qu’avec votre accord</strong>, donné séparément pour chacun :
+        </p>
+        <ul class="mt-2 list-disc space-y-2 pl-5">
+          <li v-if="analyticsOffered">
+            <strong>Mesure d’audience — Google Analytics 4 (Google) :</strong> pages vues, clics vers les
+            partenaires et utilisation du calculateur, sans signaux publicitaires. Cookies
+            <code>_ga</code>, conservés 13 mois au maximum. Des données peuvent être traitées hors de
+            l’Union européenne.
+          </li>
+          <li>
+            <strong>Affiliation — Travelpayouts :</strong> script de suivi des liens partenaires, servi par
+            le domaine emrldtp.com, qui reçoit des données de navigation sur le site. Cookie de session
+            <code>am_user_session</code>, d’une durée d’environ 30 minutes.
+          </li>
+        </ul>
+        <p class="mt-2">
+          Votre choix est conservé six mois dans votre navigateur. Vous pouvez le modifier ou retirer
+          votre accord à tout moment :
+          <button
+            type="button"
+            class="font-medium text-primary underline hover:no-underline"
+            @click="bannerOpen = true"
+          >
+            gérer mes cookies
+          </button>.
         </p>
         <p class="mt-2">
-          La mesure d’audience technique est conçue pour fonctionner sans cookies et sans stockage
-          d’identifiant personnel (type Cloudflare Web Analytics ou Umami). Lorsque vous cliquez sur un
-          lien sortant vers un partenaire, la politique de confidentialité et les cookies de ce site
-          tiers s’appliquent dès votre arrivée sur son domaine.
+          Lorsque vous cliquez sur un lien sortant vers un partenaire, la politique de confidentialité et
+          les cookies de ce site tiers s’appliquent dès votre arrivée sur son domaine.
         </p>
         <p class="mt-2">
           Pour toute question, demande de rectification tarifaire ou droit de réponse, vous pouvez nous

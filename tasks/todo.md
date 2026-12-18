@@ -82,7 +82,7 @@ lien (`parkmundo_beauvais`). Google risque de n'en garder qu'une, ou aucune.
 > et ne publier un nouvel aéroport qu’après relevé manuel daté des grilles officielles, privées et navettes.
 
 - [ ] AirHelp BVA : remplacer le lien provisoire par celui au sous-ID `aeromalin_bva_airhelp` (`shared/data/affiliates.ts`)
-- [ ] Installer ou confirmer le script Umami : sans lui, `affiliate_click` n’est envoyé nulle part
+- [x] Mesure d’audience : GA4 avec consentement à la place d’Umami (`app/plugins/consent.client.ts`)
 
 ### Silo 1 — Paris-Beauvais (BVA) · Actif (validation Lot 0 + 28 j Search Console)
 Mots-clés prioritaires OpenSEO (KD 0–7) déjà mappés sur les pages :
