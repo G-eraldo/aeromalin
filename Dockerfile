@@ -9,7 +9,7 @@ ARG NUXT_PUBLIC_GA_ID=G-09FGSRB3PT
 ENV NUXT_PUBLIC_GA_ID=$NUXT_PUBLIC_GA_ID
 RUN npm run generate && node scripts/generate-nginx-redirects.mjs
 
-FROM nginx:1.27-alpine
+FROM nginx:1.30-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/.output/affiliates.nginx.conf /etc/nginx/snippets/affiliates.conf
 COPY --from=build /app/.output/public /usr/share/nginx/html
