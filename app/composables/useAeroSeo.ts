@@ -49,6 +49,11 @@ export function useAeroSeo(options: AeroSeoOptions): void {
   const resolvedOgType =
     options.ogType ?? (options.schemaType === 'article' ? 'article' : 'website')
   const publishedDate = options.datePublished ?? FIRST_PUBLISHED_DATE
+  // Évite d’émettre une date de modification antérieure à la date de publication (ex. relevé tarifaire du 17/12 pour un article publié le 18/12).
+  const modifiedDate =
+    options.dateModified && options.dateModified >= publishedDate
+      ? options.dateModified
+      : undefined
 
   useSeoMeta({
     title: options.title,
@@ -65,7 +70,7 @@ export function useAeroSeo(options: AeroSeoOptions): void {
     ogImageWidth: DEFAULT_OG_IMAGE_WIDTH,
     ogImageHeight: DEFAULT_OG_IMAGE_HEIGHT,
     articlePublishedTime: resolvedOgType === 'article' ? publishedDate : undefined,
-    articleModifiedTime: resolvedOgType === 'article' ? options.dateModified : undefined,
+    articleModifiedTime: resolvedOgType === 'article' ? modifiedDate : undefined,
     twitterCard: 'summary_large_image',
     twitterTitle: options.title,
     twitterDescription: options.description,
@@ -146,8 +151,8 @@ export function useAeroSeo(options: AeroSeoOptions): void {
         }
       }
     }
-    if (options.dateModified) {
-      articleSchema.dateModified = options.dateModified
+    if (modifiedDate) {
+      articleSchema.dateModified = modifiedDate
     }
     scripts.push({
       key: 'page-schema-jsonld',
@@ -168,8 +173,8 @@ export function useAeroSeo(options: AeroSeoOptions): void {
         url: `${SITE_URL}/`
       }
     }
-    if (options.dateModified) {
-      webPageSchema.dateModified = options.dateModified
+    if (modifiedDate) {
+      webPageSchema.dateModified = modifiedDate
     }
     scripts.push({
       key: 'page-schema-jsonld',

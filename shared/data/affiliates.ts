@@ -123,7 +123,6 @@ export const AFFILIATES = defineAffiliates({
     affiliateUrl: 'https://kiwitaxi.tpk.lv/RLzEiWq8',
     fallbackUrl: 'https://kiwitaxi.com/fr/france/paris-transfert-aeroport-beauvais'
   },
-  // Lien provisoire : à remplacer par celui au sous-ID aeromalin_bva_airhelp.
   airhelp_bva: {
     slug: 'airhelp_bva',
     name: 'AirHelp',
@@ -131,7 +130,7 @@ export const AFFILIATES = defineAffiliates({
     category: 'compensation',
     airport: 'BVA',
     status: 'active',
-    affiliateUrl: 'https://airhelp.tpk.lv/oxaWNm1e',
+    affiliateUrl: 'https://airhelp.tpk.lv/KxeKYbJf',
     fallbackUrl: 'https://www.airhelp.com/fr/'
   },
   omio: {
@@ -151,7 +150,7 @@ export const AFFILIATES = defineAffiliates({
     category: 'hotel',
     airport: 'BVA',
     status: 'active',
-    affiliateUrl: 'https://tatrck.com/h/0Hu30_fr0V7N?model=cpa&s=aeromalin_bva_hotel&url=https%3A%2F%2Fwww.booking.com%2Fairport%2Ffr%2Fbva.fr.html',
+    affiliateUrl: 'https://tatrck.com/h/0Hu30_fr0V7N?model=cpc&url=https%3A%2F%2Fwww.booking.com%2Fairport%2Ffr%2Fbva.fr.html',
     fallbackUrl: 'https://www.booking.com/airport/fr/bva.fr.html'
   },
   discovercars: {

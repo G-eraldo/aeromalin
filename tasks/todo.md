@@ -145,3 +145,7 @@ Préparer en parallèle du Lot 0, publier après validation Search Console de Be
 ### Calculateur — deux modes
 - [x] « Je cherche un parking » par défaut, « Je pars de Paris » sur `/outils` et `/paris-beauvais/navette-paris`, choix du visiteur conservé.
 - [ ] Branche `feat/silo-marseille-provence` : après y avoir intégré `main`, adapter à chaque aéroport les intitulés du calculateur (« Je pars de Paris », « Mon parking à Beauvais », « Paris ↔ Beauvais ») et les pages qui ouvrent sur la navette (`SHUTTLE_PAGES`). Les ranger dans le JSON de l'aéroport, avec des libellés courts qui tiennent à 320 px.
+
+### Liens partenaires
+- [x] Booking en CPC (pas de CPA dans Takeads), une fiche par hôtel ; lien AirHelp définitif.
+- [ ] Début janvier 2027 : vérifier dans Takeads que les tarifs CPC Booking sont reconduits après le 31/12/2026 et que la France est couverte.

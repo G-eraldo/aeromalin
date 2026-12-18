@@ -27,7 +27,7 @@ const { result, days } = useBeauvaisBudget()
         <p>{{ hotel.access }}</p>
         <p class="my-3">{{ hotel.parking }}</p>
         <div class="mt-auto">
-          <AffiliateCTA affiliate-key="booking-bva" placement="bva_hotels" label="Voir les hôtels sur Booking.com" full-width />
+          <AffiliateCTA affiliate-key="booking-bva" :placement="hotel.code === 'B632' ? 'bva_hotels_ibis_budget' : 'bva_hotels_ibis'" label="Voir cet hôtel sur Booking.com" full-width />
         </div>
       </article>
     </div>
