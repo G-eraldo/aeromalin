@@ -13,17 +13,28 @@ describe('shared/data/affiliates.ts — catalogue et résolution des liens', () 
     'flixbus-bsl',
     'parclick-bva',
     'parkmundo-bva',
-    'looking4-bva',
     'welcome-pickups',
     'omio',
-    'booking-bva',
     'discovercars',
     'airhelp'
   ]
 
-  it('contient les 10 programmes pending avec fallback https et les 3 partenaires Travelpayouts actifs', () => {
+  it('contient les 8 programmes pending avec fallback https et les 5 partenaires actifs', () => {
     expect(Object.keys(AFFILIATES).sort()).toEqual(
-      [...pendingSlugs, 'welcome_pickups_bva', 'kiwitaxi_bva', 'airhelp_bva'].sort()
+      [
+        ...pendingSlugs,
+        'looking4-bva',
+        'booking-bva',
+        'welcome_pickups_bva',
+        'kiwitaxi_bva',
+        'airhelp_bva'
+      ].sort()
+    )
+    expect(resolveAffiliateUrl('looking4-bva')).toBe(
+      'https://tatrck.com/h/0Hu30_fr0esf?model=cpa&s=aeromalin_bva_parking&url=https%3A%2F%2Fwww.looking4.com%2Ffr%2Fparking-a-aeroport%2Fparis-beauvais-bva'
+    )
+    expect(resolveAffiliateUrl('booking-bva')).toBe(
+      'https://tatrck.com/h/0Hu30_fr0V7N?model=cpa&s=aeromalin_bva_hotel&url=https%3A%2F%2Fwww.booking.com%2Fairport%2Ffr%2Fbva.fr.html'
     )
     expect(resolveAffiliateUrl('welcome_pickups_bva')).toBe('https://tpk.lv/2F8WruU1')
     expect(resolveAffiliateUrl('kiwitaxi_bva')).toBe('https://kiwitaxi.tpk.lv/RLzEiWq8')

@@ -102,7 +102,7 @@ const faqItems: FaqItem[] = [
       </p>
       <div class="mt-4 flex flex-wrap gap-3">
         <AffiliateCTA
-          affiliate-key="parkmundo-bva"
+          affiliate-key="looking4-bva"
           label="Comparer les offres de parkings privés BVA"
           placement="bva_airparking_hero_compare"
         />

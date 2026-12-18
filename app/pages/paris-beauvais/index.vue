@@ -52,7 +52,7 @@ useAeroSeo({
               <AffiliateCTA affiliate-key="aerobus_official" placement="hub_aerobus" variant="outline" label="Aérobus" class="grow" />
               <AffiliateCTA affiliate-key="flibco-bva" placement="hub_flibco" variant="outline" :label="'Flibco, dès ' + formatEur(flibco.adultOneWayMin) + ' l’aller'" class="grow" />
             </div>
-            <AffiliateCTA v-else :affiliate-key="option.affiliateKey" placement="hub_parking" variant="outline" full-width :label="option.privateLot ? 'Voir les offres ParkMundo' : 'Voir le parking P3'" />
+            <AffiliateCTA v-else :affiliate-key="option.affiliateKey" placement="hub_parking" variant="outline" full-width :label="option.privateLot ? 'Voir les offres Looking4Parking' : 'Voir le parking P3'" />
             <NuxtLink class="am-link mt-4 block text-sm" :to="option.bus ? '/paris-beauvais/navette-paris' : '/paris-beauvais/parking'">
               {{ option.bus ? 'Comparer les navettes et les arrêts' : 'Comparer les parkings privés et officiels' }} →
             </NuxtLink>
