@@ -47,3 +47,11 @@ test('Le budget du groupe compare toujours la meilleure voiture à l’Aérobus'
   const parking = simulate({ adults: 5, carMode: 'parking_only' })
   assert.equal(parking.verdict, 'Parking privé · 35 € de moins que le parking P3 ou P4 · Aérobus hors classement')
 })
+
+test('Le conseil compare le stationnement seul et tient compte du devis', () => {
+  assert.match(simulate({ days: 1 }).parkingTip, /P3 ou P4 coûte 20/)
+  assert.match(simulate({ days: 2 }).parkingTip, /même prix/)
+  assert.match(simulate({ days: 8 }).parkingTip, /privé revient à 70/)
+  assert.match(simulate({ days: 14, carMode: 'parking_only' }).parkingTip, /privé revient à 100/)
+  assert.match(simulate({ customPrivatePrice: 120 }).parkingTip, /votre devis.*P3 ou P4 coûte 15/)
+})

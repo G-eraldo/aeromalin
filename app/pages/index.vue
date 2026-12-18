@@ -72,7 +72,7 @@ useAeroSeo({
           <b>Vous partez en voiture ?</b>
           <p class="text-xs text-muted">{{ partnerNote }}</p>
         </div>
-        <AffiliateCTA affiliate-key="looking4-bva" label="Comparer les parkings sur Looking4Parking" placement="home_parking_partner" variant="outline" />
+        <AffiliateCTA affiliate-key="looking4-bva" placement="home_parking_partner" variant="outline" />
       </div>
       <div class="am-strip">
         <div><b>Votre vol décolle tôt ?</b><p class="text-muted">Les options pour arriver à Beauvais dès 4 h du matin.</p></div>

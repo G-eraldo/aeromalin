@@ -158,7 +158,6 @@ const faqItems: FaqItem[] = [
           <div class="mt-4 pt-3 border-t border-border">
             <AffiliateCTA
               affiliate-key="looking4-bva"
-              label="Comparer les parkings privés BVA"
               placement="bva_keyless_private"
               size="sm"
               full-width

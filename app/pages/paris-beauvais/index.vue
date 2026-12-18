@@ -8,6 +8,7 @@ const [a01, a04, flibco] = ['aerobus-a01', 'aerobus-a04', 'flibco-paris'].map(id
 const weekPrice = id => formatEur(calculateOfficialParkingPrice(airport.officialParkings.find(lot => lot.id === id), 7))
 const breadcrumbs = [{ label: 'Accueil', to: '/' }, { label: 'Paris-Beauvais (BVA)', to: '/paris-beauvais' }]
 const guides = [
+  ['hotels', 'Hôtels près de Beauvais-Tillé', 'Comparer la nuit, le parking et le transfert au terminal.'],
   ['parking-p4', 'Parking P4 · Accès à pied et tarifs', 'Prix en ligne relevés, 10 min de marche sans navette et réservation en ligne obligatoire.'],
   ['parking-sans-cles', 'Où stationner en gardant ses clés ?', 'Parkings officiels, options privées et précautions chez un particulier.'],
   ['avis-jt-parking', 'JT Parking Beauvais', 'Clés, navette, horaires, annulation et alternatives chiffrées.'],
@@ -52,7 +53,7 @@ useAeroSeo({
               <AffiliateCTA affiliate-key="aerobus_official" placement="hub_aerobus" variant="outline" label="Aérobus" class="grow" />
               <AffiliateCTA affiliate-key="flibco-bva" placement="hub_flibco" variant="outline" :label="'Flibco, dès ' + formatEur(flibco.adultOneWayMin) + ' l’aller'" class="grow" />
             </div>
-            <AffiliateCTA v-else :affiliate-key="option.affiliateKey" placement="hub_parking" variant="outline" full-width :label="option.privateLot ? 'Voir les offres Looking4Parking' : 'Voir les parkings P3 et P4'" />
+            <AffiliateCTA v-else :affiliate-key="option.affiliateKey" placement="hub_parking" variant="outline" full-width :label="option.privateLot ? undefined : 'Voir les parkings P3 et P4'" />
             <NuxtLink class="am-link mt-4 block text-sm" :to="option.bus ? '/paris-beauvais/navette-paris' : '/paris-beauvais/parking'">
               {{ option.bus ? 'Comparer les navettes et les arrêts' : 'Comparer les parkings privés et officiels' }} →
             </NuxtLink>

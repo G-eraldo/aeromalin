@@ -10,13 +10,13 @@ const DEFAULT_PARTNER_LABELS: Record<AffiliateSlug, string> = {
   'flixbus-bsl': 'Voir les trajets FlixBus',
   'parclick-bva': 'Consulter Parclick',
   'parkmundo-bva': 'Comparer les parkings privés sur ParkMundo',
-  'looking4-bva': 'Voir les offres Looking4Parking',
+  'looking4-bva': 'Comparer les prix sur Looking4Parking',
   'welcome-pickups': 'Estimer un transfert privé Welcome Pickups',
   welcome_pickups_bva: 'Voir les tarifs',
   kiwitaxi_bva: 'Voir les tarifs',
   airhelp_bva: 'Vérifier mon éligibilité',
   omio: 'Comparer les billets de train et bus sur Omio',
-  'booking-bva': 'Voir les hôtels proches de Beauvais-Tillé',
+  'booking-bva': 'Voir les disponibilités sur Booking.com',
   discovercars: 'Comparer les locations de voiture sur Discover Cars',
   airhelp: 'Vérifier votre indemnisation sur AirHelp'
 }

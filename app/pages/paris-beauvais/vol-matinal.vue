@@ -184,7 +184,6 @@ const faqItems: FaqItem[] = [
           <div class="mt-4 flex flex-col gap-2 border-t border-border pt-4">
             <AffiliateCTA
               affiliate-key="looking4-bva"
-              label="Comparer les parkings privés BVA"
               placement="bva_morning_private_parking"
               variant="cta"
               size="sm"
@@ -219,9 +218,9 @@ const faqItems: FaqItem[] = [
             </ul>
           </div>
           <div class="mt-4 flex flex-col gap-2 border-t border-border pt-4">
+            <NuxtLink class="am-link text-sm" to="/paris-beauvais/hotels">Comparer les hôtels et le coût du transfert →</NuxtLink>
             <AffiliateCTA
               affiliate-key="booking-bva"
-              label="Voir les hôtels proches de BVA"
               placement="bva_morning_hotels"
               variant="outline"
               size="sm"
@@ -231,7 +230,7 @@ const faqItems: FaqItem[] = [
               to="/paris-beauvais/parking#calculateur"
               class="text-center text-xs font-semibold text-primary underline hover:no-underline"
             >
-              Simuler le coût parking dans le calculateur →
+              Calculer mon budget parking →
             </NuxtLink>
           </div>
         </article>

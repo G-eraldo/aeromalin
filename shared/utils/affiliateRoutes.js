@@ -14,7 +14,10 @@ const placements = new Map([
     ['bva_airparking_hero_compare', 'bva_l4p_air'],
     ['bva_morning_private_parking', 'bva_l4p_morning']
   ])],
-  ['booking-bva', new Map([['bva_morning_hotels', 'bva_bkg_morning']])]
+  ['booking-bva', new Map([
+    ['bva_morning_hotels', 'bva_bkg_morning'],
+    ['bva_hotels', 'bva_bkg_hotels']
+  ])]
 ])
 
 export function affiliateRoute(slug, placement) {
