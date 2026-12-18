@@ -47,6 +47,8 @@ export interface P4ReferenceInfo {
   subtitle: string
   overstayReferencePrice: number
   carTripCost: number
+  minDays?: number
+  variablePriceHint?: string
   isCheapest: false
   excludedFromRanking: true
   affiliateKey: AffiliateKey
@@ -378,6 +380,8 @@ export function compareAirportOptions(
     subtitle: p4.access,
     overstayReferencePrice: p4OverstayRef,
     carTripCost,
+    minDays: p4.minDays,
+    variablePriceHint: p4.variableDisplayLabel,
     isCheapest: false,
     excludedFromRanking: true,
     affiliateKey: officialParkingKey,

@@ -533,7 +533,7 @@ onBeforeUnmount(() => {
             </div>
           </div>
 
-          <!-- Carte séparée P4 : exclu du classement car prix réservable variable selon les dates -->
+          <!-- Carte séparée offre longue durée variable (P4 BVA / Super Éco MRS) : exclue du classement -->
           <div class="grid gap-3 rounded-xl border border-dashed border-primary-200 bg-surface/80 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4">
             <div class="min-w-0">
               <h3 class="text-sm font-bold text-foreground sm:text-base">
@@ -545,7 +545,20 @@ onBeforeUnmount(() => {
               <p class="mt-0.5 text-xs text-muted">
                 {{ comparison.p4Reference.subtitle }}
               </p>
-              <p class="mt-1 text-[11px] text-muted">
+              <p
+                v-if="comparison.p4Reference.minDays && comparison.normalizedInput.days < comparison.p4Reference.minDays"
+                class="mt-1 text-[11px] font-medium text-muted"
+              >
+                Offre non disponible pour {{ comparison.normalizedInput.days }} jour{{ comparison.normalizedInput.days > 1 ? 's' : '' }}
+                (durée minimale requise : {{ comparison.p4Reference.minDays }} jours).
+              </p>
+              <p
+                v-else-if="comparison.p4Reference.variablePriceHint"
+                class="mt-1 text-[11px] text-muted"
+              >
+                {{ comparison.p4Reference.notes }}
+              </p>
+              <p v-else class="mt-1 text-[11px] text-muted">
                 Barème public de dépassement ({{ comparison.normalizedInput.days }} j) :
                 {{ formatEur(comparison.p4Reference.overstayReferencePrice) }} (non réservable ; prix en ligne selon vos dates).
               </p>
@@ -553,7 +566,13 @@ onBeforeUnmount(() => {
 
             <div class="flex items-center justify-between gap-4 border-t border-border/60 pt-3 sm:justify-end sm:border-t-0 sm:pt-0">
               <div class="text-left sm:w-28 sm:text-right">
-                <p class="text-sm font-bold leading-snug text-primary">
+                <p
+                  v-if="comparison.p4Reference.minDays && comparison.normalizedInput.days < comparison.p4Reference.minDays"
+                  class="text-xs font-bold leading-snug text-muted"
+                >
+                  {{ comparison.p4Reference.minDays }} j minimum
+                </p>
+                <p v-else class="text-sm font-bold leading-snug text-primary">
                   Prix selon vos dates
                 </p>
               </div>

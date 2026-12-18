@@ -209,6 +209,8 @@ describe('calculator.ts — Silo 2 Marseille-Provence (MRS)', () => {
     expect(result.secondBest?.id).toBe('private_parking')
     expect(result.secondBest?.totalPrice).toBe(53.02)
     expect(result.p4Reference.label).toContain('Super Éco')
+    expect(result.p4Reference.minDays).toBe(4)
+    expect(result.p4Reference.variablePriceHint).toBe('Selon dates')
     expect(result.p4Reference.isCheapest).toBe(false)
     expect(result.p4Reference.excludedFromRanking).toBe(true)
   })
