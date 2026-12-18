@@ -87,9 +87,13 @@ const breadcrumbs = [
           réservation (notamment ParkMundo, Looking4Parking, Parclick, Flibco, FlixBus, Welcome Pickups,
           Omio, Booking.com, Discover Cars et AirHelp) sont des liens affiliés transitant par
           <code class="rounded bg-background px-1.5 py-0.5 text-xs text-foreground">/go/...</code> et balisés avec
-          <code class="rounded bg-background px-1.5 py-0.5 text-xs text-foreground">rel="sponsored noopener noreferrer"</code>.
+          <code class="rounded bg-background px-1.5 py-0.5 text-xs text-foreground">rel="nofollow sponsored noopener noreferrer"</code>.
           Les liens vers les sources officielles et non commerciales (aéroport Paris-Beauvais,
           Aérobus officiel, TER SNCF) n’utilisent jamais l’attribut <code class="rounded bg-background px-1.5 py-0.5 text-xs text-foreground">sponsored</code>.
+        </p>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Les liens vers les services de transferts privés Welcome Pickups et Kiwitaxi passent par le
+          réseau d’affiliation Travelpayouts. Cette affiliation n’a aucun impact sur nos comparatifs.
         </p>
         <p class="mt-2 text-sm leading-relaxed text-muted">
           Si vous effectuez une réservation après avoir cliqué sur l’un de ces liens, AeroMalin peut

@@ -102,6 +102,40 @@
     "sourceUrl": "https://www.parkmundo.fr/parking-aeroport-beauvais",
     "affiliateKey": "parkmundo-bva"
   },
+  "privateTransfers": [
+    {
+      "id": "welcome_pickups_bva",
+      "name": "Welcome Pickups",
+      "description": "Transfert privé avec chauffeur, réservable à l’avance. Disponibilité annoncée par l’opérateur au départ de l’aéroport : 24 h/24 et 7 j/7.",
+      "priceType": "variable_online",
+      "isLivePrice": false,
+      "example": {
+        "price": 158,
+        "isStartingPrice": false,
+        "conditions": "tarif de journée",
+        "passengers": 2,
+        "durationMin": 80,
+        "verifiedAt": "2026-12-18",
+        "sourceUrl": "https://www.welcomepickups.com/fr/paris/aeroport-paris-beauvais-au-centre-ville/"
+      }
+    },
+    {
+      "id": "kiwitaxi_bva",
+      "name": "Kiwitaxi",
+      "description": "Transfert privé avec choix du véhicule selon le nombre de passagers, notamment pour les familles et les groupes, selon les disponibilités.",
+      "priceType": "variable_online",
+      "isLivePrice": false,
+      "toAirportSourceUrl": "https://kiwitaxi.com/fr/france/paris-beauvais-airport",
+      "example": {
+        "price": 212,
+        "isStartingPrice": true,
+        "passengers": 2,
+        "durationMin": 80,
+        "verifiedAt": "2026-12-18",
+        "sourceUrl": "https://kiwitaxi.com/fr/france/paris-transfert-aeroport-beauvais"
+      }
+    }
+  ],
   "carCost": {
     "defaultDistanceKm": 85,
     "thermalCostPerKm": 0.13,

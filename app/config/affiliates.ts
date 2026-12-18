@@ -12,6 +12,8 @@ const DEFAULT_PARTNER_LABELS: Record<AffiliateSlug, string> = {
   'parkmundo-bva': 'Comparer les parkings privés sur ParkMundo',
   'looking4-bva': 'Voir les offres Looking4Parking',
   'welcome-pickups': 'Estimer un transfert privé Welcome Pickups',
+  welcome_pickups_bva: 'Voir les tarifs',
+  kiwitaxi_bva: 'Voir les tarifs',
   omio: 'Comparer les billets de train et bus sur Omio',
   'booking-bva': 'Voir les hôtels proches de Beauvais-Tillé',
   discovercars: 'Comparer les locations de voiture sur Discover Cars',
@@ -46,7 +48,7 @@ export const OFFICIAL_LINKS: Record<OfficialLinkKey, AffiliateEntry> = {
   }
 }
 
-export const AFFILIATE_REL = 'sponsored noopener noreferrer'
+export const AFFILIATE_REL = 'nofollow sponsored noopener noreferrer'
 export const OFFICIAL_REL = 'noopener noreferrer'
 
 export function getAffiliateEntry(key: AffiliateKey): AffiliateEntry {

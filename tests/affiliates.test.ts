@@ -8,7 +8,7 @@ import {
 import { buildNginxAffiliateRedirects } from '#shared/utils/nginxRedirects'
 
 describe('shared/data/affiliates.ts — catalogue et résolution des liens', () => {
-  const expectedSlugs: AffiliateSlug[] = [
+  const pendingSlugs: AffiliateSlug[] = [
     'flibco-bva',
     'flixbus-bsl',
     'parclick-bva',
@@ -21,10 +21,14 @@ describe('shared/data/affiliates.ts — catalogue et résolution des liens', () 
     'airhelp'
   ]
 
-  it('contient exactement les 10 programmes initiaux en statut pending avec fallback https', () => {
-    expect(Object.keys(AFFILIATES)).toEqual(expectedSlugs)
+  it('contient les 10 programmes pending avec fallback https et les 2 transferts actifs', () => {
+    expect(Object.keys(AFFILIATES).sort()).toEqual(
+      [...pendingSlugs, 'welcome_pickups_bva', 'kiwitaxi_bva'].sort()
+    )
+    expect(resolveAffiliateUrl('welcome_pickups_bva')).toBe('https://tpk.lv/2F8WruU1')
+    expect(resolveAffiliateUrl('kiwitaxi_bva')).toBe('https://kiwitaxi.tpk.lv/RLzEiWq8')
 
-    for (const slug of expectedSlugs) {
+    for (const slug of pendingSlugs) {
       const entry = AFFILIATES[slug]
       expect(entry.slug).toBe(slug)
       expect(entry.status).toBe('pending')

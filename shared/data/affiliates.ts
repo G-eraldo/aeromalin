@@ -103,6 +103,26 @@ export const AFFILIATES = defineAffiliates({
     affiliateUrl: null,
     fallbackUrl: 'https://www.welcomepickups.com/fr/'
   },
+  welcome_pickups_bva: {
+    slug: 'welcome_pickups_bva',
+    name: 'Welcome Pickups',
+    network: 'travelpayouts',
+    category: 'transfer',
+    airport: 'BVA',
+    status: 'active',
+    affiliateUrl: 'https://tpk.lv/2F8WruU1',
+    fallbackUrl: 'https://www.welcomepickups.com/fr/paris/aeroport-paris-beauvais-au-centre-ville/'
+  },
+  kiwitaxi_bva: {
+    slug: 'kiwitaxi_bva',
+    name: 'Kiwitaxi',
+    network: 'travelpayouts',
+    category: 'transfer',
+    airport: 'BVA',
+    status: 'active',
+    affiliateUrl: 'https://kiwitaxi.tpk.lv/RLzEiWq8',
+    fallbackUrl: 'https://kiwitaxi.com/fr/france/paris-transfert-aeroport-beauvais'
+  },
   omio: {
     slug: 'omio',
     name: 'Omio',

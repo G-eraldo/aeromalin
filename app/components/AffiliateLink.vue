@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { AFFILIATES, type AffiliateSlug } from '#shared/data/affiliates'
+import { AFFILIATE_REL } from '~/config/affiliates'
 
 defineOptions({
   inheritAttrs: true
@@ -20,7 +21,7 @@ const defaultText = computed(() => props.label ?? AFFILIATES[props.slug].name)
   <a
     :href="href"
     target="_blank"
-    rel="sponsored noopener noreferrer"
+    :rel="AFFILIATE_REL"
   >
     <slot>{{ defaultText }}</slot>
   </a>

@@ -6,6 +6,7 @@ export type PriceType =
   | 'published_onsite_grid'
   | 'published_reference_grid'
   | 'estimated_range'
+  | 'variable_online'
 
 export interface ShuttleOption {
   id: string
@@ -53,6 +54,26 @@ export interface PrivateParkingEstimate {
   affiliateKey: AffiliateKey
 }
 
+export interface PrivateTransfer {
+  id: AffiliateSlug
+  name: string
+  description: string
+  priceType: PriceType
+  isLivePrice: boolean
+  /** Page de l'opérateur attestant le sens Paris → aéroport ; absente si non confirmé. */
+  toAirportSourceUrl?: string
+  /** Exemple tarifaire daté, uniquement dans le sens aéroport → Paris. */
+  example: {
+    price: number
+    isStartingPrice: boolean
+    conditions?: string
+    passengers: number
+    durationMin: number
+    verifiedAt: string
+    sourceUrl: string
+  }
+}
+
 export interface CarCostConfig {
   defaultDistanceKm: number
   thermalCostPerKm: number
@@ -68,6 +89,7 @@ export interface AirportData {
   shuttles: ShuttleOption[]
   officialParkings: OfficialParking[]
   privateParkingEstimate: PrivateParkingEstimate
+  privateTransfers: PrivateTransfer[]
   carCost: CarCostConfig
 }
 
