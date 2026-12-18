@@ -20,14 +20,15 @@ const { result, days } = useBeauvaisBudget()
       <p class="my-4">Pour rejoindre le terminal à pied dès l’aube, privilégiez Tillé. Si vous venez en voiture, comparez le prix de la chambre et le coût du stationnement pendant votre absence.</p>
     </header>
     <div class="grid gap-4 md:grid-cols-2">
-      <article v-for="hotel in hotels.items" :key="hotel.code" class="am-card p-5">
+      <article v-for="hotel in hotels.items" :key="hotel.code" class="am-card flex flex-col p-5">
         <h2 class="text-xl font-bold text-primary">{{ hotel.name }}</h2>
         <p class="text-sm text-muted">{{ hotel.street }}</p>
         <p class="my-3 font-semibold">Chambre double dès {{ formatEur(hotel.price) }}</p>
         <p>{{ hotel.access }}</p>
         <p class="my-3">{{ hotel.parking }}</p>
-        <a class="am-link" :href="'https://all.accor.com/hotel/' + hotel.code + '/index.fr.shtml'">Accès et services sur Accor</a> ·
-        <a class="am-link" :href="'https://www.visitbeauvais.fr/fiche/' + hotel.source + '/'">Tarifs de l’office de tourisme</a>
+        <div class="mt-auto">
+          <AffiliateCTA affiliate-key="booking-bva" placement="bva_hotels" full-width />
+        </div>
       </article>
     </div>
     <section class="am-card my-6 p-5">
@@ -45,10 +46,18 @@ const { result, days } = useBeauvaisBudget()
       </div>
       <p class="mb-4 text-sm text-muted">Exemples pour une chambre double au tarif de départ, hors taxe de séjour, repas et trajet en voiture. Tarifs hôteliers consultés le {{ formatDateLongFr(hotels.verifiedAt) }}. Vérifiez le tarif de votre nuit et l’heure d’arrivée possible avant de réserver.</p>
       <AffiliateCTA affiliate-key="booking-bva" placement="bva_hotels" />
-      <AffiliateDisclosure />
+      <div class="mt-4"><AffiliateDisclosure /></div>
     </section>
     <NuxtLink class="am-link" to="/paris-beauvais/vol-matinal">Préparer un départ à 4 h →</NuxtLink>
     <NuxtLink class="am-link mt-3 block" to="/paris-beauvais/parking#calculateur">Comparer les parkings avec votre devis →</NuxtLink>
+    <aside class="mt-6 text-sm text-muted">
+      <strong>Sources</strong>
+      <p v-for="hotel in hotels.items" :key="hotel.code" class="mt-1">
+        {{ hotel.name }} ·
+        <a class="am-link" :href="'https://all.accor.com/hotel/' + hotel.code + '/index.fr.shtml'">Accor</a> ·
+        <a class="am-link" :href="'https://www.visitbeauvais.fr/fiche/' + hotel.source + '/'">Office de tourisme</a>
+      </p>
+    </aside>
     <SiloNavCard :current-path="path" />
   </div>
 </template>
