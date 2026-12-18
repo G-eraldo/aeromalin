@@ -81,8 +81,3 @@ En laboratoire local, à 390 × 844, sur une courte fenêtre de 500 ms après ch
 Neuf occurrences d’images sur deux pages, toutes avec attribut alternatif et largeur. Le visuel principal WebP de 1 440 × 810 est prioritaire, les cartes de l’accueil sont chargées à la demande. Aucun fichier du dossier images ne dépasse environ 128 Kio sur disque. Tester une variante mobile du visuel principal avant de modifier la compression.
 
 Aucun débordement horizontal du document sur les 13 pages à 390 px. À 1 440 px les premiers résultats sont visibles sur les deux captures. À 390 px les réglages occupent le bas de l’écran. Tester un résumé compact avant le formulaire.
-
-| Captures | Mobile | Bureau |
-|---|---|---|
-| Accueil | [390 px](screenshots/accueil390.png) | [1 440 px](screenshots/accueil1440.png) |
-| Parking | [390 px](screenshots/parking390.png) | [1 440 px](screenshots/parking1440.png) |
