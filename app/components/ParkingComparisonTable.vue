@@ -1,274 +1,45 @@
-<script setup lang="ts">
-import type { AffiliateKey, AirportData } from '~/types/airport'
-import {
-  calculateOfficialParkingPrice,
-  calculatePrivateParkingEstimate,
-  formatDateFr,
-  formatEur
-} from '~/utils/calculator'
+<script setup>
+import { calculateOfficialParkingPrice, formatEur } from '~/utils/calculator'
 
-interface Props {
-  airport: AirportData
-  placement?: string
-  showPrivateRow?: boolean
-}
-
-const props = withDefaults(defineProps<Props>(), {
-  placement: 'comparison_table',
-  showPrivateRow: true
-})
-
-interface TableRow {
-  id: string
-  name: string
-  access: string
-  priceTypeLabel: string
-  isEstimated: boolean
-  badges: string[]
-  price1d: string
-  price3d: string
-  price7d: string
-  price14d: string
-  notes?: string
-  affiliateKey: AffiliateKey
-  ctaLabel: string
-  sourceUrl?: string
-}
-
-const rows = computed<TableRow[]>(() => {
-  const result: TableRow[] = []
-
-  if (props.showPrivateRow) {
-    const priv = props.airport.privateParkingEstimate
-    result.push({
-      id: 'private',
-      name: priv.name,
-      access: 'Autour de l’aéroport avec navette incluse (durée et distance variables selon le prestataire)',
-      priceTypeLabel: 'Estimation moyenne',
-      isEstimated: true,
-      badges: ['Navette incluse', 'Réservation en ligne', 'Garder ses clés (selon parking)'],
-      price1d: formatEur(calculatePrivateParkingEstimate(priv, 1)),
-      price3d: formatEur(calculatePrivateParkingEstimate(priv, 3)),
-      price7d: formatEur(calculatePrivateParkingEstimate(priv, 7)),
-      price14d: formatEur(calculatePrivateParkingEstimate(priv, 14)),
-      notes: priv.notes,
-      affiliateKey: priv.affiliateKey,
-      ctaLabel: 'Comparer les privés'
-    })
-  }
-
-  for (const parking of props.airport.officialParkings) {
-    const isP4 = parking.id === 'p4'
-    const isP3 = parking.id === 'p3'
-    const badges: string[] = ['À pied', 'Sans navette', 'Garder ses clés']
-    if (isP4) {
-      badges.push('Réservation en ligne obligatoire')
-    }
-
-    result.push({
-      id: parking.id,
-      name: parking.name,
-      access: parking.access,
-      priceTypeLabel:
-        parking.priceType === 'published_reference_grid'
-          ? 'Barème officiel de référence'
-          : 'Tarif officiel publié',
-      isEstimated: false,
-      badges,
-      price1d: formatEur(calculateOfficialParkingPrice(parking, 1)),
-      price3d: formatEur(calculateOfficialParkingPrice(parking, 3)),
-      price7d: formatEur(calculateOfficialParkingPrice(parking, 7)),
-      price14d: formatEur(calculateOfficialParkingPrice(parking, 14)),
-      notes: parking.notes,
-      affiliateKey: 'official_bva_parking',
-      ctaLabel: isP4 ? 'Voir le P4 officiel' : isP3 ? 'Voir le P3 officiel' : 'Site officiel BVA',
-      sourceUrl: parking.sourceUrl
-    })
-  }
-
-  return result
-})
-
-const verifiedDateFr = computed(() => formatDateFr(props.airport.lastVerified))
+const { result, airport, days } = useBeauvaisBudget()
+const walking = ref(false)
+const official = ['p4', 'p3', 'p1-p2'].map(id => airport.officialParkings.find(p => p.id === id))
+const names = { p4: 'P4 · Longue durée', p3: 'P3', 'p1-p2': 'P1 / P2' }
 </script>
 
 <template>
-  <section class="space-y-4" aria-label="Tableau comparatif des parkings">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <div>
-        <h2 class="text-xl font-bold text-foreground sm:text-2xl">
-          Comparatif chiffré des parkings {{ airport.name }} ({{ airport.iata }})
-        </h2>
-        <p class="mt-1 text-sm text-muted">
-          Distinction claire entre grilles officielles publiées et estimation moyenne des parkings privés.
-        </p>
+  <section>
+    <div class="my-5 flex flex-wrap items-center justify-between gap-3">
+      <h2 class="am-title">Tarifs par voiture, hors trajet</h2>
+      <TripDays class="sm:max-w-44" />
+    </div>
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="am-tabs">
+        <button :aria-pressed="!walking" @click="walking = false">Tous les parkings</button>
+        <button :aria-pressed="walking" @click="walking = true">À pied uniquement</button>
       </div>
-      <span class="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-primary ring-1 ring-border">
-        <span class="h-2 w-2 rounded-full bg-savings" aria-hidden="true" />
-        Grilles vérifiées le {{ verifiedDateFr }}
-      </span>
+      <p class="text-sm text-muted">Tarifs de référence du {{ result.lastVerifiedFr }}</p>
     </div>
-
-    <!-- Vue Desktop : Tableau comparatif -->
-    <div class="hidden overflow-hidden rounded-2xl border border-border bg-background shadow-sm md:block">
-      <div class="overflow-x-auto">
-        <table class="w-full border-collapse text-left text-sm">
-          <thead>
-            <tr class="border-b border-border bg-surface text-xs font-bold uppercase tracking-wider text-muted">
-              <th scope="col" class="px-4 py-3.5">Option de stationnement</th>
-              <th scope="col" class="px-3 py-3.5 text-right">1 jour</th>
-              <th scope="col" class="px-3 py-3.5 text-right">3 jours</th>
-              <th scope="col" class="px-3 py-3.5 text-right">7 jours</th>
-              <th scope="col" class="px-3 py-3.5 text-right">14 jours</th>
-              <th scope="col" class="px-4 py-3.5 text-right">Action</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-border">
-            <tr
-              v-for="row in rows"
-              :key="row.id"
-              class="transition hover:bg-surface/60"
-              :class="row.isEstimated ? 'bg-savings-50/30' : ''"
-            >
-              <td class="px-4 py-4 align-top">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-bold text-foreground">{{ row.name }}</span>
-                  <span
-                    class="rounded-full px-2 py-0.5 text-[11px] font-semibold"
-                    :class="
-                      row.isEstimated
-                        ? 'bg-cta-100 text-cta-text'
-                        : 'bg-primary-100 text-primary'
-                    "
-                  >
-                    {{ row.priceTypeLabel }}
-                  </span>
-                </div>
-                <p class="mt-1 text-xs text-muted">{{ row.access }}</p>
-                <div class="mt-2 flex flex-wrap gap-1.5">
-                  <span
-                    v-for="badge in row.badges"
-                    :key="badge"
-                    class="rounded-md bg-surface px-2 py-0.5 text-[11px] font-medium text-foreground ring-1 ring-border"
-                  >
-                    {{ badge }}
-                  </span>
-                </div>
-                <p v-if="row.notes" class="mt-1.5 text-[11px] text-muted">
-                  {{ row.notes }}
-                </p>
-              </td>
-              <td class="whitespace-nowrap px-3 py-4 text-right align-top font-semibold tabular-nums text-foreground">
-                {{ row.price1d }}
-              </td>
-              <td class="whitespace-nowrap px-3 py-4 text-right align-top font-semibold tabular-nums text-foreground">
-                {{ row.price3d }}
-              </td>
-              <td class="whitespace-nowrap px-3 py-4 text-right align-top text-base font-extrabold tabular-nums text-primary">
-                {{ row.price7d }}
-              </td>
-              <td class="whitespace-nowrap px-3 py-4 text-right align-top font-semibold tabular-nums text-foreground">
-                {{ row.price14d }}
-              </td>
-              <td class="whitespace-nowrap px-4 py-4 text-right align-top">
-                <AffiliateCTA
-                  :affiliate-key="row.affiliateKey"
-                  :label="row.ctaLabel"
-                  :airport="airport.slug"
-                  :placement="`${placement}_${row.id}`"
-                  :variant="row.isEstimated ? 'cta' : 'outline'"
-                  size="sm"
-                />
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <div class="am-card">
+      <table class="am-table" aria-label="Comparatif des parkings">
+        <thead><tr><th>Parking</th><th>Accès au terminal</th><th>Pour {{ days }} jour{{ days > 1 ? 's' : '' }}</th><th>Disponibilités</th></tr></thead>
+        <tbody>
+          <tr v-if="!walking">
+            <td><b>Parking privé</b><small>{{ result.normalizedInput.isCustomPrivatePrice ? 'Votre devis' : 'Estimation hors pics saisonniers' }}</small></td>
+            <td>Navette incluse · Vérifiez les horaires et les conditions de remise des clés.</td>
+            <td class="whitespace-nowrap text-lg font-bold text-primary">{{ result.normalizedInput.isCustomPrivatePrice ? '' : '≈ ' }}{{ formatEur(result.normalizedInput.privateParkingBasePrice) }}</td>
+            <td><AffiliateCTA affiliate-key="parkmundo-bva" label="ParkMundo" variant="primary" placement="bva_parking_pillar_table_private" full-width /></td>
+          </tr>
+          <tr v-for="lot in official" :key="lot.id">
+            <td><b>{{ names[lot.id] }}</b><small>{{ lot.id === 'p4' ? 'Repère, prix en ligne variable' : 'Tarif sur place' }}</small></td>
+            <td>{{ lot.access }}</td>
+            <td class="whitespace-nowrap text-lg font-bold text-primary">{{ formatEur(calculateOfficialParkingPrice(lot, days)) }}</td>
+            <td><AffiliateCTA affiliate-key="official_bva_parking" label="Site officiel" variant="outline" :placement="'bva_parking_pillar_table_' + lot.id" full-width /></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-
-    <!-- Vue Mobile : Cartes -->
-    <div class="grid gap-4 md:hidden">
-      <article
-        v-for="row in rows"
-        :key="`mobile-${row.id}`"
-        class="rounded-2xl border border-border bg-background p-4 shadow-sm"
-        :class="row.isEstimated ? 'ring-1 ring-savings-200' : ''"
-      >
-        <div class="flex flex-wrap items-start justify-between gap-2">
-          <h3 class="text-base font-bold text-foreground">{{ row.name }}</h3>
-          <span
-            class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-            :class="
-              row.isEstimated
-                ? 'bg-cta-100 text-cta-text'
-                : 'bg-primary-100 text-primary'
-            "
-          >
-            {{ row.priceTypeLabel }}
-          </span>
-        </div>
-
-        <p class="mt-1.5 text-xs text-muted">{{ row.access }}</p>
-
-        <div class="mt-2.5 flex flex-wrap gap-1.5">
-          <span
-            v-for="badge in row.badges"
-            :key="badge"
-            class="rounded-md bg-surface px-2 py-0.5 text-[11px] font-medium text-foreground ring-1 ring-border"
-          >
-            {{ badge }}
-          </span>
-        </div>
-
-        <dl class="mt-4 grid grid-cols-4 gap-2 rounded-xl bg-surface p-2.5 text-center">
-          <div>
-            <dt class="text-[11px] text-muted">1 jour</dt>
-            <dd class="mt-0.5 text-xs font-bold tabular-nums text-foreground">{{ row.price1d }}</dd>
-          </div>
-          <div>
-            <dt class="text-[11px] text-muted">3 jours</dt>
-            <dd class="mt-0.5 text-xs font-bold tabular-nums text-foreground">{{ row.price3d }}</dd>
-          </div>
-          <div class="rounded-lg bg-primary-50 py-0.5">
-            <dt class="text-[11px] font-semibold text-primary">7 jours</dt>
-            <dd class="mt-0.5 text-sm font-extrabold tabular-nums text-primary">{{ row.price7d }}</dd>
-          </div>
-          <div>
-            <dt class="text-[11px] text-muted">14 jours</dt>
-            <dd class="mt-0.5 text-xs font-bold tabular-nums text-foreground">{{ row.price14d }}</dd>
-          </div>
-        </dl>
-
-        <p v-if="row.notes" class="mt-2.5 text-[11px] text-muted">
-          {{ row.notes }}
-        </p>
-
-        <div class="mt-4">
-          <AffiliateCTA
-            :affiliate-key="row.affiliateKey"
-            :label="row.ctaLabel"
-            :airport="airport.slug"
-            :placement="`${placement}_mobile_${row.id}`"
-            :variant="row.isEstimated ? 'cta' : 'outline'"
-            size="sm"
-            full-width
-          />
-        </div>
-      </article>
-    </div>
-
-    <p class="text-xs leading-relaxed text-muted">
-      Source des grilles officielles :
-      <a
-        href="https://www.aeroportparisbeauvais.com/acces-et-parking/parkings"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="font-medium text-primary underline hover:no-underline"
-      >
-        aeroportparisbeauvais.com
-      </a>
-      (vérifié le {{ verifiedDateFr }}). Les tarifs en ligne du P4 et des parkings privés évoluent selon
-      les dates et le taux de remplissage : vérifiez toujours le prix final avant de réserver.
-    </p>
+    <p class="my-3 text-sm text-muted">Le P4 se réserve uniquement en ligne. Son barème de dépassement sert ici de repère. Confirmez le prix à vos dates.</p>
+    <AffiliateDisclosure />
   </section>
 </template>

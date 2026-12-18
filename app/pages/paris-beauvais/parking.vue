@@ -1,21 +1,17 @@
-<script setup lang="ts">
+<script setup>
 import { EDITORIAL_YEAR } from '~/config/site'
-import type { FaqItem } from '~/types/airport'
 import {
   calculateOfficialParkingPrice,
-  calculatePrivateParkingEstimate,
-  formatDateFr,
   formatDateLongFr,
   formatEur
 } from '~/utils/calculator'
 
 const bva = useBeauvaisData()
-const verifiedFr = formatDateFr(bva.lastVerified)
 const verifiedLongFr = formatDateLongFr(bva.lastVerified)
-const p1p2 = bva.officialParkings.find((p) => p.id === 'p1-p2')!
-const p3 = bva.officialParkings.find((p) => p.id === 'p3')!
-const p4 = bva.officialParkings.find((p) => p.id === 'p4')!
-const aerobus = bva.shuttles.find((s) => s.id === 'aerobus-a01')!
+const p1p2 = bva.officialParkings.find((p) => p.id === 'p1-p2')
+const p3 = bva.officialParkings.find((p) => p.id === 'p3')
+const p4 = bva.officialParkings.find((p) => p.id === 'p4')
+const aerobus = bva.shuttles.find((s) => s.id === 'aerobus-a01')
 
 useAeroSeo({
   title: `Parking aéroport Beauvais (${EDITORIAL_YEAR}) : prix et accès`,
@@ -34,29 +30,7 @@ const breadcrumbs = [
   { label: 'Comparatif Parkings', to: '/paris-beauvais/parking' }
 ]
 
-const verdictPoints = [
-  {
-    label: 'Parking privé (7 jours)',
-    value: `~${formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 7))}`,
-    detail: 'Estimation moyenne hors pics saisonniers (base 30 € / 3 j, +6 €/j après 7 j).',
-    badge: 'Estimation',
-    highlight: true
-  },
-  {
-    label: 'Officiel P4 (7 jours)',
-    value: formatEur(calculateOfficialParkingPrice(p4, 7)),
-    detail: 'Barème de référence • 10 min à pied du T2, sans navette, en ligne uniquement.',
-    badge: 'Officiel réf.'
-  },
-  {
-    label: 'Officiel P3 (7 jours)',
-    value: formatEur(calculateOfficialParkingPrice(p3, 7)),
-    detail: 'Moins de 4 min à pied du T2 • 27,50 € (1 j), 126 € (8 j).',
-    badge: 'Grille publiée'
-  }
-]
-
-const faqItems: FaqItem[] = [
+const faqItems = [
   {
     question: `Quel est le parking le moins cher à l’aéroport de Paris-Beauvais en ${EDITORIAL_YEAR} ?`,
     answer:
@@ -86,145 +60,116 @@ const faqItems: FaqItem[] = [
 </script>
 
 <template>
-  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-    <AppBreadcrumb :items="breadcrumbs" />
-
-    <!-- Intro courte (3 lignes max) avant le calculateur -->
-    <header class="max-w-3xl">
-      <h1 class="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-        Parking Aéroport Beauvais ({{ EDITORIAL_YEAR }}) : Comparatif Prix, Officiels vs Privés
-      </h1>
-      <p class="mt-3 text-base leading-relaxed text-muted">
-        Trouvez un parking pas cher à l’aéroport Paris-Beauvais : comparez les grilles officielles
-        P1–P4 à pied, les parkings privés avec navette sur réservation et l’Aérobus depuis Paris
-        (tarifs relevés le {{ verifiedLongFr }}).
-      </p>
-    </header>
-
-    <!-- Micro-calculateur au-dessus de la ligne de flottaison -->
-    <div class="mt-6">
+  <div>
+    <AccessHero image="card-parking.webp" :breadcrumbs="breadcrumbs" compact>
+      Parking à l’aéroport<br><span class="text-primary">Paris-Beauvais</span>
+      <template #description>Comparez les parkings à pied et les offres privées avec navette pour la durée de votre séjour.</template>
+    </AccessHero>
+    <div class="am-wrap">
+      <ParkingComparisonTable />
+      <h2 class="am-title mt-9 mb-4">Parking ou navette pour votre groupe ?</h2>
       <AirportCalculator :airport="bva" placement="bva_parking_pillar" />
-    </div>
-
-    <!-- Encart En bref -->
-    <div class="mt-8">
-      <QuickVerdictBox
-        :title="`En bref — Quel parking choisir à Beauvais en ${EDITORIAL_YEAR} ?`"
-        :verified-at="verifiedFr"
-        :points="verdictPoints"
-        note="Rappel : l’Aérobus A/R en ligne coûte 29,90 € par adulte (19,90 € enfant 4–11 ans). Pour 1 personne, le bus reste le plus économique."
-      />
-    </div>
-
-    <!-- Tableau comparatif détaillé -->
-    <div class="mt-10">
-      <ParkingComparisonTable :airport="bva" placement="bva_parking_pillar_table" />
-    </div>
-
-    <!-- Arbitrage factuel par scénario -->
-    <section class="mt-12 grid gap-5 md:grid-cols-2" aria-labelledby="arbitrage-heading">
-      <div class="md:col-span-2">
-        <h2 id="arbitrage-heading" class="text-xl font-bold text-foreground sm:text-2xl">
-          Quel parking pas cher réserver selon votre profil de voyage ?
-        </h2>
-      </div>
-
-      <article class="rounded-2xl border border-border bg-background p-5">
-        <h3 class="text-base font-bold text-primary">Séjour court (1 à 2 jours)</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">
-          Sur 1 ou 2 jours, le
-          <NuxtLink to="/paris-beauvais/parking-p4" class="font-semibold text-primary underline hover:no-underline">
-            parking officiel P4
-          </NuxtLink>
-          ({{ formatEur(p4.day1) }} pour 1 j / {{ formatEur(p4.days2) }} pour 2 j au barème de
-          référence) passe devant l’estimation moyenne d’un parking privé (forfait 30 € jusqu’à 3 j),
-          tout en évitant l’attente d’une navette. Pour un accès immédiat face aux terminaux, P1/P2
-          coûtent {{ formatEur(p1p2.day1) }} (1 j) et {{ formatEur(p1p2.days2) }} (2 j).
-        </p>
-      </article>
-
-      <article class="rounded-2xl border border-border bg-background p-5">
-        <h3 class="text-base font-bold text-primary">Semaine complète (7 à 14 jours)</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">
-          Dès 4 à 7 jours, l’écart se creuse entre les parkings privés avec navette (~52 € estimés
-          pour 7 j, ~94 € pour 14 j), le P4 officiel ({{ formatEur(calculateOfficialParkingPrice(p4, 7)) }}
-          pour 7 j, {{ formatEur(calculateOfficialParkingPrice(p4, 14)) }} pour 14 j au barème de
-          référence) et le P3 ({{ formatEur(calculateOfficialParkingPrice(p3, 7)) }} pour 7 j).
-        </p>
-        <div class="mt-4">
-          <AffiliateCTA
-            affiliate-key="parkmundo-bva"
-            label="Comparer les parkings privés BVA"
-            placement="bva_pillar_week_card"
-            size="sm"
-          />
+      <!-- Arbitrage factuel par scénario -->
+      <section class="mt-12 grid gap-5 md:grid-cols-2" aria-labelledby="arbitrage-heading">
+        <div class="md:col-span-2">
+          <h2 id="arbitrage-heading" class="text-xl font-bold text-foreground sm:text-2xl">
+            Quel parking pas cher réserver selon votre profil de voyage ?
+          </h2>
         </div>
-      </article>
 
-      <article class="rounded-2xl border border-border bg-background p-5">
-        <h3 class="text-base font-bold text-primary">Garder ses clés ou vol très tôt (4h)</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">
-          Si vous ne souhaitez pas confier vos clés, consultez notre guide dédié
-          <NuxtLink to="/paris-beauvais/parking-sans-cles" class="font-semibold text-primary underline hover:no-underline">
-            parkings sans laisser ses clés
-          </NuxtLink>.
-          Pour un départ au petit matin, vérifiez l’organisation sur
-          <NuxtLink to="/paris-beauvais/vol-matinal" class="font-semibold text-primary underline hover:no-underline">
-            arriver à Beauvais à 4h du matin
-          </NuxtLink>.
-        </p>
-      </article>
-
-      <article class="rounded-2xl border border-border bg-background p-5">
-        <h3 class="text-base font-bold text-primary">Voiture vs Navette depuis Paris</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">
-          Depuis Paris, l’Aérobus A/R revient à {{ formatEur(aerobus.adultReturn ?? 29.9) }} par adulte
-          (en ligne) pour environ {{ aerobus.durationMin }} minutes de trajet. Retrouvez le match
-          complet Aérobus A01, A04, Flibco, TER et VTC dans notre guide
-          <NuxtLink to="/paris-beauvais/navette-paris" class="font-semibold text-primary underline hover:no-underline">
-            Navette Paris – Beauvais
-          </NuxtLink>.
-        </p>
-      </article>
-    </section>
-
-    <!-- Focus prestataires privés -->
-    <section class="mt-10 rounded-2xl border border-border bg-surface p-5 sm:p-6" aria-labelledby="private-reviews-heading">
-      <h2 id="private-reviews-heading" class="text-lg font-bold text-foreground">
-        Fiches factuelles de parkings privés autour de Beauvais
-      </h2>
-      <p class="mt-1 text-sm text-muted">
-        Avant de réserver un parking privé, consultez nos fiches sans avis inventés ni notes
-        artificielles, axées sur les critères à vérifier.
-      </p>
-      <div class="mt-4 grid gap-3 sm:grid-cols-2">
-        <NuxtLink
-          to="/paris-beauvais/avis-jt-parking"
-          class="rounded-xl border border-border bg-background p-4 transition hover:border-primary-200"
-        >
-          <p class="text-sm font-bold text-primary">JT Parking Beauvais →</p>
-          <p class="mt-1 text-xs text-muted">
-            Fonctionnement, points de vigilance (clés, navette, horaires) et alternatives chiffrées.
+        <article class="rounded-2xl border border-border bg-background p-5">
+          <h3 class="text-base font-bold text-primary">Séjour court (1 à 2 jours)</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Sur 1 ou 2 jours, le
+            <NuxtLink to="/paris-beauvais/parking-p4" class="font-semibold text-primary underline hover:no-underline">
+              parking officiel P4
+            </NuxtLink>
+            ({{ formatEur(p4.day1) }} pour 1 j / {{ formatEur(p4.days2) }} pour 2 j au barème de
+            référence) passe devant l’estimation moyenne d’un parking privé (forfait 30 € jusqu’à 3 j),
+            tout en évitant l’attente d’une navette. Pour un accès immédiat face aux terminaux, P1/P2
+            coûtent {{ formatEur(p1p2.day1) }} (1 j) et {{ formatEur(p1p2.days2) }} (2 j).
           </p>
-        </NuxtLink>
-        <NuxtLink
-          to="/paris-beauvais/avis-air-parking"
-          class="rounded-xl border border-border bg-background p-4 transition hover:border-primary-200"
-        >
-          <p class="text-sm font-bold text-primary">Air Parking BVA Beauvais →</p>
-          <p class="mt-1 text-xs text-muted">
-            Critères clés à vérifier avant paiement et comparaison directe avec P4, P3 et Aérobus.
-          </p>
-        </NuxtLink>
-      </div>
-    </section>
+        </article>
 
-    <div class="mt-8">
-      <AffiliateDisclosure />
+        <article class="rounded-2xl border border-border bg-background p-5">
+          <h3 class="text-base font-bold text-primary">Semaine complète (7 à 14 jours)</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Dès 4 à 7 jours, l’écart se creuse entre les parkings privés avec navette (~52 € estimés
+            pour 7 j, ~94 € pour 14 j), le P4 officiel ({{ formatEur(calculateOfficialParkingPrice(p4, 7)) }}
+            pour 7 j, {{ formatEur(calculateOfficialParkingPrice(p4, 14)) }} pour 14 j au barème de
+            référence) et le P3 ({{ formatEur(calculateOfficialParkingPrice(p3, 7)) }} pour 7 j).
+          </p>
+          <div class="mt-4">
+            <AffiliateCTA
+              affiliate-key="parkmundo-bva"
+              label="Comparer les parkings privés BVA"
+              placement="bva_pillar_week_card"
+              size="sm"
+            />
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-border bg-background p-5">
+          <h3 class="text-base font-bold text-primary">Garder ses clés ou vol très tôt (4h)</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Si vous ne souhaitez pas confier vos clés, consultez notre guide dédié
+            <NuxtLink to="/paris-beauvais/parking-sans-cles" class="font-semibold text-primary underline hover:no-underline">
+              parkings sans laisser ses clés
+            </NuxtLink>.
+            Pour un départ au petit matin, vérifiez l’organisation sur
+            <NuxtLink to="/paris-beauvais/vol-matinal" class="font-semibold text-primary underline hover:no-underline">
+              arriver à Beauvais à 4h du matin
+            </NuxtLink>.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-border bg-background p-5">
+          <h3 class="text-base font-bold text-primary">Voiture vs Navette depuis Paris</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Depuis Paris, l’Aérobus A/R revient à {{ formatEur(aerobus.adultReturn ?? 29.9) }} par adulte
+            (en ligne) pour environ {{ aerobus.durationMin }} minutes de trajet. Retrouvez le match
+            complet Aérobus A01, A04, Flibco, TER et VTC dans notre guide
+            <NuxtLink to="/paris-beauvais/navette-paris" class="font-semibold text-primary underline hover:no-underline">
+              Navette Paris – Beauvais
+            </NuxtLink>.
+          </p>
+        </article>
+      </section>
+
+      <!-- Focus prestataires privés -->
+      <section class="mt-10 rounded-2xl border border-border bg-surface p-5 sm:p-6" aria-labelledby="private-reviews-heading">
+        <h2 id="private-reviews-heading" class="text-lg font-bold text-foreground">
+          Fiches factuelles de parkings privés autour de Beauvais
+        </h2>
+        <p class="mt-1 text-sm text-muted">
+          Avant de réserver un parking privé, consultez nos fiches sans avis inventés ni notes
+          artificielles, axées sur les critères à vérifier.
+        </p>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <NuxtLink
+            to="/paris-beauvais/avis-jt-parking"
+            class="rounded-xl border border-border bg-background p-4 transition hover:border-primary-200"
+          >
+            <p class="text-sm font-bold text-primary">JT Parking Beauvais →</p>
+            <p class="mt-1 text-xs text-muted">
+              Fonctionnement, points de vigilance (clés, navette, horaires) et alternatives chiffrées.
+            </p>
+          </NuxtLink>
+          <NuxtLink
+            to="/paris-beauvais/avis-air-parking"
+            class="rounded-xl border border-border bg-background p-4 transition hover:border-primary-200"
+          >
+            <p class="text-sm font-bold text-primary">Air Parking BVA Beauvais →</p>
+            <p class="mt-1 text-xs text-muted">
+              Critères clés à vérifier avant paiement et comparaison directe avec P4, P3 et Aérobus.
+            </p>
+          </NuxtLink>
+        </div>
+      </section>
+
+      <FaqAccordion :title="`Questions fréquentes — Parkings Paris-Beauvais (${EDITORIAL_YEAR})`" :items="faqItems" />
+
+      <SiloNavCard current-path="/paris-beauvais/parking" />
     </div>
-
-    <FaqAccordion :title="`Questions fréquentes — Parkings Paris-Beauvais (${EDITORIAL_YEAR})`" :items="faqItems" />
-
-    <SiloNavCard current-path="/paris-beauvais/parking" />
   </div>
 </template>

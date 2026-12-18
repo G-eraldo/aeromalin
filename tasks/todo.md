@@ -111,3 +111,9 @@ Préparer en parallèle du Lot 0, publier après validation Search Console de Be
   - `/bordeaux-merignac/parking-p4` → `parking p4 aeroport bordeaux` (2 400, KD 0, CPC 1,06 $)
   - `/bordeaux-merignac/navette-tram` → `navette aeroport bordeaux` (1 300, KD 5, CPC 1,21 $) + Tram A
   - `/bordeaux-merignac/parking-sans-cles` (+ 1 comparatif « A vs B » sourcé entre 2 parkings privés vérifiés)
+
+## Refonte Beauvais V2
+- [x] Intégrer le layout, les quatre pages et le budget partagé sur la base de main.
+- [x] Conserver le référencement, les guides, les affiliations et le consentement.
+- [x] Vérifier les calculs, la navigation et les rendus mobile et bureau.
+- Contrôles locaux : `npm run check`, `node --test tests/beauvaisBudget.test.js`, `npm run generate` et navigation de 320 à 1 440 px.

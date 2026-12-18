@@ -1,0 +1,40 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import airport from '../app/data/airports/paris-beauvais.json' with { type: 'json' }
+import { budgetFor, budgetVerdict } from '../app/utils/beauvaisBudget.js'
+
+function simulate(overrides = {}) {
+  const result = budgetFor(airport, {
+    adults: 2, children: 0, days: 7, carMode: 'thermal', ...overrides
+  })
+  return { ...result, verdict: budgetVerdict(result.car, result.bus).replaceAll('\u00a0', ' ') }
+}
+
+test('Le prix de la voiture est arrondi uniquement pour la présentation', () => {
+  const { car, verdict, scope } = simulate()
+  assert.match(car.total, /^≈ 86/)
+  assert.match(car.detail, /Parking estimé/)
+  assert.equal(car.totalPrice, 86.1)
+  assert.match(scope, /170 km A\/R/)
+  assert.equal(verdict, 'Aérobus · 26,30 € de moins que la voiture + parking privé')
+})
+
+test('Le verdict suit le groupe et le tarif enfant', () => {
+  const three = simulate({ adults: 3 })
+  assert.ok(three.car.isCheapest)
+  assert.equal(three.verdict, 'Voiture + parking privé · 3,60 € de moins que l’Aérobus')
+  assert.equal(simulate({ children: 1 }).bus.totalPrice, 79.7)
+})
+
+test('Le devis remplace l’estimation et les égalités sont explicites', () => {
+  const result = simulate({ customPrivatePrice: 25.7 })
+  assert.ok(!result.car.estimate)
+  assert.match(result.verdict, /Même budget/)
+})
+
+test('Le hub compare le meilleur parking chiffré au bus, sauf en stationnement seul', () => {
+  const short = simulate({ days: 1, adults: 4 })
+  assert.equal(short.car.id, 'official_p3')
+  assert.match(short.verdict, /Voiture \+ parking P3/)
+  assert.match(simulate({ carMode: 'parking_only' }).verdict, /hors classement/)
+})
