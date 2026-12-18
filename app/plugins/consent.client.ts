@@ -54,14 +54,16 @@ export default defineNuxtPlugin((nuxtApp) => {
       ad_user_data: 'denied',
       ad_personalization: 'denied'
     })
-    window.gtag('js', new Date())
-    window.gtag('config', id, {
+    // Par `set` et non dans `config` : le tag Google se configure seul et ignore les options de `config`.
+    window.gtag('set', {
       send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       cookie_expires: 390 * 24 * 60 * 60,
       cookie_update: false
     })
+    window.gtag('js', new Date())
+    window.gtag('config', id)
     sendPageView()
     loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`)
   }
