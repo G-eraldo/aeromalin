@@ -107,7 +107,7 @@ const faqItems: FaqItem[] = [
     <!-- Tableau comparatif complet des transports -->
     <section class="mt-10" aria-labelledby="shuttles-table-heading">
       <h2 id="shuttles-table-heading" class="text-xl font-bold text-foreground sm:text-2xl">
-        Comparatif des modes de transport Paris ↔ Beauvais
+        Comparatif des bus, navettes et transferts Paris ↔ Beauvais
       </h2>
 
       <div class="mt-4 overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
@@ -214,7 +214,7 @@ const faqItems: FaqItem[] = [
                 </td>
                 <td class="whitespace-nowrap px-4 py-4 text-right align-top">
                   <AffiliateCTA
-                    affiliate-key="flibco_beauvais"
+                    affiliate-key="flibco-bva"
                     label="Voir Flibco"
                     placement="bva_navette_flibco"
                     variant="cta"
@@ -278,7 +278,7 @@ const faqItems: FaqItem[] = [
                 </td>
                 <td class="whitespace-nowrap px-4 py-4 text-right align-top">
                   <AffiliateCTA
-                    affiliate-key="welcome_pickups_beauvais"
+                    affiliate-key="welcome-pickups"
                     label="Estimer Welcome Pickups"
                     placement="bva_navette_vtc"
                     variant="outline"
@@ -351,6 +351,10 @@ const faqItems: FaqItem[] = [
         </NuxtLink>
       </div>
     </section>
+
+    <div class="mt-8">
+      <AffiliateDisclosure />
+    </div>
 
     <FaqAccordion :title="`Questions fréquentes — Navettes Paris – Beauvais (${EDITORIAL_YEAR})`" :items="faqItems" />
 

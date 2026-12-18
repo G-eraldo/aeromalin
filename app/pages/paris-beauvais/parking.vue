@@ -125,7 +125,7 @@ const faqItems: FaqItem[] = [
     <section class="mt-12 grid gap-5 md:grid-cols-2" aria-labelledby="arbitrage-heading">
       <div class="md:col-span-2">
         <h2 id="arbitrage-heading" class="text-xl font-bold text-foreground sm:text-2xl">
-          Arbitrage rapide selon votre profil de voyage
+          Quel parking pas cher réserver selon votre profil de voyage ?
         </h2>
       </div>
 
@@ -153,7 +153,7 @@ const faqItems: FaqItem[] = [
         </p>
         <div class="mt-4">
           <AffiliateCTA
-            affiliate-key="parkmundo_beauvais"
+            affiliate-key="parkmundo-bva"
             label="Comparer les parkings privés BVA"
             placement="bva_pillar_week_card"
             size="sm"
@@ -218,6 +218,10 @@ const faqItems: FaqItem[] = [
         </NuxtLink>
       </div>
     </section>
+
+    <div class="mt-8">
+      <AffiliateDisclosure />
+    </div>
 
     <FaqAccordion :title="`Questions fréquentes — Parkings Paris-Beauvais (${EDITORIAL_YEAR})`" :items="faqItems" />
 

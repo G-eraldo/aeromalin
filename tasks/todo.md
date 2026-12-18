@@ -72,3 +72,39 @@ lien (`parkmundo_beauvais`). Google risque de n'en garder qu'une, ou aucune.
 - Score « 80/100 » et tableau de « mots longs » : non actionnables
 - Schéma `FAQPage` : plus de résultat enrichi Google depuis mai 2026
 - Retirer l'année des titres : on la garde, on corrige seulement la promesse « tarifs 2027 »
+
+---
+
+## Feuille de route multi-silos (référence obligatoire : `docs/etude-openseo-2026-12.md`)
+
+> **Règle avant tout nouveau silo :** toujours s’appuyer sur les volumes et KD vérifiés dans
+> [`docs/etude-openseo-2026-12.md`](../docs/etude-openseo-2026-12.md) (relevé OpenSEO FR du 17/12/2026)
+> et ne publier un nouvel aéroport qu’après relevé manuel daté des grilles officielles, privées et navettes.
+
+### Silo 1 — Paris-Beauvais (BVA) · Actif (validation Lot 0 + 28 j Search Console)
+Mots-clés prioritaires OpenSEO (KD 0–7) déjà mappés sur les pages :
+- `/paris-beauvais/parking` → `parking aeroport beauvais` (22 200, KD 0), `parking aeroport beauvais prix` (590, KD 0), `tarif parking aeroport beauvais` (480, KD 0), `parking pas cher aeroport beauvais` (320, KD 0), `parking aeroport beauvais reservation` (210, KD 0)
+- `/paris-beauvais/navette-paris` → `navette paris beauvais aeroport` (14 800, KD 5), `navette aeroport beauvais` (2 400, KD 7), `bus beauvais aeroport paris` (480, KD 4), `transfert aeroport beauvais paris` (170, KD 0)
+- `/paris-beauvais/parking-p4` → `parking aeroport beauvais p4` (590, KD 0)
+- `/paris-beauvais/vol-matinal` → `aller aeroport beauvais 4h du matin`, `aeroport paris beauvais hotel` (90, KD 0)
+- `/paris-beauvais/parking-sans-cles` → `parking aeroport beauvais sans laisser ses cles`, `parking aeroport beauvais particulier` (140, KD 0)
+
+### Silo 2 — Marseille-Provence (MRS) · Prioritaire (6 720 req./mois en KD 0–6)
+Préparer en parallèle du Lot 0, publier après validation Search Console de Beauvais (cible : février 2027) :
+- [ ] Relever et dater les grilles officielles MRS (P1, Éco, Super Éco, P4, Chèque Parking) + échantillon parkings privés + navette Marseille Saint-Charles / Aix
+- [ ] Généraliser l’architecture données (`app/data/airports/*.json`) pour supporter plusieurs aéroports proprement
+- [ ] Créer le silo `/marseille-provence/*` calé sur les meilleurs mots-clés OpenSEO :
+  - `/marseille-provence/parking` → `réservation parking aeroport marseille` (1 000, KD 2, CPC 1,63 $), `plan parking aeroport marseille` (1 000, KD 3), comparatif officiels vs privés
+  - `/marseille-provence/parking-eco-super-eco` → `parking eco aeroport marseille` (880, KD 1), `parking super eco marseille aéroport` (590, KD 0), `parking p4 aeroport marseille` (260, KD 0)
+  - `/marseille-provence/parking-p1` → `parking p1 aéroport marseille provence` (1 600, KD 6, CPC 1,01 $)
+  - `/marseille-provence/code-promo-cheque-parking` → `code promo parking aeroport marseille` (1 000, KD 0), `cheque parking marseille aeroport` (390, KD 0)
+  - `/marseille-provence/parking-sans-cles` (+ 1 comparatif « A vs B » sourcé entre 2 parkings privés vérifiés)
+- [ ] À la publication du Silo 2 : retirer `noindex: true` sur `app/pages/aeroports.vue` et retirer `'/aeroports'` de `sitemap.exclude` dans `nuxt.config.ts`
+
+### Silo 3 — Bordeaux-Mérignac (BOD) · Juste derrière (4 960 req./mois en KD 0–6 · 6 260 en KD 0–11)
+- [ ] Relever et dater les grilles officielles BOD (P4, P0/P1/P2) + privés + Navette 30’Direct & Tram A
+- [ ] Créer le silo `/bordeaux-merignac/*` calé sur les meilleurs mots-clés OpenSEO :
+  - `/bordeaux-merignac/parking` → `prix parking aeroport bordeaux` (1 000, KD 1), `tarif parking aeroport bordeaux` (590, KD 11), `réserver parking aeroport bordeaux` (390, KD 7, CPC 1,73 $), `aeroport bordeaux parking pas cher` (320, KD 9), `code promo parking aéroport bordeaux` (260, KD 0)
+  - `/bordeaux-merignac/parking-p4` → `parking p4 aeroport bordeaux` (2 400, KD 0, CPC 1,06 $)
+  - `/bordeaux-merignac/navette-tram` → `navette aeroport bordeaux` (1 300, KD 5, CPC 1,21 $) + Tram A
+  - `/bordeaux-merignac/parking-sans-cles` (+ 1 comparatif « A vs B » sourcé entre 2 parkings privés vérifiés)

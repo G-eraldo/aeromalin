@@ -4,9 +4,10 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npm run generate
+RUN npm run generate && node scripts/generate-nginx-redirects.mjs
 
 FROM nginx:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/.output/affiliates.nginx.conf /etc/nginx/snippets/affiliates.conf
 COPY --from=build /app/.output/public /usr/share/nginx/html
 EXPOSE 80

@@ -84,9 +84,10 @@ const breadcrumbs = [
         <p class="mt-3 text-sm leading-relaxed text-muted">
           L’accès à AeroMalin.fr et à ses calculateurs est 100 % gratuit. Pour financer l’hébergement
           et la mise à jour des grilles tarifaires, certains boutons sortants vers des plateformes de
-          réservation (notamment ParkMundo, Parkos, Looking4Parking, Parclick, Flibco, Terravision,
-          Welcome Pickups et Booking.com) sont des liens affiliés balisés avec
-          <code class="rounded bg-background px-1.5 py-0.5 text-xs text-foreground">rel="nofollow sponsored noopener noreferrer"</code>.
+          réservation (notamment ParkMundo, Looking4Parking, Parclick, Flibco, FlixBus, Welcome Pickups,
+          Omio, Booking.com, Discover Cars et AirHelp) sont des liens affiliés transitant par
+          <code class="rounded bg-background px-1.5 py-0.5 text-xs text-foreground">/go/...</code> et balisés avec
+          <code class="rounded bg-background px-1.5 py-0.5 text-xs text-foreground">rel="sponsored noopener noreferrer"</code>.
           Les liens vers les sources officielles et non commerciales (aéroport Paris-Beauvais,
           Aérobus officiel, TER SNCF) n’utilisent jamais l’attribut <code class="rounded bg-background px-1.5 py-0.5 text-xs text-foreground">sponsored</code>.
         </p>

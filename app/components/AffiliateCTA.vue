@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { getAffiliateEntry, getLinkRel } from '~/config/affiliates'
+import { isAffiliateSlug, type AffiliateSlug } from '#shared/data/affiliates'
+import { OFFICIAL_REL, getAffiliateEntry } from '~/config/affiliates'
 import type { AffiliateKey } from '~/types/airport'
 
 interface Props {
@@ -22,9 +23,14 @@ const props = withDefaults(defineProps<Props>(), {
 
 const { trackAffiliateClick } = useTracking()
 
+const affiliateSlug = computed<AffiliateSlug | null>(() =>
+  isAffiliateSlug(props.affiliateKey) ? props.affiliateKey : null
+)
 const entry = computed(() => getAffiliateEntry(props.affiliateKey))
-const linkRel = computed(() => getLinkRel(entry.value))
 const buttonLabel = computed(() => props.label || entry.value.defaultLabel)
+
+const baseClasses =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2'
 
 const variantClasses = computed(() => {
   switch (props.variant) {
@@ -50,6 +56,13 @@ const sizeClasses = computed(() => {
   }
 })
 
+const computedClasses = computed(() => [
+  baseClasses,
+  variantClasses.value,
+  sizeClasses.value,
+  props.fullWidth ? 'w-full' : ''
+])
+
 function handleClick() {
   trackAffiliateClick({
     airport: props.airport,
@@ -60,12 +73,35 @@ function handleClick() {
 </script>
 
 <template>
+  <AffiliateLink
+    v-if="affiliateSlug"
+    :slug="affiliateSlug"
+    :class="computedClasses"
+    @click="handleClick"
+  >
+    <span>{{ buttonLabel }}</span>
+    <svg
+      class="h-4 w-4 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"
+      />
+    </svg>
+  </AffiliateLink>
+
   <a
+    v-else
     :href="entry.url"
     target="_blank"
-    :rel="linkRel"
-    class="inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
-    :class="[variantClasses, sizeClasses, fullWidth ? 'w-full' : '']"
+    :rel="OFFICIAL_REL"
+    :class="computedClasses"
     @click="handleClick"
   >
     <span>{{ buttonLabel }}</span>
