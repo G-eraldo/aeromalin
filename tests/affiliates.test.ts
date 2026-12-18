@@ -34,11 +34,11 @@ describe('shared/data/affiliates.ts — catalogue et résolution des liens', () 
       'https://tatrck.com/h/0Hu30_fr0esf?model=cpa&s=aeromalin_bva_parking&url=https%3A%2F%2Fwww.looking4.com%2Ffr%2Fparking-a-aeroport%2Fparis-beauvais-bva'
     )
     expect(resolveAffiliateUrl('booking-bva')).toBe(
-      'https://tatrck.com/h/0Hu30_fr0V7N?model=cpa&s=aeromalin_bva_hotel&url=https%3A%2F%2Fwww.booking.com%2Fairport%2Ffr%2Fbva.fr.html'
+      'https://tatrck.com/h/0Hu30_fr0V7N?model=cpc&url=https%3A%2F%2Fwww.booking.com%2Fairport%2Ffr%2Fbva.fr.html'
     )
     expect(resolveAffiliateUrl('welcome_pickups_bva')).toBe('https://tpk.lv/2F8WruU1')
     expect(resolveAffiliateUrl('kiwitaxi_bva')).toBe('https://kiwitaxi.tpk.lv/RLzEiWq8')
-    expect(resolveAffiliateUrl('airhelp_bva')).toBe('https://airhelp.tpk.lv/oxaWNm1e')
+    expect(resolveAffiliateUrl('airhelp_bva')).toBe('https://airhelp.tpk.lv/KxeKYbJf')
 
     for (const slug of pendingSlugs) {
       const entry = AFFILIATES[slug]

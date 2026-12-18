@@ -16,8 +16,16 @@ const placements = new Map([
   ])],
   ['booking-bva', new Map([
     ['bva_morning_hotels', 'bva_bkg_morning'],
-    ['bva_hotels', 'bva_bkg_hotels']
+    ['bva_hotels', 'bva_bkg_hotels'],
+    ['bva_hotels_ibis_budget', 'bva_bkg_ibis_budget'],
+    ['bva_hotels_ibis', 'bva_bkg_ibis']
   ])]
+])
+
+// Fiche précise ouverte à la place de la page générale du marchand.
+const deepLinks = new Map([
+  ['bva_bkg_ibis_budget', 'https://www.booking.com/hotel/fr/ibis-budget-beauvais-aeroport.fr.html'],
+  ['bva_bkg_ibis', 'https://www.booking.com/hotel/fr/ibis-beauvais-aeroport.fr.html']
 ])
 
 export function affiliateRoute(slug, placement) {
@@ -32,7 +40,11 @@ export function affiliateRedirects() {
     routes.set(entry.slug, target)
     for (const subId of placements.get(entry.slug)?.values() ?? []) {
       const url = new URL(target)
-      if (url.hostname === 'tatrck.com') url.searchParams.set('s', subId)
+      if (url.hostname === 'tatrck.com') {
+        // Takeads n'accepte pas de SubID en CPC (Booking) : le bouton cliqué se lit alors dans GA4.
+        if (url.searchParams.get('model') === 'cpa') url.searchParams.set('s', subId)
+        if (deepLinks.has(subId)) url.searchParams.set('url', deepLinks.get(subId))
+      }
       routes.set(subId, url.href)
     }
   }
