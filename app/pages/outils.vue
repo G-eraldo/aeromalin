@@ -36,7 +36,8 @@ const breadcrumbs = [
     </header>
 
     <div class="mt-8">
-      <AirportCalculator :airport="bva" placement="outils_hub" />
+      <h2 class="sr-only">Comparer les budgets de transport</h2>
+      <LazyAirportCalculator :airport="bva" placement="outils_hub" />
     </div>
 
     <div class="mt-6">

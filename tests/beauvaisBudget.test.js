@@ -1,13 +1,13 @@
-import test from 'node:test'
+import { test } from 'vitest'
 import assert from 'node:assert/strict'
 import airport from '../app/data/airports/paris-beauvais.json' with { type: 'json' }
-import { budgetFor, budgetVerdict } from '../app/utils/beauvaisBudget.js'
+import { budgetFor } from '../app/utils/beauvaisBudget.js'
 
 function simulate(overrides = {}) {
   const result = budgetFor(airport, {
     adults: 2, children: 0, days: 7, carMode: 'thermal', ...overrides
   })
-  return { ...result, verdict: budgetVerdict(result.car, result.bus).replaceAll('\u00a0', ' ') }
+  return { ...result, verdict: result.verdict.replaceAll('\u00a0', ' ') }
 }
 
 test('Le prix de la voiture est arrondi uniquement pour la présentation', () => {
@@ -37,4 +37,12 @@ test('Le hub compare le meilleur parking chiffré au bus, sauf en stationnement 
   assert.equal(short.car.id, 'official_p3')
   assert.match(short.verdict, /Voiture \+ parking P3/)
   assert.match(simulate({ carMode: 'parking_only' }).verdict, /hors classement/)
+})
+
+test('Le budget du groupe compare toujours la meilleure voiture à l’Aérobus', () => {
+  const five = simulate({ adults: 5 })
+  assert.equal(five.choices[1].id, 'official_p3')
+  assert.match(five.verdict, /63,40 € de moins que l’Aérobus/)
+  const parking = simulate({ adults: 5, carMode: 'parking_only' })
+  assert.equal(parking.verdict, 'Parking privé · 59 € de moins que le parking P3 · Aérobus hors classement')
 })

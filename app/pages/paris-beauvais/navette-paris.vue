@@ -57,13 +57,13 @@ function groupFare(line) {
 
 <template>
   <div>
-    <AccessHero image="card-navette.webp" :breadcrumbs="breadcrumbs" compact>
-      Navettes Paris –<br><span class="text-primary">Aéroport de Beauvais</span>
+    <AccessHero :width="840" :height="472" alt="Autocar devant le terminal de l’aéroport" image="card-navette.webp" :breadcrumbs="breadcrumbs" compact>
+      Navettes Paris – <br><span class="text-primary">Aéroport de Beauvais</span>
       <template #description>Choisissez votre arrêt à Paris ou à Saint-Denis. Comptez environ {{ a01.durationMin }} minutes de trajet hors bouchons.</template>
     </AccessHero>
     <div class="am-wrap">
       <div class="mt-8 mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 class="am-title">Comparer Aérobus et Flibco</h2>
+        <h2 class="am-title">Prix et durée des navettes Paris – Beauvais</h2>
         <div class="am-tabs">
           <button :aria-pressed="!roundTrip" @click="roundTrip = false">Aller simple</button>
           <button :aria-pressed="roundTrip" @click="roundTrip = true">Aller-retour</button>
@@ -71,7 +71,7 @@ function groupFare(line) {
       </div>
       <div class="am-card">
         <table class="am-table" aria-label="Tarifs des navettes">
-          <thead><tr><th>Départ</th><th>Ligne</th><th>{{ roundTrip ? 'Aller-retour' : 'Aller simple' }} par adulte</th><th>Billets</th></tr></thead>
+          <thead><tr><th scope="col">Départ</th><th scope="col">Ligne</th><th scope="col">{{ roundTrip ? 'Aller-retour' : 'Aller simple' }} par adulte</th><th scope="col">Durée indicative</th><th scope="col">Billets</th></tr></thead>
           <tbody>
             <tr v-for="stop in stops" :key="stop.line.id">
               <td><b>{{ stop.origin }}</b><small>{{ stop.line.id === flibco.id ? 'Selon les dates' : 'Tarif en ligne' }}</small></td>
@@ -80,8 +80,19 @@ function groupFare(line) {
                 <template v-if="stop.line.id === flibco.id">{{ roundTrip ? 'Selon les dates' : 'Dès ' + formatEur(flibco.adultOneWayMin) }}</template>
                 <template v-else>{{ formatEur(roundTrip ? stop.line.adultReturn : stop.line.adultOneWay) }}</template>
                 <small class="font-normal md:hidden">Par adulte</small>
+                <small v-if="!roundTrip && stop.line.id === a04.id" class="font-normal">{{ a04.notes }}</small>
               </td>
-              <td><AffiliateCTA :affiliate-key="stop.line.affiliateKey" :label="stop.name" :placement="stop.placement" full-width variant="outline" /></td>
+              <td class="whitespace-nowrap text-muted">
+                ≈ {{ stop.line.durationMin }} min
+              </td>
+              <td class="col-span-2 md:col-auto"><AffiliateCTA :affiliate-key="stop.line.affiliateKey" :label="stop.name" :placement="stop.placement" full-width variant="outline" /></td>
+            </tr>
+            <tr>
+              <td><b>VTC / transfert privé</b><small>Trajet porte-à-porte</small></td>
+              <td>Welcome Pickups ou Kiwitaxi</td>
+              <td>Sur devis par véhicule</td>
+              <td class="text-muted">Selon le trafic</td>
+              <td class="col-span-2 md:col-auto"><a class="am-link" href="#transfert-prive">Comparer les transferts ↓</a></td>
             </tr>
           </tbody>
         </table>
@@ -102,7 +113,6 @@ function groupFare(line) {
       <AffiliateDisclosure class="mt-4" />
       <div class="mt-6 flex flex-wrap justify-between gap-3 text-sm">
         <NuxtLink class="am-link" to="/paris-beauvais/parking#calculateur">Comparer avec la voiture et le parking →</NuxtLink>
-        <a class="am-link" href="#transfert-prive">Voir les transferts privés ↓</a>
       </div>
       <section id="transfert-prive" class="mt-10 scroll-mt-24" aria-labelledby="private-transfer-heading">
         <h2 id="private-transfer-heading" class="text-xl font-bold text-foreground sm:text-2xl">

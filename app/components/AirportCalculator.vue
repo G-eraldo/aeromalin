@@ -1,6 +1,5 @@
 <script setup>
 import { calculatePrivateParkingEstimate, formatEur, sanitizeCustomPrice, sanitizeDistance } from '~/utils/calculator'
-import { budgetVerdict } from '~/utils/beauvaisBudget'
 
 const props = defineProps({ airport: { type: Object, required: true }, placement: { type: String, required: true } })
 const { trip, days, result, reset, open } = useBeauvaisBudget()
@@ -20,7 +19,7 @@ function normalize(event, field) {
   trip.value[field] = field === 'distanceKm'
     ? sanitizeDistance(value, cost.defaultDistanceKm)
     : sanitizeCustomPrice(value)
-  if (event.type === 'change') input.value = trip.value[field] ?? ''
+  input.value = trip.value[field] ?? ''
 }
 </script>
 
@@ -50,7 +49,7 @@ function normalize(event, field) {
       </div>
       <div v-if="result.comparableWithShuttle" class="mt-4 grid grid-cols-2 items-end gap-3 text-xs text-muted">
         <label class="font-semibold">Distance aller (km)
-          <input type="number" class="am-input mt-2" min="0" max="1000" :value="trip.distanceKm" @input="normalize($event, 'distanceKm')" @change="normalize($event, 'distanceKm')">
+          <input type="number" class="am-input mt-2" min="0" max="1000" :value="trip.distanceKm" @change="normalize($event, 'distanceKm')">
         </label>
         <p>{{ formatEur(pricePerKm) }}/km et {{ formatEur(cost.tollReturn) }} de péage A/R<br><b>{{ formatEur(result.carTripCost) }} de trajet A/R</b></p>
       </div>
@@ -59,7 +58,7 @@ function normalize(event, field) {
         <button v-if="result.normalizedInput.isCustomPrivatePrice" class="am-link text-sm" @click="trip.customPrivatePrice = null">Rétablir l’estimation</button>
       </div>
       <label class="mt-2 block text-xs font-semibold text-muted">Votre devis pour le séjour (€)
-        <input type="number" class="am-input mt-2" min="0" max="2000" step="0.01" :placeholder="String(estimate)" :value="trip.customPrivatePrice" @input="normalize($event, 'customPrivatePrice')" @change="normalize($event, 'customPrivatePrice')">
+        <input type="number" class="am-input mt-2" min="0" max="2000" step="0.01" :placeholder="String(estimate)" :value="trip.customPrivatePrice" @change="normalize($event, 'customPrivatePrice')">
       </label>
       <p class="mt-2 text-xs text-muted">Estimation de {{ formatEur(estimate) }} avec navette. Changer la durée efface le devis.</p>
     </div>
@@ -67,7 +66,7 @@ function normalize(event, field) {
       <h3 class="text-lg font-bold">Budget du groupe</h3>
       <p class="text-sm text-muted">{{ result.group }} · {{ days }} jour{{ days > 1 ? 's' : '' }}</p>
       <p aria-live="polite" class="mt-3 rounded-xl bg-savings-100 p-3 font-bold text-savings-dark">
-        {{ result.comparableWithShuttle ? budgetVerdict(result.choices[0], result.choices[1]) : 'Seuls les parkings sont comparés. Aérobus hors classement.' }}
+        {{ result.verdict }}
       </p>
       <div v-for="option in result.choices" :key="option.id" class="flex flex-wrap items-center justify-between gap-2 border-b py-3">
         <div>

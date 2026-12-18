@@ -1,8 +1,8 @@
 <script setup>
 import { formatEur } from '~/utils/calculator'
-import { budgetVerdict } from '~/utils/beauvaisBudget'
 
 const { result, airport, days, open } = useBeauvaisBudget()
+const transfer = airport.privateTransfers.find(item => item.id === 'welcome_pickups_bva')
 const flibco = airport.shuttles.find(line => line.id === 'flibco-paris')
 const breadcrumbs = [{ label: 'Accueil', to: '/' }, { label: 'Paris-Beauvais (BVA)', to: '/paris-beauvais' }]
 const guides = [
@@ -22,8 +22,8 @@ useAeroSeo({
 
 <template>
   <div>
-    <AccessHero image="paris.svg" :breadcrumbs="breadcrumbs">
-      Aéroport Paris-Beauvais<br><span class="text-primary">Parking ou navette ?</span>
+    <AccessHero :width="560" :height="164" alt="Paris et la tour Eiffel vus depuis la Seine" image="paris.svg" :breadcrumbs="breadcrumbs">
+      Aéroport Paris-Beauvais <br><span class="text-primary">Parking ou navette ?</span>
       <template #description>À environ {{ airport.shuttles[0].durationMin }} min de Paris en navette, hors bouchons.</template>
     </AccessHero>
     <div class="am-wrap">
@@ -38,7 +38,7 @@ useAeroSeo({
       <div class="grid gap-5 md:grid-cols-2">
         <article v-for="option in [result.car, result.bus]" :key="option.id" class="am-card flex flex-col" :class="{ 'border-savings': result.comparableWithShuttle && option.isCheapest }">
           <div
-class="am-photo grow p-5 sm:p-6" :class="{ best: result.comparableWithShuttle && option.isCheapest }"
+            class="am-photo grow p-5 sm:p-6" :class="{ best: result.comparableWithShuttle && option.isCheapest }"
             :style="{ '--photo': option.bus ? 'url(/images/card-navette.webp)' : 'url(/images/card-parking.webp)' }">
             <h3 class="text-lg font-bold text-primary">{{ option.label }}</h3>
             <strong class="my-1 block text-3xl tracking-tight">{{ option.total }}</strong>
@@ -59,15 +59,22 @@ class="am-photo grow p-5 sm:p-6" :class="{ best: result.comparableWithShuttle &&
       </div>
       <div class="am-strip" :class="{ 'bg-savings-50': result.comparableWithShuttle }">
         <div>
-          <p class="font-bold text-savings-dark" aria-live="polite">{{ budgetVerdict(result.car, result.bus) }}</p>
+          <p class="font-bold" :class="result.comparableWithShuttle ? 'text-savings-dark' : 'text-primary'" aria-live="polite">{{ result.verdict }}</p>
           <p class="mt-1 text-xs text-muted">Une voiture pour le groupe. <span v-if="result.comparableWithShuttle">Écart estimé avant arrondi.</span> P4 hors classement. {{ result.shuttleScopeNote }}</p>
         </div>
         <button class="am-link" @click="open = true">Détail du calcul →</button>
       </div>
       <AffiliateDisclosure class="mt-3" />
       <div class="am-strip">
-        <div><b>Besoin d’un transfert porte-à-porte ?</b><p class="text-muted">Welcome Pickups et Kiwitaxi pour les groupes et les départs de nuit.</p></div>
-        <NuxtLink class="am-link" to="/paris-beauvais/navette-paris#transfert-prive">Comparer les transferts →</NuxtLink>
+        <div>
+          <b>Besoin d’un transfert porte-à-porte ?</b>
+          <p class="mt-1 text-muted">Aéroport de Beauvais → Paris · Exemple pour {{ transfer.example.passengers }} passagers, en journée.</p>
+          <NuxtLink class="am-link" to="/paris-beauvais/navette-paris#transfert-prive">Comparer les transferts →</NuxtLink>
+        </div>
+        <div>
+          <AffiliateCTA :affiliate-key="transfer.id" label="Devis Welcome Pickups" placement="hub_private_transfer" variant="outline" />
+          <p class="mt-1 text-xs text-muted">Lien affilié, sans surcoût pour vous.</p>
+        </div>
       </div>
       <h2 class="am-title mt-9 mb-4">Préparer son départ</h2>
       <div class="grid gap-5 md:grid-cols-2">

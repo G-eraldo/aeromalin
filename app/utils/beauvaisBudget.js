@@ -34,12 +34,14 @@ export function budgetFor(airport, input) {
   const scope = driving
     ? 'Voiture ' + (trip.carMode === 'electric' ? 'électrique' : 'thermique') + ' · ' + trip.distanceKm * 2 + ' km A/R · ' + formatEur(airport.carCost.tollReturn) + ' de péage'
     : 'Stationnement seul, hors trajet'
-  return { ...result, choices, car, bus, group: group.join(' et '), scope }
+  const verdict = driving
+    ? budgetVerdict(car, bus)
+    : budgetVerdict(choices[0], choices[1]) + ' · Aérobus hors classement'
+  return { ...result, choices, car, bus, verdict, group: group.join(' et '), scope }
 }
 
-// Le hub compare les deux cartes visibles. Le classement détaillé inclut aussi le P3.
-export function budgetVerdict(a, b) {
-  if (a.excludedFromRanking || b.excludedFromRanking) return 'Stationnement seul · Aérobus hors classement'
+// Même paire pour les deux vues, même si deux parkings passent devant le bus.
+function budgetVerdict(a, b) {
   const [first, second] = a.totalPrice <= b.totalPrice ? [a, b] : [b, a]
   const difference = second.totalPrice - first.totalPrice
   if (!difference) return 'Même budget estimé pour les deux options'

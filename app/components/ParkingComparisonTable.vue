@@ -1,10 +1,23 @@
 <script setup>
-import { calculateOfficialParkingPrice, formatEur } from '~/utils/calculator'
+import { calculateOfficialParkingPrice, calculatePrivateParkingEstimate, formatEur } from '~/utils/calculator'
 
 const { result, airport, days } = useBeauvaisBudget()
 const walking = ref(false)
 const official = ['p4', 'p3', 'p1-p2'].map(id => airport.officialParkings.find(p => p.id === id))
 const names = { p4: 'P4 · Longue durée', p3: 'P3', 'p1-p2': 'P1 / P2' }
+const durations = [1, 3, 7, 14]
+const grid = [
+  {
+    label: 'Privé',
+    note: 'Estimation',
+    prices: durations.map(n => '≈ ' + formatEur(calculatePrivateParkingEstimate(airport.privateParkingEstimate, n)))
+  },
+  ...official.map(lot => ({
+    label: names[lot.id].split(' · ')[0],
+    note: lot.id === 'p4' ? 'Indicatif' : 'Officiel',
+    prices: durations.map(n => formatEur(calculateOfficialParkingPrice(lot, n)))
+  }))
+]
 </script>
 
 <template>
@@ -22,7 +35,7 @@ const names = { p4: 'P4 · Longue durée', p3: 'P3', 'p1-p2': 'P1 / P2' }
     </div>
     <div class="am-card">
       <table class="am-table" aria-label="Comparatif des parkings">
-        <thead><tr><th>Parking</th><th>Accès au terminal</th><th>Pour {{ days }} jour{{ days > 1 ? 's' : '' }}</th><th>Disponibilités</th></tr></thead>
+        <thead><tr><th scope="col">Parking</th><th scope="col">Accès au terminal</th><th scope="col">Pour {{ days }} jour{{ days > 1 ? 's' : '' }}</th><th scope="col">Disponibilités</th></tr></thead>
         <tbody>
           <tr v-if="!walking">
             <td><b>Parking privé</b><small>{{ result.normalizedInput.isCustomPrivatePrice ? 'Votre devis' : 'Estimation hors pics saisonniers' }}</small></td>
@@ -41,5 +54,24 @@ const names = { p4: 'P4 · Longue durée', p3: 'P3', 'p1-p2': 'P1 / P2' }
     </div>
     <p class="my-3 text-sm text-muted">Le P4 se réserve uniquement en ligne. Son barème de dépassement sert ici de repère. Confirmez le prix à vos dates.</p>
     <AffiliateDisclosure />
+    <h3 class="mt-7 mb-3 text-lg font-bold">Prix pour 1, 3, 7 et 14 jours</h3>
+    <div class="am-card overflow-x-auto">
+      <table class="w-full text-right text-xs sm:text-sm">
+        <caption class="sr-only">Tarifs de référence par voiture hors trajet et hors devis personnalisé</caption>
+        <thead class="bg-primary-50">
+          <tr>
+            <th scope="col" class="p-2 text-left sm:p-4">Parking</th>
+            <th v-for="n in durations" :key="n" scope="col" class="px-1 sm:px-4">{{ n }} j</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="row in grid" :key="row.label" class="border-t">
+            <th scope="row" class="p-2 text-left sm:p-4">{{ row.label }}<span class="block font-normal text-muted">{{ row.note }}</span></th>
+            <td v-for="(price, i) in row.prices" :key="durations[i]" class="px-1 tabular-nums sm:px-4">{{ price }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-2 text-xs text-muted">Pour trouver un parking pas cher, comparez le tarif proposé à la réservation avec ces repères, hors trajet. Pour garder ses clés, vérifiez les conditions du parking privé.</p>
   </section>
 </template>

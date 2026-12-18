@@ -1,4 +1,6 @@
 <script setup>
+import { EDITORIAL_YEAR } from '~/config/site'
+
 const route = useRoute()
 const { bannerOpen, read } = useConsent()
 const { trackCalculatorResult } = useTracking()
@@ -55,13 +57,16 @@ v-for="[label, to, icon] in links" :key="to" :to="to"
           <div class="flex flex-col items-start gap-2">
             <strong>Paris-Beauvais</strong>
             <NuxtLink v-for="[label,to] in links.slice(1)" :key="to" class="am-link" :to="to">{{ label === 'Beauvais' ? 'Guide de l’aéroport' : label }}</NuxtLink>
+            <NuxtLink class="am-link" to="/paris-beauvais/parking-sans-cles">Garder ses clés</NuxtLink>
+            <NuxtLink class="am-link" to="/paris-beauvais/avis-jt-parking">JT Parking Beauvais</NuxtLink>
+            <NuxtLink class="am-link" to="/paris-beauvais/avis-air-parking">Air Parking BVA</NuxtLink>
             <NuxtLink class="am-link" to="/aeroports">Aéroports</NuxtLink>
           </div>
           <div class="flex flex-col items-start gap-2">
             <strong>Votre voyage</strong>
             <NuxtLink class="am-link" to="/outils">Calculateur complet</NuxtLink>
             <NuxtLink class="am-link" to="/paris-beauvais/vol-matinal">Vol tôt le matin</NuxtLink>
-            <NuxtLink class="am-link" to="/paris-beauvais/parking-p4#airhelp-notice-title">Vol retardé ou annulé →</NuxtLink>
+            <NuxtLink class="am-link" to="/paris-beauvais/parking-p4#airhelp-notice-title">Vol retardé ou annulé · AirHelp dans le guide P4 →</NuxtLink>
           </div>
           <div class="col-span-2 flex flex-col items-start gap-2 lg:col-span-1">
             <strong>Informations</strong>
@@ -71,7 +76,7 @@ v-for="[label, to, icon] in links" :key="to" :to="to"
           </div>
         </div>
         <div class="mt-6 flex flex-wrap justify-between gap-2 border-t pt-4 text-xs text-muted">
-          <span>© 2026 AeroMalin · Guide indépendant de l’aéroport Paris-Beauvais.</span>
+          <span>© {{ EDITORIAL_YEAR }} AeroMalin · Site éditorial indépendant, non affilié à la SAGEB ni à l’aéroport Paris-Beauvais.</span>
           <NuxtLink to="/a-propos" class="am-link">Certains liens sont affiliés sans surcoût pour vous. En savoir plus →</NuxtLink>
         </div>
       </div>
@@ -83,7 +88,7 @@ ref="dialog" class="m-auto max-h-[92dvh] w-[96%] max-w-5xl overscroll-contain ro
         <h2 id="budget-title" class="text-xl font-bold sm:text-2xl">Mon budget Paris ↔ Beauvais</h2>
         <button class="size-9 shrink-0 rounded-full bg-primary-50 text-xl" aria-label="Fermer" @click="open = false">×</button>
       </div>
-      <AirportCalculator v-if="open" :airport="airport" placement="budget_dialog" />
+      <LazyAirportCalculator v-if="open" :airport="airport" placement="budget_dialog" />
     </dialog>
     <ClientOnly><ConsentBanner v-if="bannerOpen" /></ClientOnly>
   </div>

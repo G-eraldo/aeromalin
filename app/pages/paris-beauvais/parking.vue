@@ -61,14 +61,14 @@ const faqItems = [
 
 <template>
   <div>
-    <AccessHero image="card-parking.webp" :breadcrumbs="breadcrumbs" compact>
-      Parking à l’aéroport<br><span class="text-primary">Paris-Beauvais</span>
-      <template #description>Comparez les parkings à pied et les offres privées avec navette pour la durée de votre séjour.</template>
+    <AccessHero :width="840" :height="560" alt="Parking extérieur devant le terminal" image="card-parking.webp" :breadcrumbs="breadcrumbs" compact>
+      Parking à l’aéroport <br><span class="text-primary">Paris-Beauvais</span>
+      <template #description>Comparez les prix des parkings accessibles à pied et des offres privées avec navette pour la durée de votre séjour.</template>
     </AccessHero>
     <div class="am-wrap">
       <ParkingComparisonTable />
       <h2 class="am-title mt-9 mb-4">Parking ou navette pour votre groupe ?</h2>
-      <AirportCalculator :airport="bva" placement="bva_parking_pillar" />
+      <LazyAirportCalculator :airport="bva" placement="bva_parking_pillar" />
       <!-- Arbitrage factuel par scénario -->
       <section class="mt-12 grid gap-5 md:grid-cols-2" aria-labelledby="arbitrage-heading">
         <div class="md:col-span-2">

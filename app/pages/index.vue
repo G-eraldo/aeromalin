@@ -5,7 +5,7 @@ const guides = [
   { path: 'navette-paris', name: 'Navettes depuis Paris', text: 'Aérobus ou Flibco selon votre arrêt.', link: 'Comparer les navettes', image: 'card-navette' }
 ]
 useAeroSeo({
-  title: 'AeroMalin – Comparateur de trajets vers l’aéroport',
+  title: 'AeroMalin : parking ou navette pour Paris-Beauvais ?',
   description: 'Estimez votre budget pour rejoindre Paris-Beauvais en voiture ou en navette selon la durée du séjour et le nombre de voyageurs.',
   path: '/',
   schemaType: 'home'
@@ -14,8 +14,8 @@ useAeroSeo({
 
 <template>
   <div>
-    <AccessHero image="hero-depart.webp">
-      Comment rejoindre<br><span class="text-primary">votre aéroport ?</span>
+    <AccessHero :width="1440" :height="810" alt="Voyageurs face aux avions dans le terminal" image="hero-depart.webp">
+      Comment rejoindre <br><span class="text-primary">Paris-Beauvais ?</span>
       <template #description>Estimez le coût du trajet depuis Paris pour tout votre groupe, en voiture ou en navette.</template>
     </AccessHero>
     <div class="am-wrap">
@@ -47,9 +47,22 @@ useAeroSeo({
         </NuxtLink>
       </div>
       <div class="am-strip">
+        <div>
+          <b>Vous partez en voiture ?</b>
+          <p class="text-xs text-muted">Lien partenaire · Une commission est possible sans surcoût pour vous.</p>
+        </div>
+        <AffiliateCTA affiliate-key="parkmundo-bva" label="Comparer les parkings sur ParkMundo" placement="home_parking_partner" variant="outline" />
+      </div>
+      <div class="am-strip">
         <div><b>Votre vol décolle tôt ?</b><p class="text-muted">Les options pour arriver à Beauvais dès 4 h du matin.</p></div>
         <NuxtLink class="am-link" to="/paris-beauvais/vol-matinal">Lire le guide →</NuxtLink>
       </div>
+      <section class="mt-7 text-sm leading-relaxed text-muted">
+        <h2 class="mb-1 text-lg font-bold text-foreground">Comment estimons-nous votre budget ?</h2>
+        <p>Nous comparons les billets Aérobus aller-retour du groupe au coût du stationnement et du trajet en voiture, énergie et péage compris.
+          Le <NuxtLink class="am-link" to="/paris-beauvais/parking-p4">parking P4</NuxtLink> reste hors classement car son prix varie selon les dates.</p>
+        <p class="mt-1">Tarifs vérifiés le {{ result.lastVerifiedFr }} · <NuxtLink class="am-link" to="/a-propos">Découvrir notre méthode →</NuxtLink></p>
+      </section>
     </div>
   </div>
 </template>

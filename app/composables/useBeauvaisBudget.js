@@ -16,5 +16,5 @@ export function useBeauvaisBudget() {
       trip.value.days = value
     }
   })
-  return { airport, trip, days, result, open, reset: () => { trip.value = defaults() } }
+  return { airport, trip, days, result, open, reset: () => Object.assign(trip.value, defaults()) }
 }
