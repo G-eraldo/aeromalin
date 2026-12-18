@@ -75,9 +75,9 @@ const breadcrumbs = [
         revient à {{ formatEur(bus.totalPrice) }} pour le groupe, hors trajet jusqu’à l’arrêt.
       </p>
       <p class="mt-3">
-        Pour un résultat plus juste, remplacez l’estimation par le devis obtenu pour vos dates. Le
-        <NuxtLink to="/paris-beauvais/parking-p4" class="font-semibold text-primary underline hover:no-underline">parking P4</NuxtLink>
-        reste hors classement, car son prix en ligne change selon la réservation.
+        Pour un résultat plus juste, remplacez l’estimation par le devis obtenu pour vos dates. Le P3 et le
+        <NuxtLink to="/paris-beauvais/parking-p4" class="font-semibold text-primary underline hover:no-underline">P4</NuxtLink>
+        ont le même prix de base ; leur prix exact change selon la réservation.
       </p>
     </section>
 
@@ -96,8 +96,8 @@ const breadcrumbs = [
             </li>
             <li>
               <strong>Parkings officiels P3 et P4, en ligne</strong> : {{ formatEur(p4.day1) }} (1 j), {{ formatEur(p4.days2) }} (2 j),
-              puis +{{ formatEur(p4.extraDay3to7) }}/j jusqu’à {{ formatEur(calculateOfficialParkingPrice(p4, 7)) }} pour 7 jours ; {{ formatEur(p4.days14) }} pour 14 jours.
-              Prix de base relevés le {{ formatDateFr(p4.verifiedAt) }}, variables selon les dates ; entre 7 et 14 jours et au-delà, estimation.
+              puis +{{ formatEur(p4.extraDay3to7) }}/j jusqu’à {{ formatEur(calculateOfficialParkingPrice(p4, 7)) }} pour 7 jours ; {{ formatEur(p4.day8) }} pour 8 jours, puis +{{ formatEur(p4.extraDayAfter8) }}/j.
+              Prix de base relevés le {{ formatDateFr(p4.verifiedAt) }}, variables selon les dates.
             </li>
           </ul>
         </div>

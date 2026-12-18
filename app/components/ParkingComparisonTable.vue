@@ -1,5 +1,5 @@
 <script setup>
-import { calculateOfficialParkingPrice, calculatePrivateParkingEstimate, formatDateFr, formatEur, isOfficialPriceEstimated } from '~/utils/calculator'
+import { calculateOfficialParkingPrice, calculatePrivateParkingEstimate, formatDateFr, formatEur } from '~/utils/calculator'
 
 const { result, airport, days } = useBeauvaisBudget()
 const walking = ref(false)
@@ -49,7 +49,7 @@ const grid = [
             </td>
           </tr>
           <tr v-for="lot in official" :key="lot.id">
-            <td><b>{{ names[lot.id] }}</b><small>{{ isOfficialPriceEstimated(days) ? 'Estimation en ligne' : 'Prix de base en ligne' }}</small></td>
+            <td><b>{{ names[lot.id] }}</b><small>Prix de base en ligne</small></td>
             <td>{{ lot.access }}</td>
             <td class="whitespace-nowrap text-lg font-bold text-primary">{{ formatEur(calculateOfficialParkingPrice(lot, days)) }}</td>
             <td><AffiliateCTA affiliate-key="official_bva_parking" label="Site officiel" variant="outline" :placement="'bva_parking_pillar_table_' + lot.id" full-width /></td>

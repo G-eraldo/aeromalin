@@ -106,7 +106,7 @@ const { analyticsOffered, bannerOpen } = useConsent()
         <p class="mt-2">
           Les tarifs affichés résultent des grilles publiques vérifiées à la date indiquée sur chaque
           page. Les prix finaux des parkings officiels en ligne (notamment P4), des parkings privés,
-          des navettes et des hôtels peuvent évoluer selon la saisonnalité et le remplissage : vérifiez
+          des navettes et des hôtels peuvent évoluer selon les dates et les disponibilités : vérifiez
           toujours le tarif et les conditions sur le site du prestataire avant tout paiement.
         </p>
         <p class="mt-2">

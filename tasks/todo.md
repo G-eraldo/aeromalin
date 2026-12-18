@@ -126,7 +126,8 @@ Préparer en parallèle du Lot 0, publier après validation Search Console de Be
 - [x] Looking4Parking (Takeads, SubID `aeromalin_bva_parking`) en bouton parking principal et Booking (Takeads, `aeromalin_bva_hotel`) activés ; ParkMundo reste en second dans le comparatif.
 - [x] Estimation parking privé relevée le 18/12/2026 (médiane de 4 parkings avec navette) : 55 € / 3 j, 70 € / 7 j, +5 €/j. Textes alignés.
 - [x] Prix en ligne P4/P3 pour 7 jours relevés le 18/12/2026 (captures) : page P4, accueil, calculateur, FAQ parking.
-- [x] Grille en ligne officielle de 1 à 7 jours et à 14 jours (captures du 18/12/2026, dates de juillet 2027), anciens barèmes retirés ; 8 à 13 jours et plus de 14 jours = estimation
+- [x] Grille en ligne officielle de 1 à 7 jours et à 14 jours (captures du 18/12/2026, dates de juillet 2027), anciens barèmes retirés
+- [x] Relevés à 8, 15, 21 et 30 jours : 145 € à 8 jours puis +10 €/j (P3/P4), 15 relevés enregistrés ; P3 et P4 classés ensemble
 - [ ] ParkMundo via Tradedoubler et Flibco via Awin : demander l'accès, puis activer les liens.
 - [ ] Référence Search Console (`sc-domain:aeromalin.fr`) : données encore en cours de traitement chez Google au 18/12/2026, à relever d’ici un à deux jours. Sitemap lu le 18/12 (12 pages). Sur 10 pages inspectées, 6 sont indexées ; `/outils`, `parking-p4`, `avis-jt-parking` et `avis-air-parking` sont encore inconnues de Google.
 - Contrôles : `npm run check` (43 tests), `npm run generate` (30 routes), 9 pages de 320 à 1 440 px sans débordement.

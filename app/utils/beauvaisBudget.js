@@ -15,8 +15,8 @@ export function budgetFor(airport, input) {
     const bus = option.id === 'aerobus'
     const privateLot = option.id === 'private_parking'
     const estimate = privateLot && !trip.isCustomPrivatePrice
-    const lot = privateLot ? 'parking privé' : 'parking P3'
-    const label = bus ? 'Aérobus' : driving ? 'Voiture + ' + lot : 'Parking ' + (privateLot ? 'privé' : 'P3')
+    const lot = privateLot ? 'parking privé' : 'parking P3 ou P4'
+    const label = bus ? 'Aérobus' : driving ? 'Voiture + ' + lot : 'Parking ' + (privateLot ? 'privé' : 'P3 ou P4')
     const comparisonLabel = bus ? 'l’Aérobus' : driving ? 'la voiture + ' + lot : 'le ' + lot
     const amount = value => estimate ? '≈ ' + formatEur(Math.round(value)) : formatEur(value)
     const base = estimate ? 'Parking estimé à ' + formatEur(Math.round(option.basePrice))

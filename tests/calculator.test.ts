@@ -26,18 +26,18 @@ describe('calculator.ts — grilles officielles Paris-Beauvais', () => {
   const p3 = bva.officialParkings.find((p) => p.id === 'p3')!
   const p4 = bva.officialParkings.find((p) => p.id === 'p4')!
 
-  it('retrouve les prix en ligne relevés de 1 à 7 jours et à 14 jours', () => {
-    const prices = (lot: typeof p3) => [1, 2, 3, 4, 5, 6, 7, 14].map((d) => calculateOfficialParkingPrice(lot, d))
-    expect(prices(p1p2)).toEqual([38, 60, 71, 82, 93, 104, 115, 207])
-    expect(prices(p3)).toEqual([35, 55, 65, 75, 85, 95, 105, 205])
-    expect(prices(p4)).toEqual(prices(p3))
+  it('retrouve chaque prix relevé en 2027 (décembre 2026 est un relevé plus bas)', () => {
+    const quotes = bva.officialQuotes.quotes.filter((q) => q.period.endsWith('2027'))
+    expect(quotes).toHaveLength(14)
+    for (const q of quotes) {
+      expect([p4, p3, p1p2].map((lot) => calculateOfficialParkingPrice(lot, q.days))).toEqual([q.p4, q.p3, q.p1p2])
+    }
   })
 
-  it('estime les durées non relevées sans jamais baisser quand le séjour s’allonge', () => {
-    for (let d = 2; d <= 30; d++) {
-      expect(calculateOfficialParkingPrice(p3, d)).toBeGreaterThan(calculateOfficialParkingPrice(p3, d - 1))
+  it('garde P3 et P4 au même prix de base, condition de leur ligne commune', () => {
+    for (let d = 1; d <= 30; d++) {
+      expect(calculateOfficialParkingPrice(p4, d)).toBe(calculateOfficialParkingPrice(p3, d))
     }
-    expect(calculateOfficialParkingPrice(p3, 8)).toBe(119)
   })
 })
 
@@ -84,8 +84,8 @@ describe('calculator.ts — Aérobus et coût trajet voiture', () => {
   })
 })
 
-describe('calculator.ts — fiabilité du classement, P4 exclu et hypothèse modifiable', () => {
-  it('2 adultes / 7 j en mode thermal : Aérobus sort premier et P4 n’est jamais isCheapest', () => {
+describe('calculator.ts — fiabilité du classement et hypothèse modifiable', () => {
+  it('2 adultes / 7 j en mode thermal : Aérobus sort premier', () => {
     const result = compareAirportOptions(bva, {
       adults: 2,
       children: 0,
@@ -102,9 +102,6 @@ describe('calculator.ts — fiabilité du classement, P4 exclu et hypothèse mod
     expect(result.secondBest?.id).toBe('private_parking')
     expect(result.secondBest?.totalPrice).toBe(104.1)
     expect(result.savingsVsSecondBest).toBe(50.7)
-    expect(result.p4Reference.isCheapest).toBe(false)
-    expect(result.p4Reference.excludedFromRanking).toBe(true)
-    expect(result.options.some((o) => (o.id as string) === 'official_p4')).toBe(false)
   })
 
   it('7 jours en thermal : Aérobus devant jusqu’à 3 adultes, voiture devant à partir de 5 (textes du site)', () => {
@@ -114,7 +111,7 @@ describe('calculator.ts — fiabilité du classement, P4 exclu et hypothèse mod
     expect([5, 6].map(winner)).toEqual(['private_parking', 'private_parking'])
   })
 
-  it('en mode parking_only, ne classe pas l’Aérobus face au stationnement seul et exclut toujours P4', () => {
+  it('en mode parking_only, ne classe pas l’Aérobus face au stationnement seul', () => {
     const result = compareAirportOptions(bva, {
       adults: 2,
       children: 0,
@@ -122,12 +119,11 @@ describe('calculator.ts — fiabilité du classement, P4 exclu et hypothèse mod
       carMode: 'parking_only'
     })
 
-    // Stationnement seul : P3 (35 €) vs Privé (55 €), Aérobus hors classement, P4 exclu
+    // Stationnement seul : P3 ou P4 (35 €) vs Privé (55 €), Aérobus hors classement
     expect(result.comparableWithShuttle).toBe(false)
     expect(result.scopeSummary).toBe('Stationnement seul, trajet voiture exclu')
     expect(result.cheapest.id).toBe('official_p3')
     expect(result.cheapest.totalPrice).toBe(35)
-    expect(result.p4Reference.isCheapest).toBe(false)
     const aerobusOpt = result.options.find((o) => o.id === 'aerobus')!
     expect(aerobusOpt.excludedFromRanking).toBe(true)
     expect(aerobusOpt.isCheapest).toBe(false)

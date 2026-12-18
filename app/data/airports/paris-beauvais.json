@@ -54,7 +54,8 @@
       "day1": 38,
       "days2": 60,
       "extraDay3to7": 11,
-      "days14": 207,
+      "day8": 147,
+      "extraDayAfter8": 10,
       "isLivePrice": false,
       "verifiedAt": "2026-12-18",
       "sourceUrl": "https://www.aeroportparisbeauvais.com/acces-et-parking/parkings"
@@ -67,7 +68,8 @@
       "day1": 35,
       "days2": 55,
       "extraDay3to7": 10,
-      "days14": 205,
+      "day8": 145,
+      "extraDayAfter8": 10,
       "isLivePrice": false,
       "verifiedAt": "2026-12-18",
       "sourceUrl": "https://www.aeroportparisbeauvais.com/acces-et-parking/parkings"
@@ -80,19 +82,32 @@
       "day1": 35,
       "days2": 55,
       "extraDay3to7": 10,
-      "days14": 205,
+      "day8": 145,
+      "extraDayAfter8": 10,
       "notes": "Prix de base en ligne relevés pour juillet 2027 ; ils varient selon les dates.",
       "isLivePrice": false,
       "verifiedAt": "2026-12-18",
       "sourceUrl": "https://www.aeroportparisbeauvais.com/acces-et-parking/parkings"
     }
   ],
-  "officialWeekQuotes": {
+  "officialQuotes": {
     "verifiedAt": "2026-12-18",
     "quotes": [
-      { "period": "21 au 28 décembre 2026", "p4": 64, "p3": 95 },
-      { "period": "15 au 22 mars 2027", "p4": 105, "p3": 105 },
-      { "period": "13 au 20 juillet 2027", "p4": 105, "p3": 105 }
+      { "days": 7, "period": "21 au 28 décembre 2026", "p4": 64, "p3": 95, "p1p2": 115 },
+      { "days": 7, "period": "15 au 22 mars 2027", "p4": 105, "p3": 105, "p1p2": 115 },
+      { "days": 7, "period": "13 au 20 juillet 2027", "p4": 105, "p3": 105, "p1p2": 115 },
+      { "days": 1, "period": "12 au 13 juillet 2027", "p4": 35, "p3": 35, "p1p2": 38 },
+      { "days": 2, "period": "12 au 14 juillet 2027", "p4": 55, "p3": 55, "p1p2": 60 },
+      { "days": 3, "period": "12 au 15 juillet 2027", "p4": 65, "p3": 65, "p1p2": 71 },
+      { "days": 4, "period": "12 au 16 juillet 2027", "p4": 75, "p3": 75, "p1p2": 82 },
+      { "days": 5, "period": "12 au 17 juillet 2027", "p4": 85, "p3": 85, "p1p2": 93 },
+      { "days": 6, "period": "12 au 18 juillet 2027", "p4": 95, "p3": 95, "p1p2": 104 },
+      { "days": 7, "period": "12 au 19 juillet 2027", "p4": 105, "p3": 105, "p1p2": 115 },
+      { "days": 8, "period": "12 au 20 juillet 2027", "p4": 145, "p3": 145, "p1p2": 147 },
+      { "days": 14, "period": "12 au 26 juillet 2027", "p4": 205, "p3": 205, "p1p2": 207 },
+      { "days": 15, "period": "12 au 27 juillet 2027", "p4": 215, "p3": 215, "p1p2": 217 },
+      { "days": 21, "period": "12 juillet au 2 août 2027", "p4": 275, "p3": 275, "p1p2": 277 },
+      { "days": 30, "period": "12 juillet au 11 août 2027", "p4": 365, "p3": 365, "p1p2": 367 }
     ]
   },
   "privateParkingEstimate": {

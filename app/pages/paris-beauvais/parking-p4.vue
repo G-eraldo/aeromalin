@@ -31,7 +31,8 @@ const breadcrumbs = [
   { label: 'Parking officiel P4', to: '/paris-beauvais/parking-p4' }
 ]
 
-const durations = [1, 2, 3, 5, 7, 14]
+const durations = [1, 2, 3, 5, 7, 8, 10, 14, 21, 30]
+const weekQuotes = bva.officialQuotes.quotes.filter((quote) => quote.days === 7)
 
 const gridRows = computed(() =>
   durations.map((days) => ({
@@ -78,7 +79,7 @@ const faqItems: FaqItem[] = [
   {
     question: 'Le prix affiché pour le P4 est-il fixe toute l’année ?',
     answer:
-      `Non. Le tarif en ligne du P4 varie selon les dates et la demande (yield management). Pour 7 jours, comptez en général ${formatEur(calculateOfficialParkingPrice(p4, 7))}. Vérifiez le montant exact pour vos dates sur le site officiel.`
+      `Non. Les tarifs peuvent varier selon les dates et les disponibilités. Pour 7 jours, comptez en général ${formatEur(calculateOfficialParkingPrice(p4, 7))}. Vérifiez le montant exact pour vos dates sur le site officiel.`
   },
   {
     question: 'Dois-je laisser mes clés au parking P4 ?',
@@ -129,14 +130,14 @@ const faqItems: FaqItem[] = [
 
     <section class="mt-10" aria-labelledby="p4-online-heading">
       <h2 id="p4-online-heading" class="text-xl font-bold text-foreground sm:text-2xl">Prix réels du P4 en ligne pour 7 jours</h2>
-      <p class="mt-1 text-sm text-muted">Relevés le {{ formatDateFr(bva.officialWeekQuotes.verifiedAt) }} sur le site officiel, de midi à midi. Comptez en général {{ formatEur(calculateOfficialParkingPrice(p4, 7)) }} ; fin décembre, il restait des places et le prix était bradé.</p>
+      <p class="mt-1 text-sm text-muted">Relevés le {{ formatDateFr(bva.officialQuotes.verifiedAt) }} sur le site officiel, de midi à midi. Comptez en général {{ formatEur(calculateOfficialParkingPrice(p4, 7)) }} ; le prix peut être plus bas à certaines dates, comme ici fin décembre.</p>
       <div class="mt-4 overflow-x-auto rounded-2xl border border-border bg-background">
         <table class="w-full text-left text-sm">
           <thead class="bg-surface text-muted">
             <tr><th scope="col" class="p-3">Dates</th><th scope="col" class="p-3 text-right">P4</th><th scope="col" class="p-3 text-right">P3</th></tr>
           </thead>
           <tbody class="divide-y divide-border">
-            <tr v-for="quote in bva.officialWeekQuotes.quotes" :key="quote.period">
+            <tr v-for="quote in weekQuotes" :key="quote.period">
               <th scope="row" class="p-3 font-semibold">{{ quote.period }}</th>
               <td class="p-3 text-right font-bold tabular-nums whitespace-nowrap text-primary">{{ formatEur(quote.p4) }}</td>
               <td class="p-3 text-right tabular-nums whitespace-nowrap">{{ formatEur(quote.p3) }}</td>
@@ -156,7 +157,8 @@ const faqItems: FaqItem[] = [
           </h2>
           <p class="mt-1 text-sm text-muted">
             Prix de base en ligne : {{ formatEur(p4.day1) }} (1 j), {{ formatEur(p4.days2) }} (2 j),
-            puis +{{ formatEur(p4.extraDay3to7) }}/j jusqu’à 7 jours. Le P3 est au même prix.
+            puis +{{ formatEur(p4.extraDay3to7) }}/j jusqu’à 7 jours. Le 8e jour fait passer le prix à {{ formatEur(p4.day8) }},
+            puis comptez +{{ formatEur(p4.extraDayAfter8) }}/j. Le P3 est au même prix.
           </p>
         </div>
         <span class="rounded-full bg-surface px-3 py-1 text-xs font-semibold text-primary ring-1 ring-border">
