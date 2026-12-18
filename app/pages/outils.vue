@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { EDITORIAL_YEAR } from '~/config/site'
-import { formatDateFr } from '~/utils/calculator'
+import { compareAirportOptions, formatDateFr, formatEur } from '~/utils/calculator'
 
 const bva = useBeauvaisData()
+const example = compareAirportOptions(bva, { adults: 4, children: 0, days: 7, carMode: 'thermal' })
+const bus = example.options.find((option) => option.id === 'aerobus')!
+const car = example.options.find((option) => option.id === 'private_parking')!
 const verifiedFr = formatDateFr(bva.lastVerified)
 
 useAeroSeo({
@@ -36,12 +39,46 @@ const breadcrumbs = [
     </header>
 
     <div class="mt-8">
-      <AirportCalculator :airport="bva" placement="outils_hub" />
+      <h2 class="sr-only">Comparer les budgets de transport</h2>
+      <LazyAirportCalculator :airport="bva" placement="outils_hub" />
     </div>
 
     <div class="mt-6">
       <AffiliateDisclosure />
     </div>
+
+    <section class="mt-10 max-w-3xl text-sm leading-relaxed text-muted" aria-labelledby="calc-methode">
+      <h2 id="calc-methode" class="text-xl font-bold text-foreground sm:text-2xl">
+        Comment fonctionne le calculateur parking ou navette ?
+      </h2>
+      <ol class="mt-3 list-decimal space-y-2 pl-5">
+        <li>
+          <strong class="text-foreground">En voiture</strong>, il additionne le stationnement pour
+          toute la durée, l’énergie de l’aller-retour et le péage. Ce total vaut pour une voiture, quel
+          que soit le nombre de passagers.
+        </li>
+        <li>
+          <strong class="text-foreground">En navette</strong>, il multiplie le billet Aérobus
+          aller-retour par le nombre d’adultes et d’enfants. La durée du séjour ne change rien au prix.
+        </li>
+        <li>
+          <strong class="text-foreground">Le verdict</strong> affiche l’écart entre la voiture avec le
+          parking le moins cher et l’Aérobus. En mode « Parking seul », il compare uniquement les
+          parkings entre eux.
+        </li>
+      </ol>
+      <p class="mt-3">
+        <strong class="text-foreground">Exemple pour 4 adultes et 7 jours :</strong>
+        la voiture coûte {{ formatEur(car.basePrice) }} de parking privé estimé +
+        {{ formatEur(car.carTripCost) }} de route, soit {{ formatEur(car.totalPrice) }}. L’Aérobus
+        revient à {{ formatEur(bus.totalPrice) }} pour le groupe, hors trajet jusqu’à l’arrêt.
+      </p>
+      <p class="mt-3">
+        Pour un résultat plus juste, remplacez l’estimation par le devis obtenu pour vos dates. Le
+        <NuxtLink to="/paris-beauvais/parking-p4" class="font-semibold text-primary underline hover:no-underline">parking P4</NuxtLink>
+        reste hors classement, car son prix en ligne change selon la réservation.
+      </p>
+    </section>
 
     <section class="mt-10 rounded-2xl border border-border bg-surface p-6" aria-labelledby="calc-hypotheses">
       <h2 id="calc-hypotheses" class="text-lg font-bold text-foreground">
@@ -52,8 +89,9 @@ const breadcrumbs = [
           <h3 class="font-bold text-foreground">Grilles officielles &amp; Aérobus</h3>
           <ul class="mt-2 list-disc space-y-1.5 pl-5 text-xs leading-relaxed">
             <li>
-              <strong>Aérobus A/R en ligne</strong> : 29,90 € / adulte et 19,90 € / enfant (4–11 ans),
-              identique sur les lignes A01 (Porte Maillot) et A04 (La Villette).
+              <strong>Aérobus A/R en ligne</strong> : 26,70 € / adulte et 16,60 € / enfant (4–11 ans) sur
+              la ligne A04 (La Villette) ; 29,90 € et 19,90 € sur la ligne A01 (Porte Maillot). Le
+              calcul retient la ligne la moins chère.
             </li>
             <li>
               <strong>Parking officiel P3</strong> : 27,50 € (1 j), 46 € (2 j), +13 €/j du 3e au 7e j,

@@ -12,7 +12,7 @@ const bva = useBeauvaisData()
 const verifiedFr = formatDateFr(bva.lastVerified)
 const p4 = bva.officialParkings.find((p) => p.id === 'p4')!
 const p3 = bva.officialParkings.find((p) => p.id === 'p3')!
-const a01 = bva.shuttles.find((s) => s.id === 'aerobus-a01')!
+const a04 = bva.shuttles.find((s) => s.id === 'aerobus-a04')!
 
 useAeroSeo({
   title: `JT Parking Beauvais (${EDITORIAL_YEAR}) : Avis, Prix & Alternatives`,
@@ -218,9 +218,9 @@ const faqItems: FaqItem[] = [
         <div class="rounded-2xl border border-border bg-background p-4">
           <p class="text-xs font-semibold uppercase text-primary">Aérobus A/R adulte</p>
           <p class="mt-1 text-2xl font-extrabold text-foreground">
-            {{ formatEur(a01.adultReturn ?? 29.9) }}
+            {{ formatEur(a04.adultReturn ?? 26.7) }}
           </p>
-          <p class="mt-1 text-xs text-muted">Par adulte en ligne (59,80 € pour 2 adultes).</p>
+          <p class="mt-1 text-xs text-muted">Par adulte en ligne depuis La Villette (53,40 € pour 2 adultes).</p>
           <NuxtLink to="/paris-beauvais/navette-paris" class="mt-2 inline-block text-xs font-semibold text-primary underline">
             Guide navettes →
           </NuxtLink>
