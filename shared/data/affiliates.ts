@@ -89,9 +89,9 @@ export const AFFILIATES = defineAffiliates({
     network: 'takeads',
     category: 'parking',
     airport: 'BVA',
-    status: 'pending',
-    affiliateUrl: null,
-    fallbackUrl: 'https://www.looking4.com/fr/parking-aeroport/beauvais'
+    status: 'active',
+    affiliateUrl: 'https://tatrck.com/h/0Hu30_fr0esf?model=cpa&s=aeromalin_bva_parking&url=https%3A%2F%2Fwww.looking4.com%2Ffr%2Fparking-a-aeroport%2Fparis-beauvais-bva',
+    fallbackUrl: 'https://www.looking4.com/fr/parking-a-aeroport/paris-beauvais-bva'
   },
   'welcome-pickups': {
     slug: 'welcome-pickups',
@@ -147,11 +147,11 @@ export const AFFILIATES = defineAffiliates({
   'booking-bva': {
     slug: 'booking-bva',
     name: 'Booking.com',
-    network: 'travelpayouts',
+    network: 'takeads',
     category: 'hotel',
     airport: 'BVA',
-    status: 'pending',
-    affiliateUrl: null,
+    status: 'active',
+    affiliateUrl: 'https://tatrck.com/h/0Hu30_fr0V7N?model=cpa&s=aeromalin_bva_hotel&url=https%3A%2F%2Fwww.booking.com%2Fairport%2Ffr%2Fbva.fr.html',
     fallbackUrl: 'https://www.booking.com/airport/fr/bva.fr.html'
   },
   discovercars: {

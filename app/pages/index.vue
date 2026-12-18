@@ -16,7 +16,7 @@ const shuttlePrices = [
   ['Aérobus A01, Porte Maillot', formatEur(a01.adultReturn) + ' A/R'],
   ['Flibco, Saint-Denis Université', 'dès ' + formatEur(flibco.adultOneWayMin) + ' l’aller']
 ]
-const parkmundoNote = AFFILIATES['parkmundo-bva'].status === 'active'
+const partnerNote = AFFILIATES['looking4-bva'].status === 'active'
   ? 'Lien partenaire · Une commission est possible sans surcoût pour vous.'
   : 'Site de réservation externe · Aucune commission perçue à ce jour.'
 const guides = [
@@ -69,9 +69,9 @@ useAeroSeo({
       <div class="am-strip">
         <div>
           <b>Vous partez en voiture ?</b>
-          <p class="text-xs text-muted">{{ parkmundoNote }}</p>
+          <p class="text-xs text-muted">{{ partnerNote }}</p>
         </div>
-        <AffiliateCTA affiliate-key="parkmundo-bva" label="Comparer les parkings sur ParkMundo" placement="home_parking_partner" variant="outline" />
+        <AffiliateCTA affiliate-key="looking4-bva" label="Comparer les parkings sur Looking4Parking" placement="home_parking_partner" variant="outline" />
       </div>
       <div class="am-strip">
         <div><b>Votre vol décolle tôt ?</b><p class="text-muted">Les options pour arriver à Beauvais dès 4 h du matin.</p></div>

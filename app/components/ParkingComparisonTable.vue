@@ -41,7 +41,12 @@ const grid = [
             <td><b>Parking privé</b><small>{{ result.normalizedInput.isCustomPrivatePrice ? 'Votre devis' : 'Estimation hors pics saisonniers' }}</small></td>
             <td>Navette incluse · Vérifiez les horaires et les conditions de remise des clés.</td>
             <td class="whitespace-nowrap text-lg font-bold text-primary">{{ result.normalizedInput.isCustomPrivatePrice ? '' : '≈ ' }}{{ formatEur(result.normalizedInput.privateParkingBasePrice) }}</td>
-            <td><AffiliateCTA affiliate-key="parkmundo-bva" label="ParkMundo" variant="primary" placement="bva_parking_pillar_table_private" full-width /></td>
+            <td>
+              <div class="grid gap-2">
+                <AffiliateCTA affiliate-key="looking4-bva" label="Looking4Parking" variant="primary" placement="bva_parking_pillar_table_private" full-width />
+                <AffiliateCTA affiliate-key="parkmundo-bva" label="ParkMundo" variant="outline" placement="bva_parking_pillar_table_private" full-width />
+              </div>
+            </td>
           </tr>
           <tr v-for="lot in official" :key="lot.id">
             <td><b>{{ names[lot.id] }}</b><small>{{ lot.id === 'p4' ? 'Repère, prix en ligne variable' : 'Tarif sur place' }}</small></td>

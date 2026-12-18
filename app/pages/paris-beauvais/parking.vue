@@ -102,7 +102,7 @@ const faqItems = [
           </p>
           <div class="mt-4">
             <AffiliateCTA
-              affiliate-key="parkmundo-bva"
+              affiliate-key="looking4-bva"
               label="Comparer les parkings privés BVA"
               placement="bva_pillar_week_card"
               size="sm"
