@@ -12,17 +12,19 @@ const bva = useBeauvaisData()
 const verifiedFr = formatDateFr(bva.lastVerified)
 const p4 = bva.officialParkings.find((p) => p.id === 'p4')!
 const p3 = bva.officialParkings.find((p) => p.id === 'p3')!
+const operator = bva.privateOperators.find((o) => o.id === 'jt-parking')!
+const operatorVerifiedFr = formatDateFr(operator.verifiedAt)
 const a04 = bva.shuttles.find((s) => s.id === 'aerobus-a04')!
 
 useAeroSeo({
   title: `JT Parking Beauvais (${EDITORIAL_YEAR}) : Avis, Prix & Alternatives`,
   description:
-    'Analyse et avis factuel sur JT Parking Beauvais : navette, clés, tarifs à vérifier avant réservation et alternatives chiffrées autour de BVA.',
+    'JT Parking Beauvais : navette, clés, horaires, annulation et suppléments d’après les sources consultées, avec les alternatives chiffrées.',
   path: '/paris-beauvais/avis-jt-parking',
   image: '/images/og-parking.jpg',
   imageAlt: 'Analyse factuelle JT Parking Beauvais et alternatives',
   schemaType: 'article',
-  dateModified: bva.lastVerified
+  dateModified: operator.verifiedAt
 })
 
 const breadcrumbs = [
@@ -35,37 +37,52 @@ const breadcrumbs = [
 const criteriaRows = [
   {
     criterion: 'Type de prestataire',
-    status: 'Parking privé avec navette autour de Paris-Beauvais (BVA)',
+    status: 'Parking privé extérieur avec navette, au 10 rue de Nivillers à Bonlier, à environ 3 km de l’aéroport',
     verified: true
   },
   {
-    criterion: 'Tarif exact selon vos dates',
-    status: 'À vérifier — variable selon saison, durée et anticipation',
+    criterion: 'Exemples de prix',
+    status: `Prix affichés par ${operator.displayedPrices.source}, sans dates précises : ${formatEur(operator.displayedPrices.days3)} pour 3 jours, ${formatEur(operator.displayedPrices.days7)} pour 7 jours, ${formatEur(operator.displayedPrices.days15)} pour 15 jours. Le tarif final dépend de vos dates.`,
     verified: false
   },
   {
-    criterion: 'Distance exacte et durée de navette',
-    status: 'À vérifier sur la fiche de réservation avant paiement',
-    verified: false
+    criterion: 'Navette',
+    status: '5 à 10 min de trajet selon l’opérateur. Dépose et reprise au parking P3 de l’aéroport. 3 passagers inclus, puis 5 € aller-retour par personne supplémentaire',
+    verified: true
   },
   {
-    criterion: 'Conservation ou remise des clés',
-    status: 'À vérifier (peut varier selon la formule ou l’affluence)',
-    verified: false
+    criterion: 'Clés',
+    status: 'À remettre au parking pendant le séjour, selon les conditions générales',
+    verified: true
   },
   {
-    criterion: 'Amplitude horaire / navette à 4h du matin',
-    status: 'À vérifier (et contrôler d’éventuels suppléments de nuit)',
-    verified: false
+    criterion: 'Horaires',
+    status: 'Navettes organisées selon votre vol, dès 4 h d’après les conditions générales : le numéro de vol est demandé à la réservation. L’accueil est affiché de 6 h à minuit',
+    verified: true
   },
   {
-    criterion: 'Conditions de modification / annulation',
-    status: 'À vérifier dans les CGV du comparateur ou de l’opérateur',
-    verified: false
+    criterion: 'Annulation',
+    status: 'En réservant en direct : aucun remboursement sans l’assurance annulation payante. Par un comparateur, ses propres conditions s’appliquent',
+    verified: true
+  },
+  {
+    criterion: 'Suppléments annoncés',
+    status: '15 € pour un véhicule rallongé, 30 € pour un très grand véhicule ou un camping-car, 3 € pour un siège enfant, 5 € pour plus de 30 min de retard',
+    verified: true
   }
 ]
 
 const faqItems: FaqItem[] = [
+  {
+    question: 'Faut-il laisser ses clés chez JT Parking Beauvais ?',
+    answer:
+      'Oui, selon les conditions générales de l’opérateur : le client remet ses clés, conservées par le parking pendant le séjour. Pour garder vos clés, les parkings officiels P1 à P4 sont une alternative.'
+  },
+  {
+    question: 'Peut-on annuler une réservation chez JT Parking ?',
+    answer:
+      'En réservant directement auprès de l’opérateur, l’annulation n’est remboursée que si vous avez pris l’assurance annulation, dont le coût reste dû. Si vous réservez par un comparateur, vérifiez ses propres conditions avant de payer.'
+  },
   {
     question: 'Pourquoi AeroMalin n’affiche-t-il pas de note sur 5 pour JT Parking Beauvais ?',
     answer:
@@ -79,7 +96,7 @@ const faqItems: FaqItem[] = [
   {
     question: 'Quelle est la meilleure alternative officielle si je ne veux pas de navette ?',
     answer:
-      'Le parking officiel P4 (10 min à pied du T2, 105 € en général pour 7 jours, réservation en ligne obligatoire) et le P3 (moins de 4 min à pied, 105 € en ligne pour 7 jours) permettent de garder vos clés et de rejoindre le terminal à pied.'
+      `Le parking officiel P4 (10 min à pied du T2, ${formatEur(calculateOfficialParkingPrice(p4, 7))} en général pour 7 jours, réservation en ligne obligatoire) et le P3 (moins de 4 min à pied, ${formatEur(calculateOfficialParkingPrice(p3, 7))} en ligne pour 7 jours) permettent de garder vos clés et de rejoindre le terminal à pied.`
   }
 ]
 </script>
@@ -97,7 +114,7 @@ const faqItems: FaqItem[] = [
       </h1>
       <p class="mt-3 text-base leading-relaxed text-muted">
         Vous cherchez un avis objectif sur JT Parking près de l’aéroport Paris-Beauvais ? Retrouvez
-        notre analyse factuelle des critères essentiels à vérifier (navette, clés, tarifs) et les
+        les conditions annoncées (navette, clés, horaires, annulation), les points à confirmer et les
         alternatives chiffrées vérifiées le {{ verifiedFr }}.
       </p>
       <div class="mt-4 flex flex-wrap gap-3">
@@ -121,9 +138,8 @@ const faqItems: FaqItem[] = [
         1. Caractéristiques vérifiées et éléments à contrôler
       </h2>
       <p class="mt-1 text-sm text-muted">
-        Transparence AeroMalin : nous n’avons pas réalisé d’essai terrain personnel chez ce
-        prestataire et ne publions aucun chiffre non vérifié. Les éléments susceptibles de varier sont
-        explicitement marqués « À vérifier ».
+        Nous n’avons pas testé ce parking. Ces informations viennent de l’opérateur et de comparateurs,
+        consultés le {{ operatorVerifiedFr }}. Les points marqués « À vérifier » restent incertains ou dépendent de vos dates.
       </p>
 
       <div class="mt-4 overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
@@ -150,6 +166,12 @@ const faqItems: FaqItem[] = [
           </tbody>
         </table>
       </div>
+      <p class="mt-3 text-xs text-muted">
+        Sources consultées le {{ operatorVerifiedFr }} :
+        <template v-for="(source, index) in operator.sources" :key="source.url">
+          {{ index ? ' · ' : '' }}<a :href="source.url" target="_blank" rel="nofollow noopener noreferrer" class="underline hover:text-primary">{{ source.label }}</a>
+        </template>
+      </p>
     </section>
 
     <!-- 2. Points de vigilance -->
@@ -159,24 +181,27 @@ const faqItems: FaqItem[] = [
       </h2>
       <ul class="mt-4 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-muted">
         <li>
-          <strong>Politique des clés :</strong> vérifiez explicitement sur le récapitulatif si vous
-          gardez vos clés ou si elles doivent être confiées à l’équipe (voir aussi notre guide
+          <strong>Clés :</strong> elles sont à remettre à l’équipe. Si vous préférez les garder, consultez notre guide des
           <NuxtLink to="/paris-beauvais/parking-sans-cles" class="font-semibold text-primary underline">
             parkings sans laisser ses clés
-          </NuxtLink>).
+          </NuxtLink>.
         </li>
         <li>
-          <strong>Vols matinaux ou retards :</strong> confirmez le fonctionnement de la navette pour
-          un départ vers 4 h du matin et les modalités en cas de retard d’avion au retour.
+          <strong>Vol matinal ou retour tardif :</strong> indiquez bien votre numéro de vol, qui sert à organiser la navette. Pour un <NuxtLink to="/paris-beauvais/vol-matinal" class="font-semibold text-primary underline">
+            vol tôt le matin
+          </NuxtLink>
+          ou une arrivée après minuit, faites confirmer l’heure de prise en charge.
         </li>
         <li>
-          <strong>Suppléments éventuels :</strong> vérifiez le nombre de passagers inclus dans la
-          navette, les éventuels frais pour véhicule hors gabarit ou bagage volumineux, et les règles
-          précises d’annulation.
+          <strong>Annulation :</strong> en direct, la réservation est ferme sans l’assurance annulation. Comparez avec les
+          conditions du comparateur avant de choisir où réserver.
         </li>
         <li>
-          <strong>État des lieux :</strong> prenez quelques photos datées de votre véhicule au dépôt
-          comme sur tout parking privé.
+          <strong>Retour anticipé :</strong> l’opérateur demande d’être prévenu au moins 48 h à l’avance, sous peine de frais.
+        </li>
+        <li>
+          <strong>Responsabilité :</strong> les conditions générales écartent la responsabilité du parking en cas de vol ou de
+          dégradation. Photographiez votre voiture au dépôt et vérifiez votre assurance.
         </li>
       </ul>
     </section>

@@ -9,11 +9,23 @@ import {
 } from '~/utils/calculator'
 
 const bva = useBeauvaisData()
-const verifiedLongFr = formatDateLongFr(bva.lastVerified)
 const p1p2 = bva.officialParkings.find((p) => p.id === 'p1-p2')
 const p3 = bva.officialParkings.find((p) => p.id === 'p3')
 const p4 = bva.officialParkings.find((p) => p.id === 'p4')
+const verifiedLongFr = formatDateLongFr(p4.verifiedAt)
 const privateEstimate = (days) => formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, days))
+const officialPrice = (lot, days) => calculateOfficialParkingPrice(lot, days)
+const longStayRows = [7, 8, 10, 14, 21, 30].map((days) => ({
+  days,
+  private: privateEstimate(days),
+  p3p4: formatEur(officialPrice(p4, days)),
+  p1p2: formatEur(officialPrice(p1p2, days)),
+  gap: formatEur(officialPrice(p1p2, days) - officialPrice(p4, days))
+}))
+const day8Jump = formatEur(officialPrice(p4, 8) - officialPrice(p4, 7))
+const longStayGap = formatEur(officialPrice(p1p2, 8) - officialPrice(p4, 8))
+const weekQuotes = bva.officialQuotes.quotes.filter((quote) => quote.days === 7)
+const cheapestWeek = weekQuotes.reduce((best, quote) => (quote.p4 < best.p4 ? quote : best))
 const aerobus = bva.shuttles.find((s) => s.id === 'aerobus-a04')
 
 useAeroSeo({
@@ -24,7 +36,7 @@ useAeroSeo({
   image: '/images/og-parking.jpg',
   imageAlt: 'Parking longue durée à l’aéroport Paris-Beauvais',
   schemaType: 'article',
-  dateModified: bva.lastVerified
+  dateModified: p4.verifiedAt
 })
 
 const breadcrumbs = [
@@ -35,9 +47,14 @@ const breadcrumbs = [
 
 const faqItems = [
   {
+    question: 'Pourquoi le parking officiel coûte-t-il beaucoup plus cher au 8e jour ?',
+    answer:
+      `Sur la grille relevée pour juillet 2027, le P3 et le P4 passent de ${formatEur(officialPrice(p4, 7))} pour 7 jours à ${formatEur(officialPrice(p4, 8))} pour 8 jours, soit ${day8Jump} de plus. L’aéroport n’en donne pas la raison sur la page de réservation. Au-delà, comptez ${formatEur(p4.extraDayAfter8)} par jour.`
+  },
+  {
     question: `Quel est le parking le moins cher à l’aéroport de Paris-Beauvais en ${EDITORIAL_YEAR} ?`,
     answer:
-      `Pour un séjour d’une semaine (7 jours), les parkings privés avec navette ressortent généralement autour de ${privateEstimate(7)} (estimation hors pics saisonniers), contre 105 € en ligne pour les parkings officiels P3 et P4, et 115 € pour les P1 et P2. Pour un très court séjour de 1 à 2 jours, le P3 et le P4 officiels (35 € pour 1 jour, 55 € pour 2 jours en ligne) évitent l’attente d’une navette sans coûter plus cher que notre estimation d’un parking privé.`
+      `Pour un séjour d’une semaine (7 jours), les parkings privés avec navette ressortent généralement autour de ${privateEstimate(7)} (estimation hors pics saisonniers), contre ${formatEur(officialPrice(p4, 7))} en ligne pour les parkings officiels P3 et P4, et ${formatEur(officialPrice(p1p2, 7))} pour les P1 et P2. Pour un très court séjour de 1 à 2 jours, le P3 et le P4 officiels (${formatEur(p4.day1)} pour 1 jour, ${formatEur(p4.days2)} pour 2 jours en ligne) évitent l’attente d’une navette sans coûter plus cher que notre estimation d’un parking privé.`
   },
   {
     question: 'Le parking officiel P4 dispose-t-il d’une navette jusqu’aux terminaux ?',
@@ -138,35 +155,72 @@ const faqItems = [
         </article>
       </section>
 
-      <!-- Focus prestataires privés -->
-      <section class="mt-10 rounded-2xl border border-border bg-surface p-5 sm:p-6" aria-labelledby="private-reviews-heading">
-        <h2 id="private-reviews-heading" class="text-lg font-bold text-foreground">
-          Fiches factuelles de parkings privés autour de Beauvais
+      <section class="mt-10" aria-labelledby="long-stay-heading">
+        <h2 id="long-stay-heading" class="text-xl font-bold text-foreground sm:text-2xl">
+          Parking longue durée à Beauvais : attention au 8e jour
         </h2>
-        <p class="mt-1 text-sm text-muted">
-          Avant de réserver un parking privé, consultez nos fiches sans avis inventés ni notes
-          artificielles, axées sur les critères à vérifier.
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Au P3 et au P4, passer de 7 à 8 jours coûte <strong>{{ day8Jump }} de plus</strong>, puis
+          {{ formatEur(p4.extraDayAfter8) }} par jour. À partir de 8 jours, les P1 et P2, face aux terminaux, ne coûtent
+          que <strong>{{ longStayGap }} de plus</strong> que le P3 et le P4.
         </p>
-        <div class="mt-4 grid gap-3 sm:grid-cols-2">
-          <NuxtLink
-            to="/paris-beauvais/avis-jt-parking"
-            class="rounded-xl border border-border bg-background p-4 transition hover:border-primary-200"
-          >
-            <p class="text-sm font-bold text-primary">JT Parking Beauvais →</p>
-            <p class="mt-1 text-xs text-muted">
-              Fonctionnement, points de vigilance (clés, navette, horaires) et alternatives chiffrées.
-            </p>
-          </NuxtLink>
-          <NuxtLink
-            to="/paris-beauvais/avis-air-parking"
-            class="rounded-xl border border-border bg-background p-4 transition hover:border-primary-200"
-          >
-            <p class="text-sm font-bold text-primary">Air Parking BVA Beauvais →</p>
-            <p class="mt-1 text-xs text-muted">
-              Critères clés à vérifier avant paiement et comparaison directe avec P4, P3 et Aérobus.
-            </p>
-          </NuxtLink>
+        <div class="mt-4 overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-border bg-surface text-xs font-bold text-muted">
+                <th scope="col" class="px-2 py-3 sm:px-4">Durée</th>
+                <th scope="col" class="px-2 py-3 text-right sm:px-4">Privé estimé</th>
+                <th scope="col" class="px-2 py-3 text-right sm:px-4">P3 / P4</th>
+                <th scope="col" class="px-2 py-3 text-right sm:px-4">P1 / P2</th>
+                <th scope="col" class="hidden px-4 py-3 text-right sm:table-cell">Écart P1-P2 / P3-P4</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr v-for="row in longStayRows" :key="row.days">
+                <th scope="row" class="px-2 py-3 font-semibold whitespace-nowrap text-foreground sm:px-4">{{ row.days }} jours</th>
+                <td class="px-2 py-3 text-right font-semibold whitespace-nowrap tabular-nums text-savings-dark sm:px-4">~{{ row.private }}</td>
+                <td class="px-2 py-3 text-right font-bold whitespace-nowrap tabular-nums text-primary sm:px-4">{{ row.p3p4 }}</td>
+                <td class="px-2 py-3 text-right whitespace-nowrap tabular-nums sm:px-4">{{ row.p1p2 }}</td>
+                <td class="hidden px-4 py-3 text-right whitespace-nowrap tabular-nums text-muted sm:table-cell">+{{ row.gap }}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+        <p class="mt-3 text-xs text-muted">
+          Prix de base officiels relevés le {{ verifiedLongFr }} pour juillet 2027, de midi à midi. Ils peuvent
+          varier selon les dates et les disponibilités. Les parkings privés sont une estimation hors pics saisonniers.
+        </p>
+      </section>
+
+      <section class="mt-10" aria-labelledby="save-heading">
+        <h2 id="save-heading" class="text-xl font-bold text-foreground sm:text-2xl">
+          Comment payer moins cher son parking à Beauvais ?
+        </h2>
+        <ul class="mt-4 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-muted">
+          <li>
+            <strong>1 ou 2 jours :</strong> regardez d’abord le P3 et le P4. Au même prix de base, le P3 est plus proche du terminal 2.
+          </li>
+          <li>
+            <strong>Dès 3 jours :</strong> comparez avec un parking privé, estimé à {{ privateEstimate(3) }} pour 3 jours
+            contre {{ formatEur(officialPrice(p4, 3)) }} au P3 ou au P4. Ajoutez les éventuels suppléments de navette par passager.
+          </li>
+          <li>
+            <strong>Autour d’une semaine :</strong> si vos dates sont souples, comparez 7 et 8 jours au parking officiel.
+            L’écart relevé est de {{ day8Jump }} au P3 et au P4.
+          </li>
+          <li>
+            <strong>8 jours ou plus au parking officiel :</strong> vérifiez aussi les P1 et P2, à {{ longStayGap }} près du P3 et du P4.
+          </li>
+          <li>
+            <strong>Testez vos dates exactes :</strong> pour 7 jours, le P4 était affiché à {{ formatEur(cheapestWeek.p4) }}
+            du {{ cheapestWeek.period }}, contre {{ formatEur(officialPrice(p4, 7)) }} en général.
+          </li>
+          <li>
+            <strong>Seul ou à deux :</strong> comparez aussi avec
+            <NuxtLink to="/paris-beauvais/navette-paris" class="font-semibold text-primary underline hover:no-underline">la navette depuis Paris</NuxtLink>,
+            souvent moins chère que la voiture et le parking pour une semaine.
+          </li>
+        </ul>
       </section>
 
       <FaqAccordion :title="`Questions fréquentes — Parkings Paris-Beauvais (${EDITORIAL_YEAR})`" :items="faqItems" />

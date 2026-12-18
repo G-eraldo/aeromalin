@@ -81,6 +81,17 @@ export interface CarCostConfig {
   tollReturn: number
 }
 
+export interface PrivateOperator {
+  id: string
+  verifiedAt: string
+  /** Devis relevé sur le site de l'opérateur, de 9 h à 9 h. */
+  directQuote?: { period: string; days7: number }
+  /** Prix affichés sans dates par un comparateur. */
+  displayedPrices: { source: string; days3: number; days7: number; days15: number }
+  datedQuote?: { source: string; period: string; outdoor: number; covered: number }
+  sources: { label: string; url: string }[]
+}
+
 export interface AirportData {
   slug: string
   name: string
@@ -91,6 +102,7 @@ export interface AirportData {
   /** Prix de réservation relevés sur le site officiel (midi à midi). */
   officialQuotes: { verifiedAt: string; quotes: { days: number; period: string; p4: number; p3: number; p1p2: number }[] }
   privateParkingEstimate: PrivateParkingEstimate
+  privateOperators: PrivateOperator[]
   privateTransfers: PrivateTransfer[]
   /** Partenaire d'indemnisation des vols ; absent = encart AirHelp masqué. */
   flightCompensationKey?: AffiliateSlug
