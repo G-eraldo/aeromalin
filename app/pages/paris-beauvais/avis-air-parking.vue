@@ -79,7 +79,7 @@ const faqItems: FaqItem[] = [
   {
     question: 'Comment savoir si un parking privé vaut le coup face au P4 officiel ?',
     answer:
-      'Comparez le devis exact obtenu pour vos dates avec le tarif officiel en ligne du P4 (barème de référence : 78,50 € pour 7 jours, 10 min à pied sans navette) et avec le coût de l’Aérobus (dès 26,70 € A/R par adulte) grâce à notre calculateur.'
+      'Comparez le devis exact obtenu pour vos dates avec le tarif officiel en ligne du P4 (105 € en général pour 7 jours, 10 min à pied sans navette) et avec le coût de l’Aérobus (dès 26,70 € A/R par adulte) grâce à notre calculateur.'
   }
 ]
 </script>
@@ -199,7 +199,7 @@ const faqItems: FaqItem[] = [
         </div>
 
         <div class="rounded-2xl border border-border bg-background p-4">
-          <p class="text-xs font-semibold uppercase text-primary">Officiel P4 (réf.)</p>
+          <p class="text-xs font-semibold uppercase text-primary">Officiel P4 (en ligne)</p>
           <p class="mt-1 text-2xl font-extrabold text-foreground">
             {{ formatEur(calculateOfficialParkingPrice(p4, 7)) }}
           </p>

@@ -26,30 +26,18 @@ describe('calculator.ts — grilles officielles Paris-Beauvais', () => {
   const p3 = bva.officialParkings.find((p) => p.id === 'p3')!
   const p4 = bva.officialParkings.find((p) => p.id === 'p4')!
 
-  it('calcule correctement la grille P1/P2 pour 1, 2, 7, 8 et 10 jours', () => {
-    expect(calculateOfficialParkingPrice(p1p2, 1)).toBe(44)
-    expect(calculateOfficialParkingPrice(p1p2, 2)).toBe(63)
-    expect(calculateOfficialParkingPrice(p1p2, 7)).toBe(128)
-    expect(calculateOfficialParkingPrice(p1p2, 8)).toBe(160)
-    expect(calculateOfficialParkingPrice(p1p2, 10)).toBe(186)
+  it('retrouve les prix en ligne relevés de 1 à 7 jours et à 14 jours', () => {
+    const prices = (lot: typeof p3) => [1, 2, 3, 4, 5, 6, 7, 14].map((d) => calculateOfficialParkingPrice(lot, d))
+    expect(prices(p1p2)).toEqual([38, 60, 71, 82, 93, 104, 115, 207])
+    expect(prices(p3)).toEqual([35, 55, 65, 75, 85, 95, 105, 205])
+    expect(prices(p4)).toEqual(prices(p3))
   })
 
-  it('calcule correctement la grille P3 pour 1, 2, 5, 7, 8 et 14 jours', () => {
-    expect(calculateOfficialParkingPrice(p3, 1)).toBe(27.5)
-    expect(calculateOfficialParkingPrice(p3, 2)).toBe(46)
-    expect(calculateOfficialParkingPrice(p3, 5)).toBe(85)
-    expect(calculateOfficialParkingPrice(p3, 7)).toBe(111)
-    expect(calculateOfficialParkingPrice(p3, 8)).toBe(126)
-    expect(calculateOfficialParkingPrice(p3, 14)).toBe(192)
-  })
-
-  it('calcule correctement le barème de référence P4 pour 1, 2, 3, 7, 8 et 15 jours', () => {
-    expect(calculateOfficialParkingPrice(p4, 1)).toBe(15)
-    expect(calculateOfficialParkingPrice(p4, 2)).toBe(28.5)
-    expect(calculateOfficialParkingPrice(p4, 3)).toBe(38.5)
-    expect(calculateOfficialParkingPrice(p4, 7)).toBe(78.5)
-    expect(calculateOfficialParkingPrice(p4, 8)).toBe(80)
-    expect(calculateOfficialParkingPrice(p4, 15)).toBe(115)
+  it('estime les durées non relevées sans jamais baisser quand le séjour s’allonge', () => {
+    for (let d = 2; d <= 30; d++) {
+      expect(calculateOfficialParkingPrice(p3, d)).toBeGreaterThan(calculateOfficialParkingPrice(p3, d - 1))
+    }
+    expect(calculateOfficialParkingPrice(p3, 8)).toBe(119)
   })
 })
 
@@ -106,7 +94,7 @@ describe('calculator.ts — fiabilité du classement, P4 exclu et hypothèse mod
       distanceKm: 85
     })
 
-    // Aérobus A04 = 53,40 €, Privé + thermique = 70 + 34,10 = 104,10 €, P3 + thermique = 145,10 €
+    // Aérobus A04 = 53,40 €, Privé + thermique = 70 + 34,10 = 104,10 €, P3 + thermique = 139,10 €
     expect(result.comparableWithShuttle).toBe(true)
     expect(result.carTripCost).toBe(34.1)
     expect(result.cheapest.id).toBe('aerobus')
@@ -134,11 +122,11 @@ describe('calculator.ts — fiabilité du classement, P4 exclu et hypothèse mod
       carMode: 'parking_only'
     })
 
-    // Stationnement seul : P3 (27,50 €) vs Privé (55 €), Aérobus hors classement, P4 (15 € réf.) exclu
+    // Stationnement seul : P3 (35 €) vs Privé (55 €), Aérobus hors classement, P4 exclu
     expect(result.comparableWithShuttle).toBe(false)
     expect(result.scopeSummary).toBe('Stationnement seul, trajet voiture exclu')
     expect(result.cheapest.id).toBe('official_p3')
-    expect(result.cheapest.totalPrice).toBe(27.5)
+    expect(result.cheapest.totalPrice).toBe(35)
     expect(result.p4Reference.isCheapest).toBe(false)
     const aerobusOpt = result.options.find((o) => o.id === 'aerobus')!
     expect(aerobusOpt.excludedFromRanking).toBe(true)

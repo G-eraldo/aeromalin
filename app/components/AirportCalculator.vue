@@ -79,7 +79,7 @@ function normalize(event, field) {
       <p v-if="placement !== 'budget_dialog'" class="mb-3 text-xs text-muted">Certains liens sont affiliés, sans surcoût pour vous. <NuxtLink class="am-link" to="/a-propos">En savoir plus →</NuxtLink></p>
       <div class="rounded-xl bg-white p-3 text-sm">
         <strong>P4 · Prix selon vos dates</strong>
-        <p class="my-2 text-xs text-muted">Hors classement. Le barème de dépassement de {{ formatEur(result.p4Reference.overstayReferencePrice) }} hors trajet ne garantit pas le prix de réservation.</p>
+        <p class="my-2 text-xs text-muted">Hors classement. Comptez environ {{ formatEur(result.p4Reference.onlineReferencePrice) }} en ligne pour {{ days }} jour{{ days > 1 ? 's' : '' }}, hors trajet. Le prix exact dépend de vos dates.</p>
         <AffiliateCTA affiliate-key="official_bva_parking" label="Vérifier le tarif P4" :placement="placement + '_official_p4'" variant="outline" size="sm" />
       </div>
     </div>

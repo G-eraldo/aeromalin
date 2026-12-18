@@ -8,7 +8,7 @@ const [a01, a04, flibco] = ['aerobus-a01', 'aerobus-a04', 'flibco-paris'].map(id
 const weekPrice = id => formatEur(calculateOfficialParkingPrice(airport.officialParkings.find(lot => lot.id === id), 7))
 const breadcrumbs = [{ label: 'Accueil', to: '/' }, { label: 'Paris-Beauvais (BVA)', to: '/paris-beauvais' }]
 const guides = [
-  ['parking-p4', 'Parking P4 · Accès à pied et tarifs', 'Barème de référence, 10 min de marche sans navette et réservation en ligne obligatoire.'],
+  ['parking-p4', 'Parking P4 · Accès à pied et tarifs', 'Prix en ligne relevés, 10 min de marche sans navette et réservation en ligne obligatoire.'],
   ['parking-sans-cles', 'Où stationner en gardant ses clés ?', 'Parkings officiels, options privées et précautions chez un particulier.'],
   ['avis-jt-parking', 'JT Parking Beauvais', 'Fonctionnement, points à vérifier avant de réserver et alternatives chiffrées.'],
   ['avis-air-parking', 'Air Parking BVA', 'Critères factuels et comparaison avec le P4, le P3 et l’Aérobus.']
@@ -87,7 +87,7 @@ useAeroSeo({
           </div>
           <div>
             <h3 class="mb-1 text-base font-bold text-primary">En voiture</h3>
-            <p>Pour 7 jours, comptez environ {{ formatEur(calculatePrivateParkingEstimate(airport.privateParkingEstimate, 7)) }} en parking privé avec navette et {{ weekPrice('p3') }} au P3, au pied du terminal 2. Le barème du P4 est de {{ weekPrice('p4') }}, mais son tarif en ligne varie. <NuxtLink class="am-link" to="/paris-beauvais/parking">Comparer les parkings →</NuxtLink></p>
+            <p>Pour 7 jours, comptez environ {{ formatEur(calculatePrivateParkingEstimate(airport.privateParkingEstimate, 7)) }} en parking privé avec navette et {{ weekPrice('p3') }} en ligne au P3 comme au P4, ou {{ weekPrice('p1-p2') }} aux P1 et P2. <NuxtLink class="am-link" to="/paris-beauvais/parking">Comparer les parkings →</NuxtLink></p>
           </div>
           <div>
             <h3 class="mb-1 text-base font-bold text-primary">En TER, taxi ou VTC</h3>

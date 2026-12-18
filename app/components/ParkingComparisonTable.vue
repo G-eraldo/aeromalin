@@ -1,5 +1,5 @@
 <script setup>
-import { calculateOfficialParkingPrice, calculatePrivateParkingEstimate, formatEur } from '~/utils/calculator'
+import { calculateOfficialParkingPrice, calculatePrivateParkingEstimate, formatDateFr, formatEur, isOfficialPriceEstimated } from '~/utils/calculator'
 
 const { result, airport, days } = useBeauvaisBudget()
 const walking = ref(false)
@@ -14,7 +14,7 @@ const grid = [
   },
   ...official.map(lot => ({
     label: names[lot.id].split(' · ')[0],
-    note: lot.id === 'p4' ? 'Indicatif' : 'Officiel',
+    note: 'En ligne',
     prices: durations.map(n => formatEur(calculateOfficialParkingPrice(lot, n)))
   }))
 ]
@@ -49,7 +49,7 @@ const grid = [
             </td>
           </tr>
           <tr v-for="lot in official" :key="lot.id">
-            <td><b>{{ names[lot.id] }}</b><small>{{ lot.id === 'p4' ? 'Repère, prix en ligne variable' : 'Tarif sur place' }}</small></td>
+            <td><b>{{ names[lot.id] }}</b><small>{{ isOfficialPriceEstimated(days) ? 'Estimation en ligne' : 'Prix de base en ligne' }}</small></td>
             <td>{{ lot.access }}</td>
             <td class="whitespace-nowrap text-lg font-bold text-primary">{{ formatEur(calculateOfficialParkingPrice(lot, days)) }}</td>
             <td><AffiliateCTA affiliate-key="official_bva_parking" label="Site officiel" variant="outline" :placement="'bva_parking_pillar_table_' + lot.id" full-width /></td>
@@ -57,7 +57,7 @@ const grid = [
         </tbody>
       </table>
     </div>
-    <p class="my-3 text-sm text-muted">Le P4 se réserve uniquement en ligne. Son barème de dépassement sert ici de repère. Confirmez le prix à vos dates.</p>
+    <p class="my-3 text-sm text-muted">Parkings officiels : prix de base de la réservation en ligne, relevés le {{ formatDateFr(official[0].verifiedAt) }} et variables selon les dates. Le P4 se réserve uniquement en ligne.</p>
     <AffiliateDisclosure />
     <h3 class="mt-7 mb-3 text-lg font-bold">Tarif des parkings de Beauvais pour 1, 3, 7 et 14 jours</h3>
     <div class="am-card overflow-x-auto">

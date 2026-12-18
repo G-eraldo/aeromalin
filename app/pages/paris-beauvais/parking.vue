@@ -37,7 +37,7 @@ const faqItems = [
   {
     question: `Quel est le parking le moins cher à l’aéroport de Paris-Beauvais en ${EDITORIAL_YEAR} ?`,
     answer:
-      `Pour un séjour d’une semaine (7 jours), les parkings privés avec navette ressortent généralement autour de ${privateEstimate(7)} (estimation hors pics saisonniers), contre 78,50 € en barème de référence pour le parking officiel P4 et 111 € pour le P3. Pour un très court séjour de 1 à 2 jours, le P4 officiel (15 € pour 1 jour, 28,50 € pour 2 jours selon barème de référence) est souvent plus avantageux.`
+      `Pour un séjour d’une semaine (7 jours), les parkings privés avec navette ressortent généralement autour de ${privateEstimate(7)} (estimation hors pics saisonniers), contre 105 € en ligne pour les parkings officiels P3 et P4, et 115 € pour les P1 et P2. Pour un très court séjour de 1 à 2 jours, le P3 et le P4 officiels (35 € pour 1 jour, 55 € pour 2 jours en ligne) évitent l’attente d’une navette sans coûter plus cher que notre estimation d’un parking privé.`
   },
   {
     question: 'Le parking officiel P4 dispose-t-il d’une navette jusqu’aux terminaux ?',
@@ -87,9 +87,9 @@ const faqItems = [
             <NuxtLink to="/paris-beauvais/parking-p4" class="font-semibold text-primary underline hover:no-underline">
               parking officiel P4
             </NuxtLink>
-            ({{ formatEur(p4.day1) }} pour 1 j / {{ formatEur(p4.days2) }} pour 2 j au barème de
-            référence) passe devant l’estimation d’un parking privé ({{ privateEstimate(3) }} jusqu’à 3 j),
-            tout en évitant l’attente d’une navette. Pour un accès immédiat face aux terminaux, P1/P2
+            ({{ formatEur(p4.day1) }} pour 1 j / {{ formatEur(p4.days2) }} pour 2 j en ligne, comme le P3)
+            ne coûte pas plus cher que l’estimation d’un parking privé ({{ privateEstimate(3) }} jusqu’à 3 j),
+            et évite l’attente d’une navette. Pour un accès immédiat face aux terminaux, P1/P2
             coûtent {{ formatEur(p1p2.day1) }} (1 j) et {{ formatEur(p1p2.days2) }} (2 j).
           </p>
         </article>
@@ -99,8 +99,7 @@ const faqItems = [
           <p class="mt-2 text-sm leading-relaxed text-muted">
             À partir d’une semaine, comparez les parkings privés avec navette (~{{ privateEstimate(7) }}
             estimés pour 7 j, ~{{ privateEstimate(14) }} pour 14 j), le P4 officiel ({{ formatEur(calculateOfficialParkingPrice(p4, 7)) }}
-            pour 7 j, {{ formatEur(calculateOfficialParkingPrice(p4, 14)) }} pour 14 j au barème de
-            référence) et le P3 ({{ formatEur(calculateOfficialParkingPrice(p3, 7)) }} pour 7 j).
+            en général pour 7 j en ligne) et le P3 ({{ formatEur(calculateOfficialParkingPrice(p3, 7)) }} pour 7 j en ligne).
           </p>
           <div class="mt-4">
             <AffiliateCTA

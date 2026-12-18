@@ -32,7 +32,7 @@ export interface ComparisonOption {
   carTripCost: number
   totalPrice: number
   priceType: PriceType
-  badgeLabel: 'Tarif officiel publié' | 'Hypothèse modifiable' | 'Tarif officiel en ligne'
+  badgeLabel: 'Prix de base en ligne' | 'Hypothèse modifiable' | 'Tarif officiel en ligne'
   isEstimated: boolean
   isCheapest: boolean
   excludedFromRanking: boolean
@@ -45,7 +45,7 @@ export interface P4ReferenceInfo {
   id: 'official_p4'
   label: string
   subtitle: string
-  overstayReferencePrice: number
+  onlineReferencePrice: number
   carTripCost: number
   isCheapest: false
   excludedFromRanking: true
@@ -138,28 +138,22 @@ export function formatEur(amount: number): string {
   }).format(rounded)
 }
 
-/**
- * Calcule le tarif d'un parking officiel selon la grille vérifiée (1j, 2j, 3-7j, 8j, >8j).
- */
+/** Au-delà de 7 jours, seul le prix à 14 jours est relevé : les autres durées sont estimées. */
+export const isOfficialPriceEstimated = (days: number): boolean => days > 7 && days !== 14
+
+/** Prix de base en ligne d'un parking officiel, hors promotion. */
 export function calculateOfficialParkingPrice(
   parking: OfficialParking,
   days: number
 ): number {
   const d = clampInt(days, 1, 30)
+  if (d === 1) return parking.day1
 
-  if (d === 1) {
-    return roundEur(parking.day1)
-  }
-  if (d === 2) {
-    return roundEur(parking.days2)
-  }
-  if (d <= 7) {
-    return roundEur(parking.days2 + (d - 2) * parking.extraDay3to7)
-  }
-  if (d === 8) {
-    return roundEur(parking.days8)
-  }
-  return roundEur(parking.days8 + (d - 8) * parking.extraDayAfter8)
+  const week = parking.days2 + 5 * parking.extraDay3to7
+  if (d <= 7) return parking.days2 + (d - 2) * parking.extraDay3to7
+
+  // shortcut: droite entre 7 et 14 jours, prolongée au-delà ; à remplacer si d'autres durées sont relevées
+  return Math.round(week + ((d - 7) * (parking.days14 - week)) / 7)
 }
 
 /**
@@ -284,7 +278,7 @@ export function compareAirportOptions(
   const comparableWithShuttle = input.carMode !== 'parking_only'
 
   const aerobusBase = calculateAerobusReturnPrice(aerobus, adults, children)
-  const p4OverstayRef = calculateOfficialParkingPrice(p4, days)
+  const p4Online = calculateOfficialParkingPrice(p4, days)
   const p3Base = calculateOfficialParkingPrice(p3, days)
 
   const shuttleScopeNote = [
@@ -325,8 +319,8 @@ export function compareAirportOptions(
     carTripCost,
     totalPrice: roundEur(p3Base + carTripCost),
     priceType: p3.priceType,
-    badgeLabel: 'Tarif officiel publié',
-    isEstimated: false,
+    badgeLabel: 'Prix de base en ligne',
+    isEstimated: isOfficialPriceEstimated(days),
     excludedFromRanking: false,
     affiliateKey: 'official_bva_parking',
     ctaLabel: 'Voir le parking officiel'
@@ -382,14 +376,14 @@ export function compareAirportOptions(
     id: 'official_p4',
     label: 'Parking officiel P4 (Longue durée)',
     subtitle: '10 min à pied du T2 • non couvert, sans navette, en ligne uniquement',
-    overstayReferencePrice: p4OverstayRef,
+    onlineReferencePrice: p4Online,
     carTripCost,
     isCheapest: false,
     excludedFromRanking: true,
     affiliateKey: 'official_bva_parking',
     ctaLabel: 'Vérifier sur le site officiel',
     notes:
-      'Tarif réservable variable selon vos dates ; exclu du classement car seul le barème public de dépassement est publié.'
+      'Tarif réservable variable selon vos dates ; exclu du classement car il dépend de la réservation en ligne.'
   }
 
   return {

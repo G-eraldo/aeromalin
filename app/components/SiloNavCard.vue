@@ -16,7 +16,7 @@ const siloPages = [
     to: '/paris-beauvais/parking-p4',
     title: 'Guide Parking officiel P4',
     tag: 'Longue durée à pied',
-    description: 'Barème de référence, 10 min à pied sans navette, réservation en ligne obligatoire.'
+    description: 'Prix en ligne, 10 min à pied sans navette, réservation en ligne obligatoire.'
   },
   {
     to: '/paris-beauvais/parking-sans-cles',
