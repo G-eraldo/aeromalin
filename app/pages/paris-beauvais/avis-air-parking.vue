@@ -102,7 +102,7 @@ const faqItems: FaqItem[] = [
       </p>
       <div class="mt-4 flex flex-wrap gap-3">
         <AffiliateCTA
-          affiliate-key="parkmundo_beauvais"
+          affiliate-key="parkmundo-bva"
           label="Comparer les offres de parkings privés BVA"
           placement="bva_airparking_hero_compare"
         />
@@ -244,6 +244,10 @@ const faqItems: FaqItem[] = [
         </NuxtLink>
       </div>
     </section>
+
+    <div class="mt-8">
+      <AffiliateDisclosure />
+    </div>
 
     <FaqAccordion title="Questions fréquentes — Air Parking BVA Beauvais" :items="faqItems" />
 

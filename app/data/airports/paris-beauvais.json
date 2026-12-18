@@ -42,7 +42,7 @@
       "isLivePrice": false,
       "verifiedAt": "2026-12-17",
       "sourceUrl": "https://www.flibco.com/fr/bus-aeroport-paris-beauvais-paris",
-      "affiliateKey": "flibco_beauvais"
+      "affiliateKey": "flibco-bva"
     }
   ],
   "officialParkings": [
@@ -100,7 +100,7 @@
     "verifiedAt": "2026-12-17",
     "notes": "Hypothèse indicative modifiable hors pics saisonniers ; ajustez-la selon le devis constaté pour vos dates.",
     "sourceUrl": "https://www.parkmundo.fr/parking-aeroport-beauvais",
-    "affiliateKey": "parkmundo_beauvais"
+    "affiliateKey": "parkmundo-bva"
   },
   "carCost": {
     "defaultDistanceKm": 85,

@@ -216,7 +216,7 @@ const faqItems: FaqItem[] = [
         </ul>
         <div class="mt-4 flex flex-wrap gap-2.5">
           <AffiliateCTA
-            affiliate-key="parkmundo_beauvais"
+            affiliate-key="parkmundo-bva"
             label="Comparer les parkings privés BVA"
             placement="bva_p4_alt_private"
             size="sm"
@@ -230,6 +230,10 @@ const faqItems: FaqItem[] = [
         </div>
       </div>
     </section>
+
+    <div class="mt-8">
+      <AffiliateDisclosure />
+    </div>
 
     <FaqAccordion title="Questions fréquentes — Parking officiel P4 Beauvais" :items="faqItems" />
 

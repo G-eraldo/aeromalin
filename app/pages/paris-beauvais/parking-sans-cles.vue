@@ -157,7 +157,7 @@ const faqItems: FaqItem[] = [
           </div>
           <div class="mt-4 pt-3 border-t border-border">
             <AffiliateCTA
-              affiliate-key="parkmundo_beauvais"
+              affiliate-key="parkmundo-bva"
               label="Filtrer les privés sur ParkMundo"
               placement="bva_keyless_private"
               size="sm"
@@ -195,6 +195,10 @@ const faqItems: FaqItem[] = [
         </article>
       </div>
     </section>
+
+    <div class="mt-8">
+      <AffiliateDisclosure />
+    </div>
 
     <FaqAccordion title="Questions fréquentes — Garder ses clés à Beauvais" :items="faqItems" />
 

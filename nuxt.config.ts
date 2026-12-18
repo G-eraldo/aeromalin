@@ -34,23 +34,29 @@ export default defineNuxtConfig({
       lastmod: beauvaisData.lastVerified
     },
     // Retirer '/aeroports' de l'exclusion dès qu'un 2e aéroport sera publié
-    exclude: ['/404', '/aeroports']
+    exclude: ['/404', '/aeroports', '/go/**']
   },
 
   robots: {
     groups: [
       {
         userAgent: '*',
-        allow: '/'
+        allow: '/',
+        disallow: ['/go/']
       }
     ],
     sitemap: ['https://aeromalin.fr/sitemap.xml']
   },
 
+  routeRules: {
+    '/go/**': { prerender: false }
+  },
+
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/sitemap.xml', '/robots.txt']
+      routes: ['/', '/sitemap.xml', '/robots.txt'],
+      ignore: ['/go/']
     }
   },
 

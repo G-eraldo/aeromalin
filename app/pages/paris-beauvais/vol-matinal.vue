@@ -181,7 +181,7 @@ const faqItems: FaqItem[] = [
           </div>
           <div class="mt-4 flex flex-col gap-2 border-t border-border pt-4">
             <AffiliateCTA
-              affiliate-key="parkmundo_beauvais"
+              affiliate-key="parkmundo-bva"
               label="Comparer les parkings privés BVA"
               placement="bva_morning_private_parking"
               variant="cta"
@@ -218,7 +218,7 @@ const faqItems: FaqItem[] = [
           </div>
           <div class="mt-4 flex flex-col gap-2 border-t border-border pt-4">
             <AffiliateCTA
-              affiliate-key="booking_beauvais_hotels"
+              affiliate-key="booking-bva"
               label="Voir les hôtels proches de BVA"
               placement="bva_morning_hotels"
               variant="outline"
@@ -256,6 +256,10 @@ const faqItems: FaqItem[] = [
         </li>
       </ol>
     </section>
+
+    <div class="mt-8">
+      <AffiliateDisclosure />
+    </div>
 
     <FaqAccordion title="Questions fréquentes — Arriver à Beauvais à 4h du matin" :items="faqItems" />
 

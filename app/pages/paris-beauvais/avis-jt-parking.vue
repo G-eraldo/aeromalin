@@ -102,7 +102,7 @@ const faqItems: FaqItem[] = [
       </p>
       <div class="mt-4 flex flex-wrap gap-3">
         <AffiliateCTA
-          affiliate-key="parkmundo_beauvais"
+          affiliate-key="parkmundo-bva"
           label="Vérifier disponibilités & tarifs privés"
           placement="bva_jt_hero_compare"
         />
@@ -242,6 +242,10 @@ const faqItems: FaqItem[] = [
         </NuxtLink>
       </div>
     </section>
+
+    <div class="mt-8">
+      <AffiliateDisclosure />
+    </div>
 
     <FaqAccordion title="Questions fréquentes — JT Parking Beauvais" :items="faqItems" />
 

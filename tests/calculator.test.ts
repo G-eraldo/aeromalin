@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import beauvaisData from '~/data/airports/paris-beauvais.json'
-import { AFFILIATES, AFFILIATE_REL, OFFICIAL_REL, getLinkRel } from '~/config/affiliates'
+import {
+  AFFILIATE_REL,
+  OFFICIAL_REL,
+  getAffiliateEntry,
+  getLinkRel
+} from '~/config/affiliates'
 import type { AirportData } from '~/types/airport'
 import {
   calculateAerobusReturnPrice,
@@ -170,11 +175,12 @@ describe('calculator.ts — fiabilité du classement, P4 exclu et hypothèse mod
     expect(formatDateLongFr('2026-12-17')).toBe('17 décembre 2026')
   })
 
-  it('applique rel="nofollow sponsored" uniquement sur les liens commerciaux affiliés', () => {
-    expect(getLinkRel(AFFILIATES.parkmundo_beauvais)).toBe(AFFILIATE_REL)
-    expect(getLinkRel(AFFILIATES.flibco_beauvais)).toBe(AFFILIATE_REL)
-    expect(getLinkRel(AFFILIATES.official_bva_parking)).toBe(OFFICIAL_REL)
-    expect(getLinkRel(AFFILIATES.aerobus_official)).toBe(OFFICIAL_REL)
-    expect(getLinkRel(AFFILIATES.sncf_ter_beauvais)).toBe(OFFICIAL_REL)
+  it('applique rel="sponsored noopener noreferrer" uniquement sur les liens commerciaux affiliés', () => {
+    expect(getLinkRel(getAffiliateEntry('parkmundo-bva'))).toBe(AFFILIATE_REL)
+    expect(getLinkRel(getAffiliateEntry('flibco-bva'))).toBe(AFFILIATE_REL)
+    expect(getAffiliateEntry('flibco-bva').url).toBe('/go/flibco-bva')
+    expect(getLinkRel(getAffiliateEntry('official_bva_parking'))).toBe(OFFICIAL_REL)
+    expect(getLinkRel(getAffiliateEntry('aerobus_official'))).toBe(OFFICIAL_REL)
+    expect(getLinkRel(getAffiliateEntry('sncf_ter_beauvais'))).toBe(OFFICIAL_REL)
   })
 })

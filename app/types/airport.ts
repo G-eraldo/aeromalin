@@ -1,3 +1,5 @@
+import type { AffiliateSlug } from '#shared/data/affiliates'
+
 export type PriceType =
   | 'published_online_fare'
   | 'starting_from_fare'
@@ -69,18 +71,12 @@ export interface AirportData {
   carCost: CarCostConfig
 }
 
-export type AffiliateKey =
-  | 'parkmundo_beauvais'
-  | 'parkos_beauvais'
-  | 'looking4parking_beauvais'
-  | 'parclick_beauvais'
+export type OfficialLinkKey =
   | 'aerobus_official'
-  | 'flibco_beauvais'
-  | 'terravision_beauvais'
-  | 'welcome_pickups_beauvais'
-  | 'booking_beauvais_hotels'
   | 'official_bva_parking'
   | 'sncf_ter_beauvais'
+
+export type AffiliateKey = AffiliateSlug | OfficialLinkKey
 
 export interface AffiliateEntry {
   key: AffiliateKey

@@ -39,6 +39,10 @@ const breadcrumbs = [
       <AirportCalculator :airport="bva" placement="outils_hub" />
     </div>
 
+    <div class="mt-6">
+      <AffiliateDisclosure />
+    </div>
+
     <section class="mt-10 rounded-2xl border border-border bg-surface p-6" aria-labelledby="calc-hypotheses">
       <h2 id="calc-hypotheses" class="text-lg font-bold text-foreground">
         Hypothèses de calcul transparentes (vérifiées le {{ verifiedFr }})
