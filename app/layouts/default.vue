@@ -4,7 +4,7 @@ import { EDITORIAL_YEAR } from '~/config/site'
 const route = useRoute()
 const { bannerOpen, read } = useConsent()
 const { trackCalculatorResult } = useTracking()
-const { airport, result, open } = useBeauvaisBudget()
+const { airport, trip, result, open } = useBeauvaisBudget()
 const dialog = ref(null)
 const links = [
   ['Accueil', '/', 'M3 10 12 3 21 10V21H15V14H9V21H3Z'],
@@ -19,14 +19,15 @@ watch(open, visible => {
 }, { flush: 'post' })
 
 // Un seul événement pour les champs synchronisés, même lorsque le dialogue est ouvert.
-watch(result, ({ normalizedInput, cheapest }, _, onCleanup) => {
+// Observe la saisie, pas le résultat : changer de page peut changer le mode sans action du visiteur.
+watch(trip, (_, __, onCleanup) => {
   if (!import.meta.client || !read()?.analytics) return
-  const { adults, children, days, carMode } = normalizedInput
+  const { normalizedInput: { adults, children, days, carMode }, cheapest } = result.value
   const timer = setTimeout(() => trackCalculatorResult({
     airport: airport.slug, adults, children, days, carMode, cheapestOption: cheapest.id
   }), 600)
   onCleanup(() => clearTimeout(timer))
-})
+}, { deep: true })
 </script>
 
 <template>
@@ -85,7 +86,7 @@ v-for="[label, to, icon] in links" :key="to" :to="to"
 ref="dialog" class="m-auto max-h-[92dvh] w-[96%] max-w-5xl overscroll-contain rounded-2xl p-3 backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm sm:p-6"
       aria-labelledby="budget-title" @close="open = false">
       <div class="sticky -top-3 z-10 mb-3 flex items-center justify-between gap-2 bg-white py-2 sm:-top-6">
-        <h2 id="budget-title" class="text-xl font-bold sm:text-2xl">Mon budget Paris ↔ Beauvais</h2>
+        <h2 id="budget-title" class="text-xl font-bold sm:text-2xl">{{ result.comparableWithShuttle ? 'Mon budget Paris ↔ Beauvais' : 'Mon parking à Beauvais' }}</h2>
         <button class="size-9 shrink-0 rounded-full bg-primary-50 text-xl" aria-label="Fermer" @click="open = false">×</button>
       </div>
       <LazyAirportCalculator v-if="open" :airport="airport" placement="budget_dialog" />

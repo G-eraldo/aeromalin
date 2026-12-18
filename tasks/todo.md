@@ -141,3 +141,7 @@ Préparer en parallèle du Lot 0, publier après validation Search Console de Be
 - [x] Adapter boutons et conseils, contrôler GA4 et les redirections Takeads.
 - [x] Sourcer le guide hôtels, vérifier les totaux, les liens, le mobile et Search Console.
 - [ ] Confirmer calculator_result dans GA4 et l’attribution des conversions par SubID dès que les rapports le permettent.
+
+### Calculateur — deux modes
+- [x] « Je cherche un parking » par défaut, « Je pars de Paris » sur `/outils` et `/paris-beauvais/navette-paris`, choix du visiteur conservé.
+- [ ] Branche `feat/silo-marseille-provence` : après y avoir intégré `main`, adapter à chaque aéroport les intitulés du calculateur (« Je pars de Paris », « Mon parking à Beauvais », « Paris ↔ Beauvais ») et les pages qui ouvrent sur la navette (`SHUTTLE_PAGES`). Les ranger dans le JSON de l'aéroport, avec des libellés courts qui tiennent à 320 px.

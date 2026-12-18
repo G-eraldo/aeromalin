@@ -1,14 +1,22 @@
 import { budgetFor } from '~/utils/beauvaisBudget'
 
+// Pages qui comparent la voiture à la navette tant que le visiteur n'a rien choisi.
+const SHUTTLE_PAGES = /^\/(outils|paris-beauvais\/navette-paris)\/?$/
+
 export function useBeauvaisBudget() {
+  const { currentRoute } = useRouter()
   const airport = useBeauvaisData()
   const defaults = () => ({
-    adults: 2, children: 0, days: 7, carMode: 'thermal',
+    adults: 2, children: 0, days: 7, carMode: null,
     distanceKm: airport.carCost.defaultDistanceKm, customPrivatePrice: null
   })
   const trip = useState('beauvais-trip', defaults)
   const open = useState('budget-dialog', () => false)
-  const result = computed(() => budgetFor(airport, trip.value))
+  const carMode = computed({
+    get: () => trip.value.carMode ?? (SHUTTLE_PAGES.test(currentRoute.value.path) ? 'thermal' : 'parking_only'),
+    set(value) { trip.value.carMode = value }
+  })
+  const result = computed(() => budgetFor(airport, { ...trip.value, carMode: carMode.value }))
   const days = computed({
     get: () => trip.value.days,
     set(value) {
@@ -16,5 +24,5 @@ export function useBeauvaisBudget() {
       trip.value.days = value
     }
   })
-  return { airport, trip, days, result, open, reset: () => Object.assign(trip.value, defaults()) }
+  return { airport, trip, carMode, days, result, open, reset: () => Object.assign(trip.value, defaults()) }
 }
