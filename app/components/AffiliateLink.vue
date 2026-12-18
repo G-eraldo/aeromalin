@@ -1,19 +1,19 @@
-<script setup lang="ts">
-import { AFFILIATES, type AffiliateSlug } from '#shared/data/affiliates'
+<script setup>
+import { AFFILIATES, isAffiliateSlug } from '#shared/data/affiliates'
+import { affiliateRoute } from '#shared/utils/affiliateRoutes.js'
 import { AFFILIATE_REL } from '~/config/affiliates'
 
 defineOptions({
   inheritAttrs: true
 })
 
-interface Props {
-  slug: AffiliateSlug
-  label?: string
-}
+const props = defineProps({
+  slug: { type: String, required: true, validator: isAffiliateSlug },
+  placement: { type: String, default: '' },
+  label: { type: String, default: undefined }
+})
 
-const props = defineProps<Props>()
-
-const href = computed(() => `/go/${props.slug}`)
+const href = computed(() => `/go/${affiliateRoute(props.slug, props.placement)}`)
 const defaultText = computed(() => props.label ?? AFFILIATES[props.slug].name)
 </script>
 

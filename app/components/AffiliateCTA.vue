@@ -97,6 +97,7 @@ function handleClick() {
   <AffiliateLink
     v-if="affiliateSlug"
     :slug="affiliateSlug"
+    :placement="placement"
     v-bind="earlyClickAttrs"
     :class="computedClasses"
     @click="handleClick"

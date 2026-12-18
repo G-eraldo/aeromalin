@@ -5,7 +5,9 @@ import {
   sendRedirect,
   setResponseHeaders
 } from 'h3'
-import { isAffiliateSlug, resolveAffiliateUrl } from '#shared/data/affiliates'
+import { affiliateRedirects } from '#shared/utils/affiliateRoutes.js'
+
+const redirects = affiliateRedirects()
 
 export default defineEventHandler((event) => {
   const slug = getRouterParam(event, 'slug')
@@ -16,13 +18,13 @@ export default defineEventHandler((event) => {
     'Referrer-Policy': 'no-referrer-when-downgrade'
   })
 
-  if (!isAffiliateSlug(slug)) {
+  const targetUrl = redirects.get(slug)
+  if (!targetUrl) {
     throw createError({
       statusCode: 404,
       statusMessage: 'Affiliate partner not found'
     })
   }
 
-  const targetUrl = resolveAffiliateUrl(slug)
   return sendRedirect(event, targetUrl, 302)
 })
