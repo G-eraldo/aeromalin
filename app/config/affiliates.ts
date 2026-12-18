@@ -11,6 +11,9 @@ const DEFAULT_PARTNER_LABELS: Record<AffiliateSlug, string> = {
   'parclick-bva': 'Consulter Parclick',
   'parkmundo-bva': 'Comparer les parkings privés sur ParkMundo',
   'looking4-bva': 'Voir les offres Looking4Parking',
+  'parkmundo-mrs': 'Comparer les parkings privés MRS sur ParkMundo',
+  'looking4-mrs': 'Voir les offres Looking4Parking Marseille',
+  'booking-mrs': 'Voir les hôtels proches de Marseille-Provence',
   'welcome-pickups': 'Estimer un transfert privé Welcome Pickups',
   omio: 'Comparer les billets de train et bus sur Omio',
   'booking-bva': 'Voir les hôtels proches de Beauvais-Tillé',
@@ -43,6 +46,24 @@ export const OFFICIAL_LINKS: Record<OfficialLinkKey, AffiliateEntry> = {
     defaultLabel: 'Consulter les horaires TER Paris-Nord – Beauvais',
     url: 'https://www.ter.sncf.com/hauts-de-france',
     isAffiliate: false
+  },
+  official_mrs_parking: {
+    key: 'official_mrs_parking',
+    merchant: 'Aéroport Marseille Provence (Officiel)',
+    network: 'Officiel',
+    defaultLabel: 'Réserver sur la boutique officielle AMP',
+    url: 'https://www.marseille.aeroport.fr/parkings-et-acces/parkings',
+    isAffiliate: false,
+    notes: 'Boutique officielle des parkings P1, P3, P4, Éco (P5/P7/P8) et Super Éco.'
+  },
+  navette_mrs_official: {
+    key: 'navette_mrs_official',
+    merchant: 'Navette A1 / L91 Marseille Saint-Charles',
+    network: 'Officiel',
+    defaultLabel: 'Voir les billets Navette A1 / L91',
+    url: 'https://www.marseille.aeroport.fr/parkings-et-acces/acces/bus/marseille-gare-st-charles',
+    isAffiliate: false,
+    notes: 'Liaison directe Gare Marseille Saint-Charles ↔ Aéroport Marseille Provence.'
   }
 }
 

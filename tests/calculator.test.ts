@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import beauvaisData from '~/data/airports/paris-beauvais.json'
+import marseilleData from '~/data/airports/marseille-provence.json'
 import {
   AFFILIATE_REL,
   OFFICIAL_REL,
@@ -18,6 +19,7 @@ import {
 } from '~/utils/calculator'
 
 const bva = beauvaisData as AirportData
+const mrs = marseilleData as AirportData
 
 describe('calculator.ts — grilles officielles Paris-Beauvais', () => {
   const p1p2 = bva.officialParkings.find((p) => p.id === 'p1-p2')!
@@ -182,5 +184,32 @@ describe('calculator.ts — fiabilité du classement, P4 exclu et hypothèse mod
     expect(getLinkRel(getAffiliateEntry('official_bva_parking'))).toBe(OFFICIAL_REL)
     expect(getLinkRel(getAffiliateEntry('aerobus_official'))).toBe(OFFICIAL_REL)
     expect(getLinkRel(getAffiliateEntry('sncf_ter_beauvais'))).toBe(OFFICIAL_REL)
+    expect(getLinkRel(getAffiliateEntry('parkmundo-mrs'))).toBe(AFFILIATE_REL)
+    expect(getLinkRel(getAffiliateEntry('official_mrs_parking'))).toBe(OFFICIAL_REL)
+    expect(getLinkRel(getAffiliateEntry('navette_mrs_official'))).toBe(OFFICIAL_REL)
+  })
+})
+
+describe('calculator.ts — Silo 2 Marseille-Provence (MRS)', () => {
+  it('compare correctement Navette A1 (26 € A/R), Privé et Éco (P5/P7) sans péage, avec Super Éco exclu du classement', () => {
+    const result = compareAirportOptions(mrs, {
+      adults: 2,
+      children: 0,
+      days: 7,
+      carMode: 'thermal',
+      distanceKm: 27
+    })
+
+    // Trajet thermique 27 km A/R sans péage : 27 * 2 * 0.13 = 7.02 €
+    // Navette A1 2 adultes = 52 €, Privé = 46 + 7.02 = 53.02 €, Éco P5/P7 = 97.30 + 7.02 = 104.32 €
+    expect(result.carTripCost).toBe(7.02)
+    expect(result.scopeSummary).toContain('sans péage')
+    expect(result.cheapest.id).toBe('aerobus')
+    expect(result.cheapest.totalPrice).toBe(52)
+    expect(result.secondBest?.id).toBe('private_parking')
+    expect(result.secondBest?.totalPrice).toBe(53.02)
+    expect(result.p4Reference.label).toContain('Super Éco')
+    expect(result.p4Reference.isCheapest).toBe(false)
+    expect(result.p4Reference.excludedFromRanking).toBe(true)
   })
 })

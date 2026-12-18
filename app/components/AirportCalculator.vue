@@ -45,23 +45,31 @@ const displayedPrivateInput = computed<number>({
   }
 })
 
-const carModes: { value: CarMode; label: string; helper: string }[] = [
+const shuttleShortName = computed(() => props.airport.shuttleShortName ?? 'Aérobus')
+
+const tollHelperText = computed(() =>
+  props.airport.carCost.tollReturn > 0
+    ? ` + ${props.airport.carCost.tollReturn} € péage A/R`
+    : ' (sans péage)'
+)
+
+const carModes = computed<{ value: CarMode; label: string; helper: string }[]>(() => [
   {
     value: 'thermal',
     label: 'Véhicule thermique (recommandé)',
-    helper: `${props.airport.carCost.thermalCostPerKm.toFixed(2).replace('.', ',')} €/km A/R + ${props.airport.carCost.tollReturn} € péage A/R`
+    helper: `${props.airport.carCost.thermalCostPerKm.toFixed(2).replace('.', ',')} €/km A/R${tollHelperText.value}`
   },
   {
     value: 'electric',
     label: 'Véhicule électrique',
-    helper: `${props.airport.carCost.electricCostPerKm.toFixed(2).replace('.', ',')} €/km A/R + ${props.airport.carCost.tollReturn} € péage A/R`
+    helper: `${props.airport.carCost.electricCostPerKm.toFixed(2).replace('.', ',')} €/km A/R${tollHelperText.value}`
   },
   {
     value: 'parking_only',
     label: 'Stationnement seul (trajet exclu)',
-    helper: 'Compare les parkings entre eux ; Aérobus affiché hors classement'
+    helper: `Compare les parkings entre eux ; ${shuttleShortName.value} affiché hors classement`
   }
-]
+])
 
 const comparison = computed(() =>
   compareAirportOptions(props.airport, {
@@ -137,7 +145,7 @@ onBeforeUnmount(() => {
             id="calculator-title"
             :class="compactHeader ? 'mt-0.5 text-lg font-extrabold sm:text-xl' : 'mt-1 text-xl font-extrabold sm:text-2xl'"
           >
-            Parking ou Aérobus : quelle option revient le moins cher ?
+            Parking ou {{ shuttleShortName }} : quelle option revient le moins cher ?
           </h2>
         </div>
         <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
@@ -340,7 +348,12 @@ onBeforeUnmount(() => {
             <p class="mt-1.5 text-xs text-muted">
               Coût trajet A/R intégré aux parkings :
               <strong class="font-bold text-foreground">{{ formatEur(comparison.carTripCost) }}</strong>
-              (dont {{ formatEur(airport.carCost.tollReturn) }} de péage A/R).
+              <template v-if="airport.carCost.tollReturn > 0">
+                (dont {{ formatEur(airport.carCost.tollReturn) }} de péage A/R).
+              </template>
+              <template v-else>
+                (sans péage).
+              </template>
             </p>
           </div>
         </fieldset>
@@ -443,7 +456,7 @@ onBeforeUnmount(() => {
               class="text-xs font-semibold text-primary underline hover:no-underline"
               @click="carMode = 'thermal'"
             >
-              Inclure le trajet voiture pour comparer à l’Aérobus →
+              Inclure le trajet voiture pour comparer à {{ shuttleShortName }} →
             </button>
           </div>
           <p class="mt-2 text-sm font-bold text-foreground sm:text-base">
@@ -451,7 +464,7 @@ onBeforeUnmount(() => {
             ({{ formatEur(comparison.cheapest.totalPrice) }})
           </p>
           <p class="mt-1 text-xs leading-relaxed text-muted">
-            Le trajet voiture étant exclu dans ce mode, l’Aérobus A/R est affiché à titre de repère
+            Le trajet voiture étant exclu dans ce mode, {{ shuttleShortName }} A/R est affiché à titre de repère
             hors classement : activez le mode thermique ou électrique pour comparer équitablement
             voiture et navette.
           </p>
@@ -561,8 +574,8 @@ onBeforeUnmount(() => {
 
         <!-- Mention obligatoire sous le résultat -->
         <p class="rounded-lg bg-warm px-3.5 py-2.5 text-xs leading-relaxed text-muted">
-          Relevé des grilles officielles et Aérobus vérifié le {{ comparison.lastVerifiedFr }}.
-          L’hypothèse parking privé est modifiable selon votre devis et le P4 varie selon les dates.
+          Relevé des grilles officielles et {{ shuttleShortName }} vérifié le {{ comparison.lastVerifiedFr }}.
+          L’hypothèse parking privé est modifiable selon votre devis et {{ comparison.p4Reference.label }} varie selon les dates.
           Classement établi uniquement d’après le montant total estimé, indépendamment de nos
           partenariats.
         </p>

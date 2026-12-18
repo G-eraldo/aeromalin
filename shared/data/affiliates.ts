@@ -15,7 +15,7 @@ export type AffiliateCategory =
   | 'car'
   | 'compensation'
 
-export type AffiliateAirport = 'BVA' | 'BOD' | 'BSL' | 'CRL' | 'ALL'
+export type AffiliateAirport = 'BVA' | 'MRS' | 'BOD' | 'BSL' | 'CRL' | 'ALL'
 
 export type AffiliateStatus = 'pending' | 'active'
 
@@ -92,6 +92,36 @@ export const AFFILIATES = defineAffiliates({
     status: 'pending',
     affiliateUrl: null,
     fallbackUrl: 'https://www.looking4.com/fr/parking-aeroport/beauvais'
+  },
+  'parkmundo-mrs': {
+    slug: 'parkmundo-mrs',
+    name: 'ParkMundo',
+    network: 'tradedoubler',
+    category: 'parking',
+    airport: 'MRS',
+    status: 'pending',
+    affiliateUrl: null,
+    fallbackUrl: 'https://www.parkmundo.fr/parking-aeroport-marseille'
+  },
+  'looking4-mrs': {
+    slug: 'looking4-mrs',
+    name: 'Looking4Parking',
+    network: 'takeads',
+    category: 'parking',
+    airport: 'MRS',
+    status: 'pending',
+    affiliateUrl: null,
+    fallbackUrl: 'https://www.looking4.com/fr/parking-a-aeroport/marseille-mrs'
+  },
+  'booking-mrs': {
+    slug: 'booking-mrs',
+    name: 'Booking.com',
+    network: 'travelpayouts',
+    category: 'hotel',
+    airport: 'MRS',
+    status: 'pending',
+    affiliateUrl: null,
+    fallbackUrl: 'https://www.booking.com/airport/fr/mrs.fr.html'
   },
   'welcome-pickups': {
     slug: 'welcome-pickups',

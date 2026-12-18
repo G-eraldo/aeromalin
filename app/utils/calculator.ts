@@ -257,8 +257,10 @@ export function compareAirportOptions(
 
   const aerobus =
     airport.shuttles.find((s) => s.id === 'aerobus-a01') ?? airport.shuttles[0]
-  const p4 = airport.officialParkings.find((p) => p.id === 'p4')
-  const p3 = airport.officialParkings.find((p) => p.id === 'p3')
+  const variableId = airport.variableOfficialParkingId ?? 'p4'
+  const rankedId = airport.rankedOfficialParkingId ?? 'p3'
+  const p4 = airport.officialParkings.find((p) => p.id === variableId)
+  const p3 = airport.officialParkings.find((p) => p.id === rankedId)
 
   if (!aerobus || !p4 || !p3) {
     throw new Error(`Données incomplètes pour l'aéroport ${airport.slug}`)
@@ -271,15 +273,25 @@ export function compareAirportOptions(
   const p4OverstayRef = calculateOfficialParkingPrice(p4, days)
   const p3Base = calculateOfficialParkingPrice(p3, days)
 
+  const officialParkingKey: AffiliateKey = airport.officialParkingLinkKey ?? 'official_bva_parking'
   const shuttleScopeNote =
+    airport.shuttleScopeNote ??
     'Aérobus A/R hors trajet jusqu’à Porte Maillot ou Paris La Villette.'
+  const shuttleOriginLabel = airport.shuttleOriginLabel ?? 'Porte Maillot / La Villette'
+  const shuttleLabel = airport.shuttleLabel ?? 'Aérobus A/R (en ligne)'
+  const shuttleCtaLabel = airport.shuttleCtaLabel ?? 'Voir les billets Aérobus'
+
+  const tollSuffix =
+    airport.carCost.tollReturn > 0
+      ? ` + ${formatEur(airport.carCost.tollReturn)} péage`
+      : ', sans péage'
 
   const scopeSummary =
     input.carMode === 'parking_only'
       ? 'Stationnement seul, trajet voiture exclu'
       : input.carMode === 'electric'
-        ? `Trajet voiture électrique inclus (${distanceKm} km A/R + ${formatEur(airport.carCost.tollReturn)} péage)`
-        : `Trajet voiture thermique inclus (${distanceKm} km A/R + ${formatEur(airport.carCost.tollReturn)} péage)`
+        ? `Trajet voiture électrique inclus (${distanceKm} km A/R${tollSuffix})`
+        : `Trajet voiture thermique inclus (${distanceKm} km A/R${tollSuffix})`
 
   const parkingPrivateOpt: Omit<
     ComparisonOption,
@@ -301,8 +313,8 @@ export function compareAirportOptions(
 
   const officialP3Opt: Omit<ComparisonOption, 'isCheapest' | 'diffFromCheapest'> = {
     id: 'official_p3',
-    label: 'Parking officiel P3',
-    subtitle: 'Moins de 4 min à pied du T2 • non couvert, sans navette',
+    label: p3.name,
+    subtitle: p3.access,
     basePrice: p3Base,
     carTripCost,
     totalPrice: roundEur(p3Base + carTripCost),
@@ -310,16 +322,16 @@ export function compareAirportOptions(
     badgeLabel: 'Tarif officiel publié',
     isEstimated: false,
     excludedFromRanking: false,
-    affiliateKey: 'official_bva_parking',
+    affiliateKey: officialParkingKey,
     ctaLabel: 'Voir le parking officiel'
   }
 
   const aerobusOpt: Omit<ComparisonOption, 'isCheapest' | 'diffFromCheapest'> = {
     id: 'aerobus',
-    label: 'Aérobus A/R (en ligne)',
+    label: shuttleLabel,
     subtitle: `${adults} adulte${adults > 1 ? 's' : ''}${
       children > 0 ? ` + ${children} enfant${children > 1 ? 's' : ''}` : ''
-    } • hors trajet jusqu’à Porte Maillot / La Villette`,
+    } • hors trajet jusqu’à ${shuttleOriginLabel}`,
     basePrice: aerobusBase,
     carTripCost: 0,
     totalPrice: aerobusBase,
@@ -328,7 +340,7 @@ export function compareAirportOptions(
     isEstimated: false,
     excludedFromRanking: !comparableWithShuttle,
     affiliateKey: aerobus.affiliateKey,
-    ctaLabel: 'Voir les billets Aérobus'
+    ctaLabel: shuttleCtaLabel
   }
 
   const rankedRaw = comparableWithShuttle
@@ -362,16 +374,17 @@ export function compareAirportOptions(
 
   const p4Reference: P4ReferenceInfo = {
     id: 'official_p4',
-    label: 'Parking officiel P4 (Longue durée)',
-    subtitle: '10 min à pied du T2 • non couvert, sans navette, en ligne uniquement',
+    label: p4.name,
+    subtitle: p4.access,
     overstayReferencePrice: p4OverstayRef,
     carTripCost,
     isCheapest: false,
     excludedFromRanking: true,
-    affiliateKey: 'official_bva_parking',
+    affiliateKey: officialParkingKey,
     ctaLabel: 'Vérifier sur le site officiel',
     notes:
-      'Tarif réservable variable selon vos dates ; exclu du classement car seul le barème public de dépassement est publié.'
+      p4.notes ??
+      'Tarif réservable variable selon vos dates ; exclu du classement car le prix en ligne évolue selon le remplissage.'
   }
 
   return {

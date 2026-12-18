@@ -25,7 +25,7 @@ export interface ShuttleOption {
 }
 
 export interface OfficialParking {
-  id: 'p1-p2' | 'p3' | 'p4'
+  id: string
   name: string
   access: string
   priceType: PriceType
@@ -69,12 +69,24 @@ export interface AirportData {
   officialParkings: OfficialParking[]
   privateParkingEstimate: PrivateParkingEstimate
   carCost: CarCostConfig
+  officialParkingLinkKey?: AffiliateKey
+  officialParkingSourceUrl?: string
+  officialParkingSourceDomain?: string
+  rankedOfficialParkingId?: string
+  variableOfficialParkingId?: string
+  shuttleLabel?: string
+  shuttleShortName?: string
+  shuttleScopeNote?: string
+  shuttleOriginLabel?: string
+  shuttleCtaLabel?: string
 }
 
 export type OfficialLinkKey =
   | 'aerobus_official'
   | 'official_bva_parking'
   | 'sncf_ter_beauvais'
+  | 'official_mrs_parking'
+  | 'navette_mrs_official'
 
 export type AffiliateKey = AffiliateSlug | OfficialLinkKey
 

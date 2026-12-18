@@ -57,12 +57,17 @@ const rows = computed<TableRow[]>(() => {
     })
   }
 
+  const officialKey: AffiliateKey = props.airport.officialParkingLinkKey ?? 'official_bva_parking'
+  const variableId = props.airport.variableOfficialParkingId ?? 'p4'
+
   for (const parking of props.airport.officialParkings) {
-    const isP4 = parking.id === 'p4'
+    const isVariable = parking.id === variableId || parking.priceType === 'published_reference_grid'
     const isP3 = parking.id === 'p3'
-    const badges: string[] = ['À pied', 'Sans navette', 'Garder ses clés']
-    if (isP4) {
+    const badges: string[] = ['Officiel aéroport', 'Garder ses clés']
+    if (isVariable) {
       badges.push('Réservation en ligne obligatoire')
+    } else {
+      badges.unshift('À pied')
     }
 
     result.push({
@@ -80,8 +85,12 @@ const rows = computed<TableRow[]>(() => {
       price7d: formatEur(calculateOfficialParkingPrice(parking, 7)),
       price14d: formatEur(calculateOfficialParkingPrice(parking, 14)),
       notes: parking.notes,
-      affiliateKey: 'official_bva_parking',
-      ctaLabel: isP4 ? 'Voir le P4 officiel' : isP3 ? 'Voir le P3 officiel' : 'Site officiel BVA',
+      affiliateKey: officialKey,
+      ctaLabel: isVariable
+        ? `Voir ${parking.id.toUpperCase()} officiel`
+        : isP3
+          ? 'Voir le P3 officiel'
+          : `Site officiel ${props.airport.iata}`,
       sourceUrl: parking.sourceUrl
     })
   }
@@ -90,6 +99,15 @@ const rows = computed<TableRow[]>(() => {
 })
 
 const verifiedDateFr = computed(() => formatDateFr(props.airport.lastVerified))
+const officialSourceUrl = computed(
+  () =>
+    props.airport.officialParkingSourceUrl ??
+    props.airport.officialParkings[0]?.sourceUrl ??
+    'https://www.aeroportparisbeauvais.com/acces-et-parking/parkings'
+)
+const officialSourceDomain = computed(
+  () => props.airport.officialParkingSourceDomain ?? 'aeroportparisbeauvais.com'
+)
 </script>
 
 <template>
@@ -260,15 +278,16 @@ const verifiedDateFr = computed(() => formatDateFr(props.airport.lastVerified))
     <p class="text-xs leading-relaxed text-muted">
       Source des grilles officielles :
       <a
-        href="https://www.aeroportparisbeauvais.com/acces-et-parking/parkings"
+        :href="officialSourceUrl"
         target="_blank"
         rel="noopener noreferrer"
         class="font-medium text-primary underline hover:no-underline"
       >
-        aeroportparisbeauvais.com
+        {{ officialSourceDomain }}
       </a>
-      (vérifié le {{ verifiedDateFr }}). Les tarifs en ligne du P4 et des parkings privés évoluent selon
-      les dates et le taux de remplissage : vérifiez toujours le prix final avant de réserver.
+      (vérifié le {{ verifiedDateFr }}). Les tarifs en ligne des offres longue durée et des parkings
+      privés évoluent selon les dates et le taux de remplissage : vérifiez toujours le prix final
+      avant de réserver.
     </p>
   </section>
 </template>

@@ -89,17 +89,21 @@ Mots-clés prioritaires OpenSEO (KD 0–7) déjà mappés sur les pages :
 - `/paris-beauvais/vol-matinal` → `aller aeroport beauvais 4h du matin`, `aeroport paris beauvais hotel` (90, KD 0)
 - `/paris-beauvais/parking-sans-cles` → `parking aeroport beauvais sans laisser ses cles`, `parking aeroport beauvais particulier` (140, KD 0)
 
-### Silo 2 — Marseille-Provence (MRS) · Prioritaire (6 720 req./mois en KD 0–6)
-Préparer en parallèle du Lot 0, publier après validation Search Console de Beauvais (cible : février 2027) :
-- [ ] Relever et dater les grilles officielles MRS (P1, Éco, Super Éco, P4, Chèque Parking) + échantillon parkings privés + navette Marseille Saint-Charles / Aix
-- [ ] Généraliser l’architecture données (`app/data/airports/*.json`) pour supporter plusieurs aéroports proprement
-- [ ] Créer le silo `/marseille-provence/*` calé sur les meilleurs mots-clés OpenSEO :
+### Silo 2 — Marseille-Provence (MRS) · Préparé sur `feat/silo-marseille-provence` (ne PAS merger avant février 2027)
+- [x] Relever et dater les grilles officielles MRS (P1, P3, P4/P6, Éco P5/P7/P8, Super Éco ex-Chèque Parking) + repère privé ParkMundo + Navette A1/L91 (`app/data/airports/marseille-provence.json`)
+- [x] Généraliser l’architecture données, calculateur et tableau comparatif pour le multi-aéroports (`app/utils/calculator.ts`, `AirportCalculator.vue`, `ParkingComparisonTable.vue`)
+- [x] Créer le silo `/marseille-provence/*` calé sur les meilleurs mots-clés OpenSEO (6 720 req./mois en KD 0–6) :
+  - `/marseille-provence` (hub)
   - `/marseille-provence/parking` → `réservation parking aeroport marseille` (1 000, KD 2, CPC 1,63 $), `plan parking aeroport marseille` (1 000, KD 3), comparatif officiels vs privés
   - `/marseille-provence/parking-eco-super-eco` → `parking eco aeroport marseille` (880, KD 1), `parking super eco marseille aéroport` (590, KD 0), `parking p4 aeroport marseille` (260, KD 0)
   - `/marseille-provence/parking-p1` → `parking p1 aéroport marseille provence` (1 600, KD 6, CPC 1,01 $)
   - `/marseille-provence/code-promo-cheque-parking` → `code promo parking aeroport marseille` (1 000, KD 0), `cheque parking marseille aeroport` (390, KD 0)
-  - `/marseille-provence/parking-sans-cles` (+ 1 comparatif « A vs B » sourcé entre 2 parkings privés vérifiés)
-- [ ] À la publication du Silo 2 : retirer `noindex: true` sur `app/pages/aeroports.vue` et retirer `'/aeroports'` de `sitemap.exclude` dans `nuxt.config.ts`
+  - `/marseille-provence/parking-sans-cles` → `parking aeroport marseille sans laisser ses cles`
+- [ ] **Avant mise en ligne (cible : février 2027, après 28 j Search Console sur Beauvais)** :
+  - Revérifier les grilles 2027 sur `marseille.aeroport.fr` et avancer `lastVerified`
+  - Ajouter la carte active Marseille-Provence dans `app/pages/aeroports.vue`
+  - Retirer `noindex: true` sur `app/pages/aeroports.vue` et retirer `'/aeroports'` de `sitemap.exclude` dans `nuxt.config.ts`
+  - Merger `feat/silo-marseille-provence` dans `main` et déployer
 
 ### Silo 3 — Bordeaux-Mérignac (BOD) · Juste derrière (4 960 req./mois en KD 0–6 · 6 260 en KD 0–11)
 - [ ] Relever et dater les grilles officielles BOD (P4, P0/P1/P2) + privés + Navette 30’Direct & Tram A

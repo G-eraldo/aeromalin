@@ -14,6 +14,9 @@ describe('shared/data/affiliates.ts — catalogue et résolution des liens', () 
     'parclick-bva',
     'parkmundo-bva',
     'looking4-bva',
+    'parkmundo-mrs',
+    'looking4-mrs',
+    'booking-mrs',
     'welcome-pickups',
     'omio',
     'booking-bva',
@@ -21,7 +24,7 @@ describe('shared/data/affiliates.ts — catalogue et résolution des liens', () 
     'airhelp'
   ]
 
-  it('contient exactement les 10 programmes initiaux en statut pending avec fallback https', () => {
+  it('contient exactement les programmes attendus en statut pending avec fallback https', () => {
     expect(Object.keys(AFFILIATES)).toEqual(expectedSlugs)
 
     for (const slug of expectedSlugs) {
