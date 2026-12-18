@@ -12,17 +12,19 @@ const bva = useBeauvaisData()
 const verifiedFr = formatDateFr(bva.lastVerified)
 const p4 = bva.officialParkings.find((p) => p.id === 'p4')!
 const p3 = bva.officialParkings.find((p) => p.id === 'p3')!
+const operator = bva.privateOperators.find((o) => o.id === 'air-parking')!
+const operatorVerifiedFr = formatDateFr(operator.verifiedAt)
 const a04 = bva.shuttles.find((s) => s.id === 'aerobus-a04')!
 
 useAeroSeo({
   title: `Air Parking BVA Beauvais (${EDITORIAL_YEAR}) : Avis & Alternatives`,
   description:
-    'Analyse et avis factuel sur Air Parking BVA Beauvais : critères clés à vérifier (navette, tarifs, clés) et alternatives officielles P4 et P3.',
+    'Air Parking BVA Beauvais : navette, clés, horaires, prix et suppléments d’après les sources consultées, comparés aux parkings P3 et P4.',
   path: '/paris-beauvais/avis-air-parking',
   image: '/images/og-parking.jpg',
   imageAlt: 'Analyse factuelle Air Parking BVA Beauvais et alternatives',
   schemaType: 'article',
-  dateModified: bva.lastVerified
+  dateModified: operator.verifiedAt
 })
 
 const breadcrumbs = [
@@ -35,37 +37,52 @@ const breadcrumbs = [
 const criteriaRows = [
   {
     criterion: 'Positionnement',
-    status: 'Parking privé avec service de navette à proximité de Paris-Beauvais (BVA)',
+    status: 'Parking privé avec navette, au 21 rue de Tillé à Beauvais, à 2,5 km de l’aéroport selon l’opérateur. Places extérieures ou couvertes',
     verified: true
   },
   {
-    criterion: 'Grille tarifaire selon dates',
-    status: 'À vérifier — prix variable selon durée, période et disponibilités',
+    criterion: 'Exemples de prix',
+    status: `En direct, du ${operator.directQuote!.period} : ${formatEur(operator.directQuote!.days7)} pour 7 jours de 9 h à 9 h en extérieur, payables en ligne ou sur place. Prix affichés par ${operator.displayedPrices.source}, sans dates précises : ${formatEur(operator.displayedPrices.days3)} pour 3 jours, ${formatEur(operator.displayedPrices.days7)} pour 7 jours, ${formatEur(operator.displayedPrices.days15)} pour 15 jours. Sur ${operator.datedQuote!.source}, du ${operator.datedQuote!.period} : ${formatEur(operator.datedQuote!.outdoor)} en extérieur, ${formatEur(operator.datedQuote!.covered)} en couvert. Le tarif final dépend de vos dates.`,
     verified: false
   },
   {
-    criterion: 'Temps de transfert navette',
-    status: 'À vérifier sur la fiche du prestataire au moment de la réservation',
+    criterion: 'Navette',
+    status: 'Environ 5 min de trajet. Gratuite pour le conducteur, puis 2 € par passager supplémentaire. Au retour, appelez depuis la dépose-minute : l’opérateur annonce 10 à 15 min maximum',
+    verified: true
+  },
+  {
+    criterion: 'Clés',
+    status: 'À confier à l’accueil selon TravelCar et Parkos. ParkMundo indique qu’on peut les garder en place couverte : à confirmer',
     verified: false
   },
   {
-    criterion: 'Remise ou conservation des clés',
-    status: 'À vérifier (contrôler l’existence éventuelle d’une option dédiée)',
-    verified: false
-  },
-  {
-    criterion: 'Fonctionnement nocturne (vols dès 4h)',
-    status: 'À vérifier (horaires d’accueil et éventuels frais de nuit)',
+    criterion: 'Horaires',
+    status: 'Parkos indique une ouverture de 0 h à 23 h 45, TravelCar de 4 h à 23 h 30 : à confirmer pour un vol très matinal ou un retour tardif',
     verified: false
   },
   {
     criterion: 'Annulation et modification',
-    status: 'À vérifier selon les conditions exactes de la plateforme de réservation',
+    status: 'Conditions différentes selon l’endroit où vous réservez : à lire avant de payer',
     verified: false
+  },
+  {
+    criterion: 'Suppléments annoncés',
+    status: '50 € pour un véhicule hors gabarit, 70 € au-delà de 3,5 tonnes',
+    verified: true
   }
 ]
 
 const faqItems: FaqItem[] = [
+  {
+    question: 'Faut-il laisser ses clés chez Air Parking BVA ?',
+    answer:
+      'Le plus souvent, oui : TravelCar et Parkos indiquent une remise des clés à l’accueil. ParkMundo mentionne au contraire des clés conservées pour la place couverte. Faites confirmer ce point avant de payer.'
+  },
+  {
+    question: 'La navette d’Air Parking BVA est-elle gratuite ?',
+    answer:
+      'Elle est annoncée gratuite pour le conducteur seulement. Comptez 2 € par passager supplémentaire.'
+  },
   {
     question: 'Air Parking BVA est-il un parking officiel de l’aéroport Paris-Beauvais ?',
     answer:
@@ -74,12 +91,12 @@ const faqItems: FaqItem[] = [
   {
     question: 'AeroMalin a-t-il testé Air Parking BVA sur place ?',
     answer:
-      'Non. Conformément à notre charte éditoriale, nous ne simulons jamais de faux retour d’expérience personnel et n’inventons aucune note client. Nous listons les vérifications objectives à effectuer et comparons le budget avec les grilles officielles vérifiées.'
+      'Non. Conformément à notre charte éditoriale, nous ne simulons jamais de faux retour d’expérience personnel et n’inventons aucune note client. Nous présentons les conditions annoncées, avec leurs sources, et comparons le budget avec les grilles officielles vérifiées.'
   },
   {
     question: 'Comment savoir si un parking privé vaut le coup face au P4 officiel ?',
     answer:
-      'Comparez le devis exact obtenu pour vos dates avec le tarif officiel en ligne du P4 (105 € en général pour 7 jours, 10 min à pied sans navette) et avec le coût de l’Aérobus (dès 26,70 € A/R par adulte) grâce à notre calculateur.'
+      `Comparez le devis exact obtenu pour vos dates avec le tarif officiel en ligne du P4 (${formatEur(calculateOfficialParkingPrice(p4, 7))} en général pour 7 jours, 10 min à pied sans navette) et avec le coût de l’Aérobus (dès ${formatEur(a04.adultReturn ?? 26.7)} A/R par adulte) grâce à notre calculateur.`
   }
 ]
 </script>
@@ -97,7 +114,7 @@ const faqItems: FaqItem[] = [
       </h1>
       <p class="mt-3 text-base leading-relaxed text-muted">
         Vous cherchez un avis fiable sur Air Parking BVA avant de réserver à Paris-Beauvais ? Voici
-        notre analyse factuelle des points à contrôler (navette, clés, tarifs) et les repères
+        les conditions annoncées (navette, clés, horaires, prix), les points à confirmer et les repères
         officiels vérifiés le {{ verifiedFr }} pour comparer sereinement.
       </p>
       <div class="mt-4 flex flex-wrap gap-3">
@@ -121,8 +138,8 @@ const faqItems: FaqItem[] = [
         1. Caractéristiques vérifiées et critères à contrôler
       </h2>
       <p class="mt-1 text-sm text-muted">
-        Aucune donnée inventée (ni note sur 5, ni nombre de places non sourcé, ni tarif figé) : les
-        paramètres dépendant de vos dates ou susceptibles d’évoluer sont signalés « À vérifier ».
+        Nous n’avons pas testé ce parking. Ces informations viennent de l’opérateur et de comparateurs,
+        consultés le {{ operatorVerifiedFr }}. Les points marqués « À vérifier » restent incertains ou dépendent de vos dates.
       </p>
 
       <div class="mt-4 overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
@@ -149,6 +166,12 @@ const faqItems: FaqItem[] = [
           </tbody>
         </table>
       </div>
+      <p class="mt-3 text-xs text-muted">
+        Sources consultées le {{ operatorVerifiedFr }} :
+        <template v-for="(source, index) in operator.sources" :key="source.url">
+          {{ index ? ' · ' : '' }}<a :href="source.url" target="_blank" rel="nofollow noopener noreferrer" class="underline hover:text-primary">{{ source.label }}</a>
+        </template>
+      </p>
     </section>
 
     <!-- 2. Points de vigilance -->
@@ -158,27 +181,28 @@ const faqItems: FaqItem[] = [
       </h2>
       <ul class="mt-4 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-muted">
         <li>
-          <strong>Marge d’arrivée avant le vol :</strong> intégrez toujours le temps de contrôle du
-          véhicule, le chargement des bagages et la rotation de la navette (en particulier en période
-          de vacances scolaires ou sur un
+          <strong>Heure d’arrivée :</strong> TravelCar recommande d’arriver au parking au moins 2 h avant la fin de
+          l’enregistrement. Prévoyez plus large pour un
           <NuxtLink to="/paris-beauvais/vol-matinal" class="font-semibold text-primary underline">
             vol tôt le matin
-          </NuxtLink>).
+          </NuxtLink>.
         </li>
         <li>
-          <strong>Conservation des clés :</strong> vérifiez avant paiement si le véhicule reste garé à
-          son emplacement ou peut être déplacé par l’équipe (voir
+          <strong>Réservation imprimée :</strong> TravelCar demande de présenter la réservation sur papier.
+        </li>
+        <li>
+          <strong>Clés :</strong> les sources ne disent pas toutes la même chose. Si vous voulez les garder, voyez aussi les
           <NuxtLink to="/paris-beauvais/parking-sans-cles" class="font-semibold text-primary underline">
             parkings sans laisser ses clés
-          </NuxtLink>).
+          </NuxtLink>.
         </li>
         <li>
-          <strong>Prix total réel :</strong> comparez le tarif final (éventuels frais de dossier ou de
-          nuit inclus) avec les parkings officiels P4/P3 sur les mêmes dates.
+          <strong>Prix total réel :</strong> ajoutez 2 € par passager en plus du conducteur, puis comparez avec le P3 et le P4
+          aux mêmes dates.
         </li>
         <li>
-          <strong>Procédure retour :</strong> notez le point de rendez-vous exact de la navette aux
-          terminaux T1/T2 et le numéro à appeler dès la récupération des bagages.
+          <strong>Procédure retour :</strong> récupérez vos bagages, rejoignez la dépose-minute, puis appelez le numéro
+          indiqué sur votre reçu.
         </li>
       </ul>
     </section>

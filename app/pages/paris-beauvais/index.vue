@@ -10,8 +10,8 @@ const breadcrumbs = [{ label: 'Accueil', to: '/' }, { label: 'Paris-Beauvais (BV
 const guides = [
   ['parking-p4', 'Parking P4 · Accès à pied et tarifs', 'Prix en ligne relevés, 10 min de marche sans navette et réservation en ligne obligatoire.'],
   ['parking-sans-cles', 'Où stationner en gardant ses clés ?', 'Parkings officiels, options privées et précautions chez un particulier.'],
-  ['avis-jt-parking', 'JT Parking Beauvais', 'Fonctionnement, points à vérifier avant de réserver et alternatives chiffrées.'],
-  ['avis-air-parking', 'Air Parking BVA', 'Critères factuels et comparaison avec le P4, le P3 et l’Aérobus.']
+  ['avis-jt-parking', 'JT Parking Beauvais', 'Clés, navette, horaires, annulation et alternatives chiffrées.'],
+  ['avis-air-parking', 'Air Parking BVA', 'Navette, clés, prix et comparaison avec le P4, le P3 et l’Aérobus.']
 ]
 useAeroSeo({
   title: `Accès Aéroport Paris-Beauvais (${EDITORIAL_YEAR}) : Guide & Transports`,

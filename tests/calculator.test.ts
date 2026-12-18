@@ -39,6 +39,15 @@ describe('calculator.ts — grilles officielles Paris-Beauvais', () => {
       expect(calculateOfficialParkingPrice(p4, d)).toBe(calculateOfficialParkingPrice(p3, d))
     }
   })
+
+  it('confirme les conseils de la page parking : saut au 8e jour, écart P1/P2 et privé dès 3 jours', () => {
+    const p4Price = (d: number) => calculateOfficialParkingPrice(p4, d)
+    expect(p4Price(8) - p4Price(7)).toBe(40)
+    for (let d = 8; d <= 30; d++) expect(calculateOfficialParkingPrice(p1p2, d) - p4Price(d)).toBe(2)
+    for (let d = 3; d <= 30; d++) {
+      expect(calculatePrivateParkingEstimate(bva.privateParkingEstimate, d)).toBeLessThan(p4Price(d))
+    }
+  })
 })
 
 describe('calculator.ts — hypothèse parking privé avec navette', () => {

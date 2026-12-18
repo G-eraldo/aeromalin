@@ -122,6 +122,31 @@
     "sourceUrl": "https://www.parkmundo.fr/parking-aeroport-beauvais",
     "affiliateKey": "looking4-bva"
   },
+  "privateOperators": [
+    {
+      "id": "jt-parking",
+      "verifiedAt": "2026-12-18",
+      "displayedPrices": { "source": "TravelCar", "days3": 37.5, "days7": 54.17, "days15": 87.5 },
+      "sources": [
+        { "label": "Conditions générales de JT Parking", "url": "https://jtparkingbeauvais.fr/cgv" },
+        { "label": "Fiche TravelCar", "url": "https://www.travelcar.com/fr-FR/park-agency/jt-parking" },
+        { "label": "Fiche ParkMundo", "url": "https://www.parkmundo.fr/parking-aeroport-beauvais/jt-parking" }
+      ]
+    },
+    {
+      "id": "air-parking",
+      "verifiedAt": "2026-12-18",
+      "directQuote": { "period": "10 au 17 janvier 2027", "days7": 40 },
+      "displayedPrices": { "source": "TravelCar", "days3": 40, "days7": 40, "days15": 80 },
+      "datedQuote": { "source": "Parkos", "period": "25 décembre 2026 au 1er janvier 2027", "outdoor": 50.5, "covered": 62.6 },
+      "sources": [
+        { "label": "Site d’Air Parking BVA", "url": "https://www.airparkingbva.com/" },
+        { "label": "Fiche TravelCar", "url": "https://www.travelcar.com/fr-FR/park-agency/air-parking-bva" },
+        { "label": "Fiche Parkos", "url": "https://eu.parkos.com/parking-paris-beauvais/airparking-beauvais.html" },
+        { "label": "Fiche ParkMundo (couvert)", "url": "https://www.parkmundo.fr/parking-aeroport-beauvais/airparking-beauvais-couvert" }
+      ]
+    }
+  ],
   "flightCompensationKey": "airhelp_bva",
   "privateTransfers": [
     {
