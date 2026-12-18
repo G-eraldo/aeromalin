@@ -1,0 +1,1 @@
+- Pour un tarif évolutif, vérifier la ligne exacte dans la fiche servie en direct et recalculer les exemples avant publication.
