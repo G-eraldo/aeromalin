@@ -100,9 +100,10 @@ Mots-clés prioritaires OpenSEO (KD 0–7) déjà mappés sur les pages :
   - `/marseille-provence/code-promo-cheque-parking` → `code promo parking aeroport marseille` (1 000, KD 0), `cheque parking marseille aeroport` (390, KD 0)
   - `/marseille-provence/parking-sans-cles` → `parking aeroport marseille sans laisser ses cles`
 - [ ] **Avant mise en ligne (cible : février 2027, après 28 j Search Console sur Beauvais)** :
-  - Revérifier les grilles 2027 sur `marseille.aeroport.fr` et avancer `lastVerified`
-  - Ajouter la carte active Marseille-Provence dans `app/pages/aeroports.vue`
-  - Retirer `noindex: true` sur `app/pages/aeroports.vue` et retirer `'/aeroports'` de `sitemap.exclude` dans `nuxt.config.ts`
+  - Revérifier les grilles 2027 sur `marseille.aeroport.fr` + Navette A1 et avancer `lastVerified` / `datePublished`
+  - Retirer `noindex: true` sur les 6 pages `app/pages/marseille-provence/*.vue`
+  - Ajouter la carte active Marseille-Provence dans `app/pages/aeroports.vue`, retirer `noindex: true` et retirer `'/aeroports'` de `sitemap.exclude` dans `nuxt.config.ts`
+  - Généraliser la navigation globale (`app/layouts/default.vue` : menu, bouton simulateur, footer multi-aéroports)
   - Merger `feat/silo-marseille-provence` dans `main` et déployer
 
 ### Silo 3 — Bordeaux-Mérignac (BOD) · Juste derrière (4 960 req./mois en KD 0–6 · 6 260 en KD 0–11)

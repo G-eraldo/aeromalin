@@ -290,8 +290,8 @@ export function compareAirportOptions(
     input.carMode === 'parking_only'
       ? 'Stationnement seul, trajet voiture exclu'
       : input.carMode === 'electric'
-        ? `Trajet voiture électrique inclus (${distanceKm} km A/R${tollSuffix})`
-        : `Trajet voiture thermique inclus (${distanceKm} km A/R${tollSuffix})`
+        ? `Trajet voiture électrique inclus (${distanceKm * 2} km A/R${tollSuffix})`
+        : `Trajet voiture thermique inclus (${distanceKm * 2} km A/R${tollSuffix})`
 
   const parkingPrivateOpt: Omit<
     ComparisonOption,

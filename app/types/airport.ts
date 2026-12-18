@@ -34,6 +34,8 @@ export interface OfficialParking {
   extraDay3to7: number
   days8: number
   extraDayAfter8: number
+  minDays?: number
+  variableDisplayLabel?: string
   notes?: string
   isLivePrice: boolean
   verifiedAt: string

@@ -70,20 +70,32 @@ const rows = computed<TableRow[]>(() => {
       badges.unshift('À pied')
     }
 
+    const formatCell = (days: number): string => {
+      if (parking.minDays && days < parking.minDays) {
+        return `— (${parking.minDays} j min.)`
+      }
+      if (parking.variableDisplayLabel) {
+        return parking.variableDisplayLabel
+      }
+      return formatEur(calculateOfficialParkingPrice(parking, days))
+    }
+
     result.push({
       id: parking.id,
       name: parking.name,
       access: parking.access,
       priceTypeLabel:
-        parking.priceType === 'published_reference_grid'
-          ? 'Barème officiel de référence'
-          : 'Tarif officiel publié',
+        parking.variableDisplayLabel
+          ? 'Tarif variable en ligne'
+          : parking.priceType === 'published_reference_grid'
+            ? 'Barème officiel de référence'
+            : 'Tarif officiel publié',
       isEstimated: false,
       badges,
-      price1d: formatEur(calculateOfficialParkingPrice(parking, 1)),
-      price3d: formatEur(calculateOfficialParkingPrice(parking, 3)),
-      price7d: formatEur(calculateOfficialParkingPrice(parking, 7)),
-      price14d: formatEur(calculateOfficialParkingPrice(parking, 14)),
+      price1d: formatCell(1),
+      price3d: formatCell(3),
+      price7d: formatCell(7),
+      price14d: formatCell(14),
       notes: parking.notes,
       affiliateKey: officialKey,
       ctaLabel: isVariable

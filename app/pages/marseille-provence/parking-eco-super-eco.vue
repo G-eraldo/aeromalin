@@ -17,12 +17,13 @@ const p3 = mrs.officialParkings.find((p) => p.id === 'p3')!
 useAeroSeo({
   title: `Parking Éco, Super Éco & P4 Marseille (${EDITORIAL_YEAR}) : Prix & Avis`,
   description:
-    'Comparatif des parkings longue durée de Marseille-Provence : Éco (P5, P7, P8 à 13,90 €/j), Super Éco (ex-Chèque Parking dès 6–7 €/j), P4 et privés avec navette.',
+    'Parkings longue durée Marseille-Provence : Éco (P5/P7/P8 à 13,90 €/j), Super Éco (8–13 min à pied, dès 6–7 €/j), P4 couvert et privés avec navette.',
   path: '/marseille-provence/parking-eco-super-eco',
   image: '/images/og-p4.jpg',
   imageAlt: 'Parking longue durée Éco et Super Éco à l’aéroport Marseille-Provence',
   schemaType: 'article',
-  dateModified: mrs.lastVerified
+  dateModified: mrs.lastVerified,
+  noindex: true
 })
 
 const breadcrumbs = [
@@ -48,7 +49,7 @@ const verdictPoints = [
   {
     label: 'Super Éco (ex-Chèque Parking)',
     value: 'Dès 6–7 €/j',
-    detail: 'Réservation en ligne obligatoire • 4 jours minimum • ~44–61 € / 7 j hors pics.',
+    detail: '8–13 min à pied sans navette • en ligne uniquement • 4 j min. (~44–61 €/7 j hors pics).',
     badge: 'Officiel le moins cher',
     highlight: true
   },
@@ -113,8 +114,8 @@ const faqItems: FaqItem[] = [
     <div class="mt-6">
       <QuickVerdictBox
         :title="`En bref — Parkings longue durée Marseille (${EDITORIAL_YEAR})`"
-        subtitle="Relevé des grilles officielles marseille.aeroport.fr et repère privé ParkMundo."
-        :verified-date="mrs.lastVerified"
+        note="Relevé des grilles officielles marseille.aeroport.fr et repère privé ParkMundo."
+        :verified-at="verifiedFr"
         :points="verdictPoints"
       />
     </div>
@@ -190,30 +191,9 @@ const faqItems: FaqItem[] = [
       />
     </div>
 
-    <section class="mt-12" aria-labelledby="mrs-eco-related">
-      <h2 id="mrs-eco-related" class="text-lg font-bold text-foreground">
-        Autres guides Marseille-Provence
-      </h2>
-      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <SiloNavCard
-          to="/marseille-provence/code-promo-cheque-parking"
-          badge="Bons plans"
-          title="Code promo & Chèque Parking"
-          description="Toutes les conditions du Super Éco, tolérance ±4 h et annulation 24 h."
-        />
-        <SiloNavCard
-          to="/marseille-provence/parking-p1"
-          badge="Couvert"
-          title="Parking officiel P1"
-          description="Le parking couvert le plus proche des terminaux (22 €/24h)."
-        />
-        <SiloNavCard
-          to="/marseille-provence/parking"
-          badge="Simulateur"
-          title="Simulateur MRS complet"
-          description="Comparez votre durée exacte contre la Navette A1 Saint-Charles."
-        />
-      </div>
-    </section>
+    <SiloNavCard
+      current-path="/marseille-provence/parking-eco-super-eco"
+      airport="marseille-provence"
+    />
   </div>
 </template>

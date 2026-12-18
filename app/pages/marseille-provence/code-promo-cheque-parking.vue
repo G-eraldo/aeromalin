@@ -9,12 +9,13 @@ const verifiedFr = formatDateFr(mrs.lastVerified)
 useAeroSeo({
   title: `Code promo & Chèque Parking Marseille (${EDITORIAL_YEAR}) : Guide Super Éco`,
   description:
-    'Chèque Parking Marseille-Provence devenu Super Éco : comment obtenir les meilleurs tarifs (dès 6–7 €/j), conditions de réservation, tolérance ±4 h et codes promo valides.',
+    'Chèque Parking Marseille devenu Super Éco : tarifs dès 6–7 €/j (4 j min.), accès à pied 8–13 min, tolérance ±4 h, annulation 24 h et vraies remises.',
   path: '/marseille-provence/code-promo-cheque-parking',
   image: '/images/og-parking.jpg',
   imageAlt: 'Bons plans, code promo et Chèque Parking Super Éco à Marseille-Provence',
   schemaType: 'article',
-  dateModified: mrs.lastVerified
+  dateModified: mrs.lastVerified,
+  noindex: true
 })
 
 const breadcrumbs = [
@@ -28,7 +29,7 @@ const verdictPoints = [
   {
     label: 'Chèque Parking = Super Éco',
     value: 'Dès 6–7 €/j',
-    detail: 'Rebaptisé Super Éco sur la boutique AMP • 4 jours minimum, en ligne uniquement.',
+    detail: 'Rebaptisé Super Éco sur la boutique AMP • 4 j min., 8–13 min à pied sans navette.',
     badge: 'Officiel',
     highlight: true
   },
@@ -93,8 +94,8 @@ const faqItems: FaqItem[] = [
     <div class="mt-6">
       <QuickVerdictBox
         :title="`En bref — Chèque Parking & remises Marseille (${EDITORIAL_YEAR})`"
-        subtitle="Conditions officielles vérifiées sur marseille.aeroport.fr."
-        :verified-date="mrs.lastVerified"
+        note="Conditions officielles vérifiées sur marseille.aeroport.fr."
+        :verified-at="verifiedFr"
         :points="verdictPoints"
       />
     </div>
@@ -162,30 +163,9 @@ const faqItems: FaqItem[] = [
       />
     </div>
 
-    <section class="mt-12" aria-labelledby="mrs-promo-related">
-      <h2 id="mrs-promo-related" class="text-lg font-bold text-foreground">
-        Poursuivre votre comparaison
-      </h2>
-      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <SiloNavCard
-          to="/marseille-provence/parking-eco-super-eco"
-          badge="Longue durée"
-          title="Éco (P5/P7/P8) vs Super Éco"
-          description="Tableau détaillé des barèmes sur 1 à 14 jours."
-        />
-        <SiloNavCard
-          to="/marseille-provence/parking-sans-cles"
-          badge="Sécurité"
-          title="Garder ses clés à MRS"
-          description="Vérifier la politique de remise des clés avant de réserver un privé."
-        />
-        <SiloNavCard
-          to="/marseille-provence/parking"
-          badge="Simulateur"
-          title="Simulateur MRS complet"
-          description="Comparer parking officiel, privé et Navette A1 Saint-Charles."
-        />
-      </div>
-    </section>
+    <SiloNavCard
+      current-path="/marseille-provence/code-promo-cheque-parking"
+      airport="marseille-provence"
+    />
   </div>
 </template>

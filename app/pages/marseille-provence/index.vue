@@ -16,10 +16,11 @@ const navette = mrs.shuttles[0]!
 useAeroSeo({
   title: `Accès Aéroport Marseille-Provence (${EDITORIAL_YEAR}) : Parkings & Navette`,
   description:
-    `Préparez votre départ de Marseille-Provence (MRS) en ${EDITORIAL_YEAR} : parkings officiels P1, P4, Éco et Super Éco (ex-Chèque Parking), privés et navette A1.`,
+    'Guide Marseille-Provence (MRS) : parkings officiels P1, P4, Éco et Super Éco (ex-Chèque Parking), privés avec navette et Navette A1 Saint-Charles.',
   path: '/marseille-provence',
   schemaType: 'webpage',
-  dateModified: mrs.lastVerified
+  dateModified: mrs.lastVerified,
+  noindex: true
 })
 
 const breadcrumbs = [
@@ -107,8 +108,8 @@ const guides = [
     <div class="mt-8">
       <QuickVerdictBox
         :title="`Repères clés — Marseille-Provence (${EDITORIAL_YEAR})`"
-        subtitle="Grilles officielles AMP et Navette A1 vérifiées manuellement."
-        :verified-date="mrs.lastVerified"
+        note="Grilles officielles AMP et Navette A1 vérifiées manuellement."
+        :verified-at="verifiedFr"
         :points="verdictPoints"
       />
     </div>
@@ -118,14 +119,27 @@ const guides = [
         Tous nos guides pratiques Marseille-Provence
       </h2>
       <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <SiloNavCard
+        <NuxtLink
           v-for="guide in guides"
           :key="guide.to"
           :to="guide.to"
-          :badge="guide.badge"
-          :title="guide.title"
-          :description="guide.desc"
-        />
+          class="group flex flex-col justify-between rounded-2xl border border-border bg-background p-5 shadow-sm transition hover:border-primary-200 hover:shadow-md"
+        >
+          <div>
+            <span class="inline-block rounded-full bg-primary-50 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+              {{ guide.badge }}
+            </span>
+            <h3 class="mt-3 text-base font-bold text-foreground group-hover:text-primary">
+              {{ guide.title }}
+            </h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted">
+              {{ guide.desc }}
+            </p>
+          </div>
+          <span class="mt-4 inline-flex items-center text-xs font-semibold text-primary">
+            Lire le guide →
+          </span>
+        </NuxtLink>
       </div>
     </section>
 
@@ -139,8 +153,10 @@ const guides = [
             Calculez votre budget exact parking vs Navette A1
           </h2>
           <p class="mt-1.5 text-sm text-muted">
-            Entre Marseille centre et Marignane (27 km sans péage), la voiture + parking privé
-            devient souvent plus rentable que la navette dès 2 voyageurs. Testez votre durée exacte.
+            Entre Marseille centre et Marignane (54 km A/R sans péage), la Navette A1 (52 € A/R) et
+            le parking privé (~53 € trajet thermique inclus) sont au coude-à-coude pour 2 adultes
+            sur 7 jours ; la voiture passe devant dès 2–3 voyageurs selon votre motorisation et
+            votre devis.
           </p>
         </div>
         <NuxtLink

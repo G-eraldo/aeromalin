@@ -5,13 +5,11 @@ import {
   calculateOfficialParkingPrice,
   calculatePrivateParkingEstimate,
   formatDateFr,
-  formatDateLongFr,
   formatEur
 } from '~/utils/calculator'
 
 const mrs = useMarseilleData()
 const verifiedFr = formatDateFr(mrs.lastVerified)
-const verifiedLongFr = formatDateLongFr(mrs.lastVerified)
 const p1 = mrs.officialParkings.find((p) => p.id === 'p1')!
 const p4 = mrs.officialParkings.find((p) => p.id === 'p4')!
 const eco = mrs.officialParkings.find((p) => p.id === 'eco')!
@@ -20,12 +18,13 @@ const navette = mrs.shuttles[0]!
 useAeroSeo({
   title: `Parking aéroport Marseille (${EDITORIAL_YEAR}) : tarifs, plan & réservation`,
   description:
-    `Réservation et comparatif des parkings à l’aéroport Marseille-Provence : P1, P4, Éco, Super Éco (ex-Chèque Parking), privés avec navette et plan. Relevé le ${verifiedLongFr}.`,
+    'Comparatif des parkings Marseille-Provence : P1, P4, Éco, Super Éco (ex-Chèque Parking), privés avec navette, plan des zones et simulateur.',
   path: '/marseille-provence/parking',
   image: '/images/og-parking.jpg',
   imageAlt: 'Parking longue durée à l’aéroport Marseille-Provence',
   schemaType: 'article',
-  dateModified: mrs.lastVerified
+  dateModified: mrs.lastVerified,
+  noindex: true
 })
 
 const breadcrumbs = [
@@ -106,8 +105,8 @@ const faqItems: FaqItem[] = [
     <div class="mt-6">
       <QuickVerdictBox
         :title="`En bref — Prix des parkings Marseille-Provence (${EDITORIAL_YEAR})`"
-        subtitle="Distinction stricte entre grilles publiées sur place, offres en ligne variables et estimations privées."
-        :verified-date="mrs.lastVerified"
+        note="Distinction stricte entre grilles publiées sur place, offres en ligne variables (Super Éco) et hypothèse parking privé."
+        :verified-at="verifiedFr"
         :points="verdictPoints"
       />
     </div>
@@ -133,13 +132,78 @@ const faqItems: FaqItem[] = [
         Terminal 2 low-cost) et à votre durée de séjour :
       </p>
 
+      <!-- Schéma visuel simplifié des zones de stationnement MRS -->
+      <figure class="mt-5 overflow-hidden rounded-xl border border-border bg-background p-4">
+        <svg
+          viewBox="0 0 760 270"
+          class="h-auto w-full"
+          role="img"
+          aria-labelledby="mrs-plan-svg-title mrs-plan-svg-desc"
+        >
+          <title id="mrs-plan-svg-title">Schéma des zones de parkings de l’aéroport Marseille-Provence</title>
+          <desc id="mrs-plan-svg-desc">
+            Répartition schématique par distance aux terminaux T1 et T2 : P1 et P4/P6 couverts au plus près, P3 intermédiaire, zone Éco P5/P7/P8, Super Éco à 8–13 minutes à pied et parkings privés hors aéroport avec navette.
+          </desc>
+          <rect x="0" y="0" width="760" height="270" rx="12" class="fill-surface" />
+          <!-- Terminaux -->
+          <rect x="24" y="24" width="160" height="96" rx="10" class="fill-primary" />
+          <text x="104" y="64" text-anchor="middle" class="fill-white text-[14px] font-bold">TERMINAL 1</text>
+          <text x="104" y="84" text-anchor="middle" class="fill-primary-100 text-[11px]">Halls A &amp; B</text>
+          <rect x="24" y="138" width="160" height="96" rx="10" class="fill-primary-dark" />
+          <text x="104" y="178" text-anchor="middle" class="fill-white text-[14px] font-bold">TERMINAL 2</text>
+          <text x="104" y="198" text-anchor="middle" class="fill-primary-100 text-[11px]">Vols low-cost</text>
+
+          <!-- Zone Proximité -->
+          <rect x="210" y="24" width="150" height="100" rx="10" class="fill-primary-50 stroke-primary-200" stroke-width="1.5" />
+          <text x="285" y="52" text-anchor="middle" class="fill-primary text-[11px] font-bold">PROXIMITÉ • COUVERT</text>
+          <text x="285" y="76" text-anchor="middle" class="fill-foreground text-[14px] font-bold">P1 (22 €/j)</text>
+          <text x="285" y="96" text-anchor="middle" class="fill-muted text-[11px]">P4 / P6 (20,50 €/j)</text>
+          <text x="285" y="112" text-anchor="middle" class="fill-muted text-[10px]">À pied, sans navette</text>
+
+          <!-- Zone Intermédiaire -->
+          <rect x="210" y="138" width="150" height="96" rx="10" class="fill-background stroke-border" stroke-width="1.5" />
+          <text x="285" y="166" text-anchor="middle" class="fill-primary text-[11px] font-bold">INTERMÉDIAIRE</text>
+          <text x="285" y="190" text-anchor="middle" class="fill-foreground text-[14px] font-bold">P3 (15,90 €/j)</text>
+          <text x="285" y="210" text-anchor="middle" class="fill-muted text-[11px]">À pied, promos web AMP</text>
+
+          <!-- Zone Eco & Super Eco -->
+          <rect x="386" y="24" width="170" height="100" rx="10" class="fill-background stroke-border" stroke-width="1.5" />
+          <text x="471" y="52" text-anchor="middle" class="fill-primary text-[11px] font-bold">LONGUE DURÉE ÉCO</text>
+          <text x="471" y="76" text-anchor="middle" class="fill-foreground text-[14px] font-bold">P5 / P7 / P8</text>
+          <text x="471" y="96" text-anchor="middle" class="fill-muted text-[11px]">13,90 €/24h • P8 en ligne</text>
+          <text x="471" y="112" text-anchor="middle" class="fill-muted text-[10px]">À pied vers T1 / T2</text>
+
+          <rect x="386" y="138" width="170" height="96" rx="10" class="fill-savings-50 stroke-savings-200" stroke-width="1.5" />
+          <text x="471" y="164" text-anchor="middle" class="fill-savings-dark text-[11px] font-bold">OFFICIEL LE MOINS CHER</text>
+          <text x="471" y="186" text-anchor="middle" class="fill-foreground text-[14px] font-bold">Super Éco</text>
+          <text x="471" y="204" text-anchor="middle" class="fill-muted text-[11px]">Dès 6–7 €/j (4 j min.)</text>
+          <text x="471" y="220" text-anchor="middle" class="fill-muted text-[10px]">8–13 min à pied, sans navette</text>
+
+          <!-- Hors aéroport -->
+          <rect x="582" y="24" width="154" height="210" rx="10" class="fill-warm stroke-border" stroke-width="1.5" stroke-dasharray="5 4" />
+          <text x="659" y="54" text-anchor="middle" class="fill-savings-dark text-[11px] font-bold">HORS AÉROPORT</text>
+          <text x="659" y="82" text-anchor="middle" class="fill-foreground text-[13px] font-bold">Privés Marignane</text>
+          <text x="659" y="100" text-anchor="middle" class="fill-muted text-[11px]">~41–50 € / 7 j</text>
+          <text x="659" y="116" text-anchor="middle" class="fill-muted text-[10px]">Navette incluse</text>
+          <line x1="604" y1="136" x2="714" y2="136" class="stroke-border" stroke-width="1" />
+          <text x="659" y="160" text-anchor="middle" class="fill-foreground text-[13px] font-bold">Navette A1 / L91</text>
+          <text x="659" y="178" text-anchor="middle" class="fill-muted text-[11px]">26 € A/R adulte</text>
+          <text x="659" y="196" text-anchor="middle" class="fill-muted text-[10px]">Marseille St-Charles</text>
+          <text x="659" y="212" text-anchor="middle" class="fill-muted text-[10px]">~30–50 min</text>
+        </svg>
+        <figcaption class="mt-2.5 text-xs text-muted">
+          Schéma indicatif d’orientation (hors échelle) des parkings officiels et privés de
+          Marseille-Provence. Vérifiez la signalétique exacte sur votre confirmation AMP.
+        </figcaption>
+      </figure>
+
       <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <div class="rounded-xl border border-border bg-background p-4">
           <p class="text-xs font-bold uppercase tracking-wide text-primary">Zone Proximité</p>
-          <h3 class="mt-1 text-sm font-bold text-foreground">P1 (Couvert) &amp; P4 / P6</h3>
+          <h3 class="mt-1 text-sm font-bold text-foreground">P1 &amp; P4 / P6 (Couverts)</h3>
           <p class="mt-1.5 text-xs leading-relaxed text-muted">
-            Au pied des terminaux, à pied sans navette. Barème sur place : 22 €/j (P1) et
-            20,50 €/j (P4/P6). Pertinent pour 1 à 3 jours ou un déplacement pro.
+            Parkings couverts au plus près des terminaux, à pied sans navette. Barème sur place :
+            22 €/j (P1) et 20,50 €/j (P4/P6). Pertinent pour 1 à 3 jours.
           </p>
         </div>
 
@@ -156,8 +220,8 @@ const faqItems: FaqItem[] = [
           <p class="text-xs font-bold uppercase tracking-wide text-primary">Zone Éco &amp; Longue durée</p>
           <h3 class="mt-1 text-sm font-bold text-foreground">P5, P7, P8 &amp; Super Éco</h3>
           <p class="mt-1.5 text-xs leading-relaxed text-muted">
-            P5/P7 à 13,90 €/24h (P8 en ligne). Super Éco (ex-Chèque Parking) en périphérie dès
-            6–7 €/j en ligne (4 jours min., tolérance ±4 h).
+            P5/P7 à 13,90 €/24h (P8 en ligne). Super Éco (ex-Chèque Parking) à 8–13 min à pied sans
+            navette, dès 6–7 €/j en ligne (4 j min., tolérance ±4 h).
           </p>
         </div>
 
@@ -198,36 +262,9 @@ const faqItems: FaqItem[] = [
       />
     </div>
 
-    <section class="mt-12" aria-labelledby="mrs-silo-links">
-      <h2 id="mrs-silo-links" class="text-lg font-bold text-foreground">
-        Approfondir votre choix à Marseille-Provence
-      </h2>
-      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <SiloNavCard
-          to="/marseille-provence/parking-eco-super-eco"
-          badge="Longue durée"
-          title="Éco (P5/P7/P8) & Super Éco"
-          description="Comparatif des parkings économiques officiels et du P4 face aux privés."
-        />
-        <SiloNavCard
-          to="/marseille-provence/parking-p1"
-          badge="Couvert"
-          title="Parking officiel P1"
-          description="Tarif 22 €/j, avantages du couvert et alternatives moins chères."
-        />
-        <SiloNavCard
-          to="/marseille-provence/code-promo-cheque-parking"
-          badge="Bons plans"
-          title="Code promo & Chèque Parking"
-          description="Tout sur le passage au Super Éco, la tolérance ±4 h et les remises."
-        />
-        <SiloNavCard
-          to="/marseille-provence/parking-sans-cles"
-          badge="Sécurité"
-          title="Garder ses clés à MRS"
-          description="Quels parkings officiels et privés vous laissent conserver vos clés."
-        />
-      </div>
-    </section>
+    <SiloNavCard
+      current-path="/marseille-provence/parking"
+      airport="marseille-provence"
+    />
   </div>
 </template>

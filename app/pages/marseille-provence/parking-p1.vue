@@ -16,12 +16,13 @@ const eco = mrs.officialParkings.find((p) => p.id === 'eco')!
 useAeroSeo({
   title: `Parking P1 Aéroport Marseille-Provence (${EDITORIAL_YEAR}) : Tarif & Accès`,
   description:
-    'Tout savoir sur le parking officiel P1 de Marseille-Provence : parking couvert au plus près des terminaux, barème 22 €/24h, accès à pied et alternatives moins chères.',
+    'Parking officiel P1 Marseille-Provence : stationnement couvert proche terminaux, barème 22 €/24h, accès à pied sans navette et alternatives moins chères.',
   path: '/marseille-provence/parking-p1',
   image: '/images/og-parking.jpg',
   imageAlt: 'Parking couvert P1 au plus près des terminaux de Marseille-Provence',
   schemaType: 'article',
-  dateModified: mrs.lastVerified
+  dateModified: mrs.lastVerified,
+  noindex: true
 })
 
 const breadcrumbs = [
@@ -57,7 +58,7 @@ const faqItems: FaqItem[] = [
   {
     question: 'Le parking P1 de l’aéroport Marseille-Provence est-il couvert ?',
     answer:
-      'Oui, le P1 est le parking officiel couvert de proximité situé au plus près des terminaux. Il protège le véhicule du soleil et des intempéries et permet de rejoindre l’enregistrement à pied sans navette.'
+      'Oui, le P1 est un parking officiel couvert de proximité situé au plus près des terminaux (les parkings P4 et P6 proposent également des places couvertes à 20,50 €/24h). Il protège le véhicule du soleil et des intempéries et permet de rejoindre l’enregistrement à pied sans navette.'
   },
   {
     question: 'Combien coûte le parking P1 à Marseille-Provence pour 1 semaine ?',
@@ -86,9 +87,10 @@ const faqItems: FaqItem[] = [
         Parking P1 Aéroport Marseille-Provence ({{ EDITORIAL_YEAR }}) : Tarifs, Accès &amp; Alternatives
       </h1>
       <p class="mt-3 text-base leading-relaxed text-muted">
-        Le parking officiel <strong>P1</strong> est le stationnement couvert le plus proche des
-        terminaux de Marseille-Provence. Voici son barème officiel vérifié, ses avantages concrets
-        et à partir de quelle durée il devient nettement plus cher que les solutions Éco ou privées.
+        Le parking officiel <strong>P1</strong> est un stationnement couvert de proximité situé au
+        plus près des terminaux de Marseille-Provence (aux côtés des parkings P4/P6 également
+        couverts). Voici son barème officiel vérifié et à partir de quelle durée les solutions Éco
+        ou privées deviennent nettement plus avantageuses.
       </p>
     </header>
 
@@ -99,8 +101,8 @@ const faqItems: FaqItem[] = [
     <div class="mt-6">
       <QuickVerdictBox
         :title="`En bref — Parking officiel P1 Marseille (${EDITORIAL_YEAR})`"
-        subtitle="Barème public publié sur marseille.aeroport.fr."
-        :verified-date="mrs.lastVerified"
+        note="Barème public publié sur marseille.aeroport.fr."
+        :verified-at="verifiedFr"
         :points="verdictPoints"
       />
     </div>
@@ -158,30 +160,9 @@ const faqItems: FaqItem[] = [
       />
     </div>
 
-    <section class="mt-12" aria-labelledby="mrs-p1-related">
-      <h2 id="mrs-p1-related" class="text-lg font-bold text-foreground">
-        Comparer avec les autres parkings MRS
-      </h2>
-      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <SiloNavCard
-          to="/marseille-provence/parking-eco-super-eco"
-          badge="Longue durée"
-          title="Éco (P5/P7/P8) & Super Éco"
-          description="Divisez votre facture sur 4 à 14 jours avec les zones économiques."
-        />
-        <SiloNavCard
-          to="/marseille-provence/code-promo-cheque-parking"
-          badge="Bons plans"
-          title="Code promo & Chèque Parking"
-          description="Comment payer moins cher sur la boutique officielle AMP."
-        />
-        <SiloNavCard
-          to="/marseille-provence/parking"
-          badge="Simulateur"
-          title="Comparatif complet MRS"
-          description="Tous les parkings officiels et privés + Navette A1 dans le simulateur."
-        />
-      </div>
-    </section>
+    <SiloNavCard
+      current-path="/marseille-provence/parking-p1"
+      airport="marseille-provence"
+    />
   </div>
 </template>

@@ -10,12 +10,13 @@ const eco = mrs.officialParkings.find((p) => p.id === 'eco')!
 useAeroSeo({
   title: `Parking Marseille sans laisser ses clés (${EDITORIAL_YEAR}) : Guide`,
   description:
-    'Où garer sa voiture à l’aéroport Marseille-Provence sans laisser ses clés ? Officiels (P1 à Super Éco) garantis clés en poche vs parkings privés navette et voituriers.',
+    'Garder ses clés à Marseille-Provence : officiels AMP (P1 à Super Éco) garantis clés en poche, option payante chez certains privés (+10 €) et voituriers.',
   path: '/marseille-provence/parking-sans-cles',
   image: '/images/og-parking.jpg',
   imageAlt: 'Stationnement sans remise de clés à l’aéroport Marseille-Provence',
   schemaType: 'article',
-  dateModified: mrs.lastVerified
+  dateModified: mrs.lastVerified,
+  noindex: true
 })
 
 const breadcrumbs = [
@@ -35,8 +36,8 @@ const verdictPoints = [
   },
   {
     label: 'Privés avec navette',
-    value: 'Selon opérateur',
-    detail: 'Certains parkings de Marignane proposent l’option « garder ses clés » incluse ou en supplément.',
+    value: 'Souvent +10 € en option',
+    detail: 'Plusieurs parkings privés sur ParkMundo facturent l’option « garder ses clés » autour de +10 €/séjour.',
     badge: 'À vérifier'
   },
   {
@@ -88,8 +89,8 @@ const faqItems: FaqItem[] = [
     <div class="mt-6">
       <QuickVerdictBox
         :title="`En bref — Garder ses clés à Marseille-Provence (${EDITORIAL_YEAR})`"
-        subtitle="Distinction claire entre officiels AMP, privés avec navette et voituriers."
-        :verified-date="mrs.lastVerified"
+        note="Distinction claire entre officiels AMP, privés avec navette et voituriers."
+        :verified-at="verifiedFr"
         :points="verdictPoints"
       />
     </div>
@@ -103,9 +104,9 @@ const faqItems: FaqItem[] = [
       </h2>
       <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-muted">
         <li>• <strong>Mention explicite « clés conservées »</strong> sur la confirmation de réservation (et non uniquement dans un descriptif générique).</li>
-        <li>• <strong>Supplément éventuel</strong> : certains exploitants facturent l’option « garder ses clés » en extra.</li>
+        <li>• <strong>Supplément éventuel</strong> : sur ParkMundo, plusieurs exploitants privés autour de Marignane facturent l’option « garder ses clés » environ <strong>+10 € par séjour</strong> ; intégrez-le au comparatif.</li>
         <li>• <strong>État des lieux</strong> : si vous optez finalement pour un voiturier ou un dépôt de clés, photographiez la carrosserie et le compteur kilométrique à la remise.</li>
-        <li>• <strong>Alternative zéro doute</strong> : le parking officiel <strong>Super Éco</strong> (dès 6–7 €/j en ligne, 4 j min.) combine prix bas et conservation garantie des clés.</li>
+        <li>• <strong>Alternative zéro doute</strong> : le parking officiel <strong>Super Éco</strong> (dès 6–7 €/j en ligne, 4 j min., 8–13 min à pied sans navette) combine prix bas et conservation garantie des clés.</li>
       </ul>
 
       <div class="mt-6 flex flex-wrap gap-3">
@@ -135,30 +136,9 @@ const faqItems: FaqItem[] = [
       />
     </div>
 
-    <section class="mt-12" aria-labelledby="mrs-keyless-related">
-      <h2 id="mrs-keyless-related" class="text-lg font-bold text-foreground">
-        Autres guides Marseille-Provence
-      </h2>
-      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <SiloNavCard
-          to="/marseille-provence/parking"
-          badge="Comparatif"
-          title="Tous les parkings MRS"
-          description="Simulateur interactif et plan des zones officielles et privées."
-        />
-        <SiloNavCard
-          to="/marseille-provence/parking-eco-super-eco"
-          badge="Longue durée"
-          title="Éco & Super Éco"
-          description="Les parkings officiels les plus économiques clés en poche."
-        />
-        <SiloNavCard
-          to="/marseille-provence/code-promo-cheque-parking"
-          badge="Bons plans"
-          title="Code promo & Chèque Parking"
-          description="Conditions complètes du Super Éco et tolérance ±4 h."
-        />
-      </div>
-    </section>
+    <SiloNavCard
+      current-path="/marseille-provence/parking-sans-cles"
+      airport="marseille-provence"
+    />
   </div>
 </template>
