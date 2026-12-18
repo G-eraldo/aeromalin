@@ -69,7 +69,7 @@ const faqItems: FaqItem[] = [
   {
     question: 'Comment s’y retrouver sur le plan des parkings de Marseille-Provence ?',
     answer:
-      'Les parkings sont répartis le long des deux terminaux : P1 (couvert), P6 (couvert) et P5 (Éco) sont regroupés côté arrivées du Terminal 1 ; P4 (couvert) et P3 sont situés côté gare routière, entre le Terminal 1 et le Terminal 2 ; P7, P8 et le Super Éco (8 à 13 minutes à pied, sans navette) couvrent les zones longue durée.'
+      'Les parkings sont répartis le long des deux terminaux : P6 (couvert) et P5 (Éco) sont côte à côte, côté arrivées du Terminal 1 ; P1 (couvert) est devant les départs du Terminal 1, à côté du P4 ; P4 (couvert) et P3 sont situés côté gare routière, entre le Terminal 1 et le Terminal 2 ; P7, P8 et le Super Éco (8 à 13 minutes à pied, sans navette) couvrent les zones longue durée.'
   },
   {
     question: 'Voiture + parking ou Navette A1 (L91) depuis Marseille Saint-Charles ?',
@@ -136,10 +136,10 @@ const faqItems: FaqItem[] = [
       <!-- Repérage géographique fidèle à la disposition officielle (responsive mobile & desktop) -->
       <div class="mt-5 grid gap-4 md:grid-cols-3">
         <div class="rounded-xl border border-primary-200 bg-background p-4">
-          <p class="text-xs font-bold uppercase tracking-wide text-primary">Côté Terminal 1 (Arrivées)</p>
+          <p class="text-xs font-bold uppercase tracking-wide text-primary">Côté Terminal 1</p>
           <h3 class="mt-1 text-sm font-bold text-foreground">P1, P6 (couverts) &amp; P5 (Éco)</h3>
           <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-muted">
-            <li>• <strong>P1 (22 €/j)</strong> : couvert, au plus près du T1.</li>
+            <li>• <strong>P1 (22 €/j)</strong> : couvert, devant les départs du T1, à côté du P4.</li>
             <li>• <strong>P6 (20,50 €/j)</strong> : couvert, côté arrivées T1.</li>
             <li>• <strong>P5 (13,90 €/j)</strong> : zone Éco juste à côté du P6, très pratique pour le T1.</li>
           </ul>
@@ -170,7 +170,7 @@ const faqItems: FaqItem[] = [
         Pour visualiser le plan détaillé des accès routiers et des cheminements piétons, consultez
         directement le
         <a
-          href="https://www.marseille.aeroport.fr/parkings-et-acces/parkings"
+          href="https://www.marseille.aeroport.fr/parkings-et-acces/plans/parkings"
           target="_blank"
           rel="noopener noreferrer"
           class="font-medium text-primary underline hover:no-underline"
