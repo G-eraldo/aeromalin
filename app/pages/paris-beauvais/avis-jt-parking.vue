@@ -74,7 +74,7 @@ const faqItems: FaqItem[] = [
   {
     question: `Quel ordre de prix prévoir pour un parking privé autour de Beauvais en ${EDITORIAL_YEAR} ?`,
     answer:
-      'Hors pics saisonniers, l’estimation moyenne constatée sur les parkings privés avec navette autour de BVA est d’environ 30 € jusqu’à 3 jours et 52 € pour 7 jours (+6 €/jour au-delà). Le tarif exact de JT Parking dépend toutefois de vos dates précises.'
+      `Hors pics saisonniers, notre estimation pour les parkings privés avec navette autour de BVA est d’environ ${formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 3))} jusqu’à 3 jours et ${formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 7))} pour 7 jours (+${formatEur(bva.privateParkingEstimate.extraDayPrice)}/jour au-delà). Le tarif exact de JT Parking dépend toutefois de vos dates précises.`
   },
   {
     question: 'Quelle est la meilleure alternative officielle si je ne veux pas de navette ?',
@@ -193,7 +193,7 @@ const faqItems: FaqItem[] = [
           <p class="mt-1 text-2xl font-extrabold text-foreground">
             ~{{ formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 7)) }}
           </p>
-          <p class="mt-1 text-xs text-muted">Moyenne 7 jours (navette incluse, hors pics).</p>
+          <p class="mt-1 text-xs text-muted">Estimation 7 jours (navette incluse, hors pics).</p>
         </div>
 
         <div class="rounded-2xl border border-border bg-background p-4">

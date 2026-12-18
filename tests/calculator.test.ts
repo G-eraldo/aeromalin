@@ -56,12 +56,12 @@ describe('calculator.ts — grilles officielles Paris-Beauvais', () => {
 describe('calculator.ts — hypothèse parking privé avec navette', () => {
   it('applique le forfait 3 jours, l’interpolation 4-7 jours, le tarif > 7 jours et inclut sourceUrl', () => {
     expect(bva.privateParkingEstimate.sourceUrl).toMatch(/^https:\/\//)
-    expect(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 1)).toBe(30)
-    expect(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 3)).toBe(30)
-    expect(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 5)).toBe(41)
-    expect(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 7)).toBe(52)
-    expect(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 8)).toBe(58)
-    expect(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 14)).toBe(94)
+    expect(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 1)).toBe(55)
+    expect(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 3)).toBe(55)
+    expect(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 5)).toBe(62.5)
+    expect(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 7)).toBe(70)
+    expect(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 8)).toBe(75)
+    expect(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 14)).toBe(105)
   })
 })
 
@@ -106,17 +106,24 @@ describe('calculator.ts — fiabilité du classement, P4 exclu et hypothèse mod
       distanceKm: 85
     })
 
-    // Aérobus A04 = 53,40 €, Privé + thermique = 52 + 34,10 = 86,10 €, P3 + thermique = 145,10 €
+    // Aérobus A04 = 53,40 €, Privé + thermique = 70 + 34,10 = 104,10 €, P3 + thermique = 145,10 €
     expect(result.comparableWithShuttle).toBe(true)
     expect(result.carTripCost).toBe(34.1)
     expect(result.cheapest.id).toBe('aerobus')
     expect(result.cheapest.totalPrice).toBe(53.4)
     expect(result.secondBest?.id).toBe('private_parking')
-    expect(result.secondBest?.totalPrice).toBe(86.1)
-    expect(result.savingsVsSecondBest).toBe(32.7)
+    expect(result.secondBest?.totalPrice).toBe(104.1)
+    expect(result.savingsVsSecondBest).toBe(50.7)
     expect(result.p4Reference.isCheapest).toBe(false)
     expect(result.p4Reference.excludedFromRanking).toBe(true)
     expect(result.options.some((o) => (o.id as string) === 'official_p4')).toBe(false)
+  })
+
+  it('7 jours en thermal : Aérobus devant jusqu’à 3 adultes, voiture devant à partir de 5 (textes du site)', () => {
+    const winner = (adults: number) =>
+      compareAirportOptions(bva, { adults, children: 0, days: 7, carMode: 'thermal' }).cheapest.id
+    expect([1, 2, 3].map(winner)).toEqual(['aerobus', 'aerobus', 'aerobus'])
+    expect([5, 6].map(winner)).toEqual(['private_parking', 'private_parking'])
   })
 
   it('en mode parking_only, ne classe pas l’Aérobus face au stationnement seul et exclut toujours P4', () => {
@@ -127,7 +134,7 @@ describe('calculator.ts — fiabilité du classement, P4 exclu et hypothèse mod
       carMode: 'parking_only'
     })
 
-    // Stationnement seul : P3 (27,50 €) vs Privé (30 €), Aérobus hors classement, P4 (15 € réf.) exclu
+    // Stationnement seul : P3 (27,50 €) vs Privé (55 €), Aérobus hors classement, P4 (15 € réf.) exclu
     expect(result.comparableWithShuttle).toBe(false)
     expect(result.scopeSummary).toBe('Stationnement seul, trajet voiture exclu')
     expect(result.cheapest.id).toBe('official_p3')

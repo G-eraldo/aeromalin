@@ -124,6 +124,7 @@ Préparer en parallèle du Lot 0, publier après validation Search Console de Be
 - [x] Accueil, guide, parking et calculateur : contenus enrichis sous les blocs de conversion, design inchangé.
 - [x] Vraies balises `<img>` sur les cartes, header fixe, mention ParkMundo liée à son statut, test de saisie renforcé.
 - [x] Looking4Parking (Takeads, SubID `aeromalin_bva_parking`) en bouton parking principal et Booking (Takeads, `aeromalin_bva_hotel`) activés ; ParkMundo reste en second dans le comparatif.
+- [x] Estimation parking privé relevée le 18/12/2026 (médiane de 4 parkings avec navette) : 55 € / 3 j, 70 € / 7 j, +5 €/j. Textes alignés.
 - [ ] ParkMundo via Tradedoubler et Flibco via Awin : demander l'accès, puis activer les liens.
 - [ ] Référence Search Console (`sc-domain:aeromalin.fr`) : données encore en cours de traitement chez Google au 18/12/2026, à relever d’ici un à deux jours. Sitemap lu le 18/12 (12 pages). Sur 10 pages inspectées, 6 sont indexées ; `/outils`, `parking-p4`, `avis-jt-parking` et `avis-air-parking` sont encore inconnues de Google.
 - Contrôles : `npm run check` (43 tests), `npm run generate` (30 routes), 9 pages de 320 à 1 440 px sans débordement.

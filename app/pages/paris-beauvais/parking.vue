@@ -2,6 +2,7 @@
 import { EDITORIAL_YEAR } from '~/config/site'
 import {
   calculateOfficialParkingPrice,
+  calculatePrivateParkingEstimate,
   formatDateLongFr,
   formatDuration,
   formatEur
@@ -12,6 +13,7 @@ const verifiedLongFr = formatDateLongFr(bva.lastVerified)
 const p1p2 = bva.officialParkings.find((p) => p.id === 'p1-p2')
 const p3 = bva.officialParkings.find((p) => p.id === 'p3')
 const p4 = bva.officialParkings.find((p) => p.id === 'p4')
+const privateEstimate = (days) => formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, days))
 const aerobus = bva.shuttles.find((s) => s.id === 'aerobus-a04')
 
 useAeroSeo({
@@ -35,7 +37,7 @@ const faqItems = [
   {
     question: `Quel est le parking le moins cher à l’aéroport de Paris-Beauvais en ${EDITORIAL_YEAR} ?`,
     answer:
-      'Pour un séjour d’une semaine (7 jours), les parkings privés avec navette ressortent généralement autour de 52 € en estimation moyenne (hors pics saisonniers), contre 78,50 € en barème de référence pour le parking officiel P4 et 111 € pour le P3. Pour un très court séjour de 1 à 2 jours, le P4 officiel (15 € pour 1 jour, 28,50 € pour 2 jours selon barème de référence) est souvent plus avantageux.'
+      `Pour un séjour d’une semaine (7 jours), les parkings privés avec navette ressortent généralement autour de ${privateEstimate(7)} (estimation hors pics saisonniers), contre 78,50 € en barème de référence pour le parking officiel P4 et 111 € pour le P3. Pour un très court séjour de 1 à 2 jours, le P4 officiel (15 € pour 1 jour, 28,50 € pour 2 jours selon barème de référence) est souvent plus avantageux.`
   },
   {
     question: 'Le parking officiel P4 dispose-t-il d’une navette jusqu’aux terminaux ?',
@@ -45,7 +47,7 @@ const faqItems = [
   {
     question: 'Vaut-il mieux prendre sa voiture ou l’Aérobus depuis Paris ?',
     answer:
-      'Pour 1 voyageur seul sur 7 jours, l’Aérobus A/R en ligne coûte 26,70 € depuis La Villette et 29,90 € depuis Porte Maillot, soit nettement moins cher qu’un parking. À partir de 2 adultes (53,40 € d’Aérobus A/R depuis La Villette), le parking privé (~52 € estimés hors carburant/péage) devient compétitif, mais l’ajout du trajet voiture (carburant/électricité + 12 € de péage A/R) peut faire basculer le résultat en faveur du bus. Utilisez notre simulateur ci-dessus pour estimer votre cas.'
+      `Pour 1 voyageur seul sur 7 jours, l’Aérobus A/R en ligne coûte 26,70 € depuis La Villette et 29,90 € depuis Porte Maillot, soit nettement moins cher qu’un parking. Il reste généralement devant jusqu’à 3 adultes (80,10 € depuis La Villette), car le parking privé (~${privateEstimate(7)} estimés) s’ajoute au trajet en voiture (carburant ou électricité + 12 € de péage A/R). À 4 adultes, l’écart se joue à quelques euros. Utilisez notre simulateur ci-dessus pour estimer votre cas.`
   },
   {
     question: 'Peut-on garder ses clés dans tous les parkings autour de Beauvais ?',
@@ -86,7 +88,7 @@ const faqItems = [
               parking officiel P4
             </NuxtLink>
             ({{ formatEur(p4.day1) }} pour 1 j / {{ formatEur(p4.days2) }} pour 2 j au barème de
-            référence) passe devant l’estimation moyenne d’un parking privé (forfait 30 € jusqu’à 3 j),
+            référence) passe devant l’estimation d’un parking privé ({{ privateEstimate(3) }} jusqu’à 3 j),
             tout en évitant l’attente d’une navette. Pour un accès immédiat face aux terminaux, P1/P2
             coûtent {{ formatEur(p1p2.day1) }} (1 j) et {{ formatEur(p1p2.days2) }} (2 j).
           </p>
@@ -95,8 +97,8 @@ const faqItems = [
         <article class="rounded-2xl border border-border bg-background p-5">
           <h3 class="text-base font-bold text-primary">Semaine complète (7 à 14 jours)</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">
-            Dès 4 à 7 jours, l’écart se creuse entre les parkings privés avec navette (~52 € estimés
-            pour 7 j, ~94 € pour 14 j), le P4 officiel ({{ formatEur(calculateOfficialParkingPrice(p4, 7)) }}
+            À partir d’une semaine, comparez les parkings privés avec navette (~{{ privateEstimate(7) }}
+            estimés pour 7 j, ~{{ privateEstimate(14) }} pour 14 j), le P4 officiel ({{ formatEur(calculateOfficialParkingPrice(p4, 7)) }}
             pour 7 j, {{ formatEur(calculateOfficialParkingPrice(p4, 14)) }} pour 14 j au barème de
             référence) et le P3 ({{ formatEur(calculateOfficialParkingPrice(p3, 7)) }} pour 7 j).
           </p>

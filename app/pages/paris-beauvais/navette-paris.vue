@@ -1,6 +1,6 @@
 <script setup>
 import { EDITORIAL_YEAR } from '~/config/site'
-import { calculateAerobusReturnPrice, formatDateFr, formatDuration, formatEur } from '~/utils/calculator'
+import { calculateAerobusReturnPrice, calculatePrivateParkingEstimate, formatDateFr, formatDuration, formatEur } from '~/utils/calculator'
 
 const bva = useBeauvaisData()
 const verifiedFr = formatDateFr(bva.lastVerified)
@@ -34,7 +34,7 @@ const faqItems = [
   {
     question: 'À partir de combien de personnes la voiture devient-elle moins chère que la navette ?',
     answer:
-      'Pour 1 adulte (dès 26,70 € A/R), l’Aérobus reste généralement moins cher que le stationnement. À 2 adultes (dès 53,40 € A/R), le parking privé (~52 € estimés pour 7 jours) peut passer devant en stationnement seul, mais le carburant et les 12 € de péage A/R font souvent repasser l’Aérobus devant. À 3 adultes, l’écart se joue à quelques euros selon la ligne choisie. À partir de 4 voyageurs, la voiture + parking devient fréquemment la solution la plus économique.'
+      `Pour une semaine, l’Aérobus reste généralement moins cher jusqu’à 3 adultes (dès 80,10 € A/R à trois), face à un parking privé (~${formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 7))} estimés pour 7 jours) auquel s’ajoutent le carburant et les 12 € de péage A/R. À 4 adultes, l’écart se joue à quelques euros selon la ligne choisie. À partir de 5 voyageurs, ou à 4 pour un séjour court, la voiture + parking devient fréquemment la solution la plus économique.`
   },
   {
     question: 'Peut-on rejoindre l’aéroport de Beauvais en TER depuis Paris-Nord ?',
@@ -192,7 +192,7 @@ function groupFare(line) {
         </div>
 
         <div class="rounded-2xl border border-border bg-surface p-5">
-          <h2 class="text-base font-bold text-foreground">Vous partez à 2, 3 ou 4 voyageurs ?</h2>
+          <h2 class="text-base font-bold text-foreground">Vous partez à plusieurs ?</h2>
           <p class="mt-2 text-sm leading-relaxed text-muted">
             Multipliez le prix des billets A/R par le nombre de passagers et comparez immédiatement avec
             un parking privé ou officiel P4 dans notre simulateur.

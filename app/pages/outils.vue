@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { EDITORIAL_YEAR } from '~/config/site'
-import { compareAirportOptions, formatDateFr, formatEur } from '~/utils/calculator'
+import { calculatePrivateParkingEstimate, compareAirportOptions, formatDateFr, formatEur } from '~/utils/calculator'
 
 const bva = useBeauvaisData()
 const example = compareAirportOptions(bva, { adults: 4, children: 0, days: 7, carMode: 'thermal' })
@@ -108,8 +108,9 @@ const breadcrumbs = [
           <h3 class="font-bold text-foreground">Parkings privés &amp; trajet voiture</h3>
           <ul class="mt-2 list-disc space-y-1.5 pl-5 text-xs leading-relaxed">
             <li>
-              <strong>Parking privé avec navette (estimation)</strong> : base 30 € jusqu’à 3 jours,
-              52 € pour 7 jours, puis +6 €/jour supplémentaire (hors pics saisonniers).
+              <strong>Parking privé avec navette (estimation)</strong> : base {{ formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 3)) }} jusqu’à 3 jours,
+              {{ formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 7)) }} pour 7 jours, puis +{{ formatEur(bva.privateParkingEstimate.extraDayPrice) }}/jour supplémentaire (hors pics saisonniers).
+              Médiane arrondie de 4 parkings, relevée le {{ formatDateFr(bva.privateParkingEstimate.verifiedAt) }} sur Looking4Parking et ParkMundo.
             </li>
             <li>
               <strong>Trajet thermique</strong> : 0,13 €/km aller-retour + 12 € de péage A/R
