@@ -36,18 +36,18 @@ useAeroSeo({
   <div>
     <AccessHero :width="1440" :height="810" alt="Voyageurs face aux avions dans le terminal" image="hero-depart.webp">
       Comment rejoindre <br><span class="text-primary">Paris-Beauvais ?</span>
-      <template #description>Estimez le coût du trajet depuis Paris pour tout votre groupe, en voiture ou en navette.</template>
+      <template #description>Trouvez le parking le moins cher pour votre séjour, ou comparez la voiture et la navette depuis Paris.</template>
     </AccessHero>
     <div class="am-wrap">
       <QuickBudget />
       <div class="mt-5 grid grid-cols-2 items-center gap-2 text-sm text-primary sm:mx-5 sm:grid-cols-[1fr_1fr_auto]" aria-live="polite">
-        <p v-for="option in [result.car, result.bus]" :key="option.id">
+        <p v-for="option in result.pair" :key="option.id">
           {{ option.label }} <b class="block text-lg text-foreground lg:ml-2 lg:inline">{{ option.total }}</b>
         </p>
         <NuxtLink class="am-link col-span-2 sm:col-span-1" to="/paris-beauvais">Voir le comparatif →</NuxtLink>
         <p class="col-span-full text-xs text-muted">
-          {{ result.group }} · {{ result.scope }} · {{ result.car.estimate ? 'Parking privé estimé.' : result.car.privateLot ? 'Devis personnalisé.' : 'Tarif officiel des P3 et P4.' }}
-          {{ result.shuttleScopeNote }}
+          {{ result.comparableWithShuttle ? result.group : result.duration }} · {{ result.scope }} · {{ result.pair.some(option => option.estimate) ? 'Parking privé estimé.' : result.pair.some(option => option.privateLot) ? 'Devis personnalisé.' : 'Tarif officiel des P3 et P4.' }}
+          {{ result.comparableWithShuttle ? result.shuttleScopeNote : 'Prix de base en ligne pour les P3 et P4.' }}
         </p>
       </div>
       <NuxtLink class="am-card group mt-6 grid sm:grid-cols-[42%_1fr]" to="/paris-beauvais">

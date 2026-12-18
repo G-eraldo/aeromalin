@@ -37,7 +37,9 @@ test('Le hub compare le meilleur parking chiffré au bus, sauf en stationnement 
   const short = simulate({ days: 1, adults: 4 })
   assert.equal(short.car.id, 'official_p3')
   assert.match(short.verdict, /Voiture \+ parking P3 ou P4/)
-  assert.match(simulate({ carMode: 'parking_only' }).verdict, /hors classement/)
+  const parking = simulate({ carMode: 'parking_only' })
+  assert.deepEqual(parking.pair.map(option => option.id), ['private_parking', 'official_p3'])
+  assert.ok(!parking.choices.some(option => option.bus))
 })
 
 test('Le budget du groupe compare toujours la meilleure voiture à l’Aérobus', () => {
@@ -45,7 +47,7 @@ test('Le budget du groupe compare toujours la meilleure voiture à l’Aérobus'
   assert.equal(six.choices[1].id, 'official_p3')
   assert.match(six.verdict, /56,10 € de moins que l’Aérobus/)
   const parking = simulate({ adults: 5, carMode: 'parking_only' })
-  assert.equal(parking.verdict, 'Parking privé · 35 € de moins que le parking P3 ou P4 · Aérobus hors classement')
+  assert.equal(parking.verdict, 'Parking privé · 35 € de moins que le parking P3 ou P4')
 })
 
 test('Le conseil compare le stationnement seul et tient compte du devis', () => {
@@ -54,4 +56,12 @@ test('Le conseil compare le stationnement seul et tient compte du devis', () => 
   assert.match(simulate({ days: 8 }).parkingTip, /privé revient à 70/)
   assert.match(simulate({ days: 14, carMode: 'parking_only' }).parkingTip, /privé revient à 100/)
   assert.match(simulate({ customPrivatePrice: 120 }).parkingTip, /votre devis.*P3 ou P4 coûte 15/)
+})
+
+test('Le conseil donne le seuil où la voiture passe devant l’Aérobus', () => {
+  assert.equal(simulate().tip, 'Pour 7 jours, la voiture revient moins cher à partir de 4 adultes.')
+  assert.match(simulate({ days: 1 }).tip, /partir de 3 adultes/)
+  assert.equal(simulate({ days: 21 }).tip, '')
+  assert.match(simulate({ children: 1 }).tip, /adultes avec 1 enfant/)
+  assert.match(simulate({ carMode: 'parking_only' }).tip, /horaires de la navette/)
 })

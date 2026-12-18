@@ -3,8 +3,8 @@ import { commitField } from '~/utils/beauvaisBudget'
 import { calculatePrivateParkingEstimate, formatEur } from '~/utils/calculator'
 
 const props = defineProps({ airport: { type: Object, required: true }, placement: { type: String, required: true } })
-const { trip, days, result, reset, open } = useBeauvaisBudget()
-const modes = [['thermal', 'Thermique'], ['electric', 'Électrique'], ['parking_only', 'Parking seul']]
+const { trip, carMode, days, result, reset, open } = useBeauvaisBudget()
+const modes = [['thermal', 'Thermique'], ['electric', 'Électrique']]
 const cost = props.airport.carCost
 const returnTickets = useState('beauvais-return-tickets', () => false)
 function selectResult(option) {
@@ -12,7 +12,7 @@ function selectResult(option) {
   open.value = false
 }
 const estimate = computed(() => calculatePrivateParkingEstimate(props.airport.privateParkingEstimate, days.value))
-const pricePerKm = computed(() => trip.value.carMode === 'electric' ? cost.electricCostPerKm : cost.thermalCostPerKm)
+const pricePerKm = computed(() => carMode.value === 'electric' ? cost.electricCostPerKm : cost.thermalCostPerKm)
 
 function normalize(event, field) {
   commitField(trip.value, field, event.target, cost.defaultDistanceKm)
@@ -22,26 +22,27 @@ function normalize(event, field) {
 <template>
   <div :id="placement === 'budget_dialog' ? undefined : 'calculateur'" class="am-card grid scroll-mt-24 lg:grid-cols-[1fr_1.06fr]">
     <div class="min-w-0 p-4 sm:p-6">
+      <BudgetMode class="mb-4" />
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold">Votre séjour</h3>
         <button class="am-link text-sm" @click="reset">Réinitialiser</button>
       </div>
       <div class="mt-3 grid grid-cols-2 gap-3 text-xs font-semibold text-muted sm:grid-cols-3">
-        <label>Adultes
+        <label v-if="result.comparableWithShuttle">Adultes
           <select v-model.number="trip.adults" class="am-input mt-2">
             <option v-for="n in 6" :key="n" :value="n">{{ n }}</option>
           </select>
         </label>
-        <label>Enfants (4–11 ans)
+        <label v-if="result.comparableWithShuttle">Enfants (4–11 ans)
           <select v-model.number="trip.children" class="am-input mt-2">
             <option v-for="n in 5" :key="n" :value="n-1">{{ n-1 }}</option>
           </select>
         </label>
         <label class="col-span-2 sm:col-span-1">Durée<TripDays class="mt-2" /></label>
       </div>
-      <h3 class="mt-5 text-lg font-bold">Frais de route</h3>
-      <div class="am-tabs mt-2 w-full text-xs sm:text-sm">
-        <button v-for="[mode,label] in modes" :key="mode" class="!px-1" :aria-pressed="trip.carMode === mode" @click="trip.carMode = mode">{{ label }}</button>
+      <h3 v-if="result.comparableWithShuttle" class="mt-5 text-lg font-bold">Frais de route</h3>
+      <div v-if="result.comparableWithShuttle" class="am-tabs mt-2 w-full text-xs sm:text-sm">
+        <button v-for="[mode,label] in modes" :key="mode" class="!px-1" :aria-pressed="carMode === mode" @click="carMode = mode">{{ label }}</button>
       </div>
       <div v-if="result.comparableWithShuttle" class="mt-4 grid grid-cols-2 items-end gap-3 text-xs text-muted">
         <label class="font-semibold">Distance aller (km)
@@ -59,15 +60,13 @@ function normalize(event, field) {
       <p class="mt-2 text-xs text-muted">Estimation de {{ formatEur(estimate) }} avec navette. Changer la durée efface le devis.</p>
     </div>
     <div class="min-w-0 bg-primary-50 p-4 sm:p-6">
-      <h3 class="text-lg font-bold">Budget du groupe</h3>
-      <p class="text-sm text-muted">{{ result.group }} · {{ days }} jour{{ days > 1 ? 's' : '' }}</p>
-      <p aria-live="polite" class="mt-3 rounded-xl p-3 font-bold" :class="result.comparableWithShuttle ? 'bg-savings-100 text-savings-dark' : 'bg-white text-primary'">
-        {{ result.verdict }}
-      </p>
-      <p class="mt-2 text-sm leading-relaxed" aria-live="polite">{{ result.parkingTip }}</p>
+      <h3 class="text-lg font-bold">{{ result.comparableWithShuttle ? 'Budget du groupe' : 'Prix du parking' }}</h3>
+      <p class="text-sm text-muted">{{ result.comparableWithShuttle ? result.group + ' · ' : '' }}{{ result.duration }}</p>
+      <p aria-live="polite" class="mt-3 rounded-xl bg-white p-3 font-bold text-primary">{{ result.verdict }}</p>
+      <p class="mt-2 text-sm leading-relaxed" aria-live="polite">{{ result.tip }}{{ result.comparableWithShuttle ? ' ' + result.parkingTip : '' }}</p>
       <div v-for="option in result.choices" :key="option.id" class="flex flex-wrap items-center justify-between gap-2 border-b py-3">
         <div>
-          <b class="text-sm text-primary">{{ option.label }}{{ option.excludedFromRanking ? ' · repère' : '' }}</b>
+          <b class="text-sm text-primary">{{ option.label }}</b>
           <p class="text-xs text-muted">{{ option.detail }}</p>
         </div>
         <NuxtLink v-if="placement === 'budget_dialog'" class="am-link whitespace-nowrap" :to="option.bus ? '/paris-beauvais/navette-paris' : '/paris-beauvais/parking'" @click="selectResult(option)">{{ option.total }} →</NuxtLink>
@@ -76,7 +75,7 @@ function normalize(event, field) {
           <AffiliateCTA :affiliate-key="option.affiliateKey" :label="option.bus ? 'Aérobus' : option.privateLot ? 'Prix sur Looking4Parking' : 'Site officiel'" :placement="placement + '_' + option.id" variant="outline" size="sm" />
         </div>
       </div>
-      <p class="my-3 text-xs text-muted">{{ result.shuttleScopeNote }} Une voiture pour le groupe. Écarts estimés avant arrondi.</p>
+      <p class="my-3 text-xs text-muted">{{ result.comparableWithShuttle ? result.shuttleScopeNote + ' Une voiture pour le groupe.' : 'Prix par voiture, hors trajet.' }} Écarts estimés avant arrondi.</p>
       <p v-if="placement !== 'budget_dialog'" class="mb-3 text-xs text-muted">Certains liens sont affiliés, sans surcoût pour vous. <NuxtLink class="am-link" to="/a-propos">En savoir plus →</NuxtLink></p>
       <div class="rounded-xl bg-white p-3 text-sm">
         <strong>P3 et P4 · Prix selon vos dates</strong>

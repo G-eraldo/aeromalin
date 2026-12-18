@@ -2,10 +2,13 @@
 import { EDITORIAL_YEAR } from '~/config/site'
 import { calculateOfficialParkingPrice, calculatePrivateParkingEstimate, formatDuration, formatEur } from '~/utils/calculator'
 
-const { result, airport, days, open } = useBeauvaisBudget()
+const { result, airport, open } = useBeauvaisBudget()
 const transfer = airport.privateTransfers.find(item => item.id === 'welcome_pickups_bva')
 const [a01, a04, flibco] = ['aerobus-a01', 'aerobus-a04', 'flibco-paris'].map(id => airport.shuttles.find(line => line.id === id))
 const weekPrice = id => formatEur(calculateOfficialParkingPrice(airport.officialParkings.find(lot => lot.id === id), 7))
+const photo = option => option.bus ? { file: 'card-navette', height: 472, alt: 'Autocar express devant le terminal de l’aéroport' }
+  : option.privateLot ? { file: 'card-parking', height: 560, alt: 'Parking de plein air face au terminal de l’aéroport' }
+    : { file: 'card-p4-acces', height: 472, alt: 'Accès à pied entre le parking et le terminal' }
 const breadcrumbs = [{ label: 'Accueil', to: '/' }, { label: 'Paris-Beauvais (BVA)', to: '/paris-beauvais' }]
 const guides = [
   ['hotels', 'Hôtels près de Beauvais-Tillé', 'Comparer la nuit, le parking et le transfert au terminal.'],
@@ -33,20 +36,20 @@ useAeroSeo({
       <QuickBudget />
       <div class="mt-8 mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="am-title">Budget pour {{ result.group }}</h2>
-          <p class="mt-1 text-sm text-muted">{{ days }} jour{{ days > 1 ? 's' : '' }} · {{ result.scope }}</p>
+          <h2 class="am-title">{{ result.comparableWithShuttle ? 'Budget pour ' + result.group : 'Parking pour ' + result.duration }}</h2>
+          <p class="mt-1 text-sm text-muted">{{ result.comparableWithShuttle ? result.duration + ' · ' : '' }}{{ result.scope }}</p>
         </div>
         <p class="text-xs text-muted">Tarifs de référence du {{ result.lastVerifiedFr }}</p>
       </div>
       <div class="grid gap-5 md:grid-cols-2">
-        <article v-for="option in [result.car, result.bus]" :key="option.id" class="am-card flex flex-col" :class="{ 'border-savings': result.comparableWithShuttle && option.isCheapest }">
+        <article v-for="option in result.pair" :key="option.id" class="am-card flex flex-col" :class="{ 'border-savings': option.isCheapest }">
           <div
-            class="am-photo grow p-5 sm:p-6" :class="{ best: result.comparableWithShuttle && option.isCheapest }">
-            <img :src="option.bus ? '/images/card-navette.webp' : '/images/card-parking.webp'" :alt="option.bus ? 'Autocar express devant le terminal de l’aéroport' : 'Parking de plein air face au terminal de l’aéroport'" width="840" :height="option.bus ? 472 : 560" loading="lazy">
+            class="am-photo grow p-5 sm:p-6" :class="{ best: option.isCheapest }">
+            <img :src="'/images/' + photo(option).file + '.webp'" :alt="photo(option).alt" width="840" :height="photo(option).height" loading="lazy">
             <h3 class="text-lg font-bold text-primary">{{ option.label }}</h3>
             <strong class="my-1 block text-3xl tracking-tight">{{ option.total }}</strong>
             <p class="max-w-[72%] text-sm text-muted">{{ option.detail }}</p>
-            <p class="mt-1 text-sm font-semibold text-primary">{{ option.each }} par personne</p>
+            <p v-if="result.comparableWithShuttle" class="mt-1 text-sm font-semibold text-primary">{{ option.each }} par personne</p>
           </div>
           <div class="p-4 sm:p-5">
             <div v-if="option.bus" class="flex flex-wrap gap-2">
@@ -54,16 +57,19 @@ useAeroSeo({
               <AffiliateCTA affiliate-key="flibco-bva" placement="hub_flibco" variant="outline" :label="'Flibco, dès ' + formatEur(flibco.adultOneWayMin) + ' l’aller'" class="grow" />
             </div>
             <AffiliateCTA v-else :affiliate-key="option.affiliateKey" placement="hub_parking" variant="outline" full-width :label="option.privateLot ? undefined : 'Voir les parkings P3 et P4'" />
-            <NuxtLink class="am-link mt-4 block text-sm" :to="option.bus ? '/paris-beauvais/navette-paris' : '/paris-beauvais/parking'">
-              {{ option.bus ? 'Comparer les navettes et les arrêts' : 'Comparer les parkings privés et officiels' }} →
+            <NuxtLink class="am-link mt-4 block text-sm" :to="'/paris-beauvais/' + (option.bus ? 'navette-paris' : option.privateLot ? 'parking' : 'parking-p4')">
+              {{ option.bus ? 'Comparer les navettes et les arrêts' : option.privateLot ? 'Comparer les parkings privés et officiels' : 'Accès et tarifs du P4' }} →
             </NuxtLink>
           </div>
         </article>
       </div>
-      <div class="am-strip" :class="{ 'bg-savings-50': result.comparableWithShuttle }">
+      <div class="am-strip">
         <div>
-          <p class="font-bold" :class="result.comparableWithShuttle ? 'text-savings-dark' : 'text-primary'" aria-live="polite">{{ result.verdict }}</p>
-          <p class="mt-1 text-xs text-muted">Une voiture pour le groupe. <span v-if="result.comparableWithShuttle">Écart estimé avant arrondi.</span> {{ result.shuttleScopeNote }}</p>
+          <div aria-live="polite">
+            <p class="font-bold text-primary">{{ result.verdict }}</p>
+            <p v-if="result.tip" class="mt-1">{{ result.tip }}</p>
+          </div>
+          <p class="mt-1 text-xs text-muted">{{ result.comparableWithShuttle ? 'Une voiture pour le groupe. Écart estimé avant arrondi. ' + result.shuttleScopeNote : 'Prix par voiture, hors trajet.' }}</p>
         </div>
         <button class="am-link" @click="open = true">Détail du calcul →</button>
       </div>

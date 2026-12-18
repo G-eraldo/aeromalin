@@ -64,7 +64,7 @@ const breadcrumbs = [
         </li>
         <li>
           <strong class="text-foreground">Le verdict</strong> affiche l’écart entre la voiture avec le
-          parking le moins cher et l’Aérobus. En mode « Parking seul », il compare uniquement les
+          parking le moins cher et l’Aérobus. Avec « Je cherche un parking », il compare uniquement les
           parkings entre eux.
         </li>
       </ol>
