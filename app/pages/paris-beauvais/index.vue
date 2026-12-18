@@ -1,18 +1,20 @@
 <script setup>
-import { formatEur } from '~/utils/calculator'
+import { EDITORIAL_YEAR } from '~/config/site'
+import { calculateOfficialParkingPrice, calculatePrivateParkingEstimate, formatDuration, formatEur } from '~/utils/calculator'
 
 const { result, airport, days, open } = useBeauvaisBudget()
 const transfer = airport.privateTransfers.find(item => item.id === 'welcome_pickups_bva')
-const flibco = airport.shuttles.find(line => line.id === 'flibco-paris')
+const [a01, a04, flibco] = ['aerobus-a01', 'aerobus-a04', 'flibco-paris'].map(id => airport.shuttles.find(line => line.id === id))
+const weekPrice = id => formatEur(calculateOfficialParkingPrice(airport.officialParkings.find(lot => lot.id === id), 7))
 const breadcrumbs = [{ label: 'Accueil', to: '/' }, { label: 'Paris-Beauvais (BVA)', to: '/paris-beauvais' }]
 const guides = [
-  ['parking-p4', 'Parking P4 · Accès à pied et tarifs'],
-  ['parking-sans-cles', 'Où stationner en gardant ses clés ?'],
-  ['avis-jt-parking', 'JT Parking Beauvais'],
-  ['avis-air-parking', 'Air Parking BVA']
+  ['parking-p4', 'Parking P4 · Accès à pied et tarifs', 'Barème de référence, 10 min de marche sans navette et réservation en ligne obligatoire.'],
+  ['parking-sans-cles', 'Où stationner en gardant ses clés ?', 'Parkings officiels, options privées et précautions chez un particulier.'],
+  ['avis-jt-parking', 'JT Parking Beauvais', 'Fonctionnement, points à vérifier avant de réserver et alternatives chiffrées.'],
+  ['avis-air-parking', 'Air Parking BVA', 'Critères factuels et comparaison avec le P4, le P3 et l’Aérobus.']
 ]
 useAeroSeo({
-  title: 'Aéroport Paris-Beauvais (BVA) – Parkings, navettes et transferts',
+  title: `Accès Aéroport Paris-Beauvais (${EDITORIAL_YEAR}) : Guide & Transports`,
   description: 'Préparez votre départ de Beauvais-Tillé. Comparez les parkings privés et officiels, les navettes depuis Paris et les transferts pour les vols matinaux.',
   path: '/paris-beauvais',
   schemaType: 'webpage',
@@ -23,8 +25,8 @@ useAeroSeo({
 <template>
   <div>
     <AccessHero :width="560" :height="164" alt="Paris et la tour Eiffel vus depuis la Seine" image="paris.svg" :breadcrumbs="breadcrumbs">
-      Aéroport Paris-Beauvais <br><span class="text-primary">Parking ou navette ?</span>
-      <template #description>À environ {{ airport.shuttles[0].durationMin }} min de Paris en navette, hors bouchons.</template>
+      Accès à l’aéroport <br><span class="text-primary">Paris-Beauvais (BVA)</span>
+      <template #description>Navettes, parkings et transferts : à partir d’environ {{ formatDuration(a01.durationMin) }} de Paris, hors bouchons.</template>
     </AccessHero>
     <div class="am-wrap">
       <QuickBudget />
@@ -38,8 +40,8 @@ useAeroSeo({
       <div class="grid gap-5 md:grid-cols-2">
         <article v-for="option in [result.car, result.bus]" :key="option.id" class="am-card flex flex-col" :class="{ 'border-savings': result.comparableWithShuttle && option.isCheapest }">
           <div
-            class="am-photo grow p-5 sm:p-6" :class="{ best: result.comparableWithShuttle && option.isCheapest }"
-            :style="{ '--photo': option.bus ? 'url(/images/card-navette.webp)' : 'url(/images/card-parking.webp)' }">
+            class="am-photo grow p-5 sm:p-6" :class="{ best: result.comparableWithShuttle && option.isCheapest }">
+            <img :src="option.bus ? '/images/card-navette.webp' : '/images/card-parking.webp'" :alt="option.bus ? 'Autocar express devant le terminal de l’aéroport' : 'Parking de plein air face au terminal de l’aéroport'" width="840" :height="option.bus ? 472 : 560" loading="lazy">
             <h3 class="text-lg font-bold text-primary">{{ option.label }}</h3>
             <strong class="my-1 block text-3xl tracking-tight">{{ option.total }}</strong>
             <p class="max-w-[72%] text-sm text-muted">{{ option.detail }}</p>
@@ -68,7 +70,7 @@ useAeroSeo({
       <div class="am-strip">
         <div>
           <b>Besoin d’un transfert porte-à-porte ?</b>
-          <p class="mt-1 text-muted">Aéroport de Beauvais → Paris · Exemple pour {{ transfer.example.passengers }} passagers, en journée.</p>
+          <p class="mt-1 text-muted">Aéroport de Beauvais → Paris · Exemple à {{ formatEur(transfer.example.price) }} pour {{ transfer.example.passengers }} passagers, en journée.</p>
           <NuxtLink class="am-link" to="/paris-beauvais/navette-paris#transfert-prive">Comparer les transferts →</NuxtLink>
         </div>
         <div>
@@ -76,14 +78,35 @@ useAeroSeo({
           <p class="mt-1 text-xs text-muted">Lien affilié, sans surcoût pour vous.</p>
         </div>
       </div>
+      <section class="mt-9">
+        <h2 class="am-title">Comment se rendre à l’aéroport de Beauvais ?</h2>
+        <div class="mt-4 grid gap-5 text-sm leading-relaxed text-muted md:grid-cols-3">
+          <div>
+            <h3 class="mb-1 text-base font-bold text-primary">En navette depuis Paris</h3>
+            <p>L’Aérobus part de Porte Maillot (A01, {{ formatEur(a01.adultReturn) }} A/R) et de La Villette (A04, {{ formatEur(a04.adultReturn) }} A/R). Flibco dessert Saint-Denis Université dès {{ formatEur(flibco.adultOneWayMin) }} l’aller. <NuxtLink class="am-link" to="/paris-beauvais/navette-paris">Prix et durée des navettes →</NuxtLink></p>
+          </div>
+          <div>
+            <h3 class="mb-1 text-base font-bold text-primary">En voiture</h3>
+            <p>Pour 7 jours, comptez environ {{ formatEur(calculatePrivateParkingEstimate(airport.privateParkingEstimate, 7)) }} en parking privé avec navette et {{ weekPrice('p3') }} au P3, au pied du terminal 2. Le barème du P4 est de {{ weekPrice('p4') }}, mais son tarif en ligne varie. <NuxtLink class="am-link" to="/paris-beauvais/parking">Comparer les parkings →</NuxtLink></p>
+          </div>
+          <div>
+            <h3 class="mb-1 text-base font-bold text-primary">En TER, taxi ou VTC</h3>
+            <p>Le TER relie Paris-Nord à la gare de Beauvais ; il faut ensuite un bus local ou un taxi jusqu’au terminal. Un VTC évite les correspondances, surtout la nuit ou avec des bagages. <NuxtLink class="am-link" to="/paris-beauvais/navette-paris#transfert-prive">Voir les transferts privés →</NuxtLink></p>
+          </div>
+        </div>
+      </section>
       <h2 class="am-title mt-9 mb-4">Préparer son départ</h2>
       <div class="grid gap-5 md:grid-cols-2">
-        <NuxtLink to="/paris-beauvais/vol-matinal" class="flex min-h-44 flex-col justify-center rounded-2xl bg-cover bg-center p-6 text-white hover:underline" style="background-image:linear-gradient(90deg,#061c30ef,transparent),url(/images/card-vol-matinal.webp)">
+        <NuxtLink to="/paris-beauvais/vol-matinal" class="relative isolate flex min-h-44 flex-col justify-center overflow-hidden rounded-2xl bg-slate-900 p-6 text-white hover:underline">
+          <img src="/images/card-vol-matinal.webp" alt="Avion sur le tarmac au lever du jour" width="840" height="472" loading="lazy" class="absolute inset-0 -z-10 size-full object-cover">
+          <span class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#061c30ef,transparent)]" aria-hidden="true" />
           <strong class="text-xl">Arriver à Beauvais à 4 h</strong>
           <span>Préparer mon départ matinal →</span>
         </NuxtLink>
         <div class="divide-y">
-          <NuxtLink v-for="[slug,label] in guides" :key="slug" :to="'/paris-beauvais/' + slug" class="am-link flex justify-between py-3 text-sm">{{ label }} <span>→</span></NuxtLink>
+          <NuxtLink v-for="[slug, label, text] in guides" :key="slug" :to="'/paris-beauvais/' + slug" class="group flex items-center justify-between gap-3 py-3 text-sm">
+            <span><b class="am-link group-hover:underline">{{ label }}</b><span class="block text-xs text-muted">{{ text }}</span></span> <span class="text-primary" aria-hidden="true">→</span>
+          </NuxtLink>
         </div>
       </div>
     </div>

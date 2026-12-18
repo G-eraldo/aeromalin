@@ -23,7 +23,7 @@ const grid = [
 <template>
   <section>
     <div class="my-5 flex flex-wrap items-center justify-between gap-3">
-      <h2 class="am-title">Tarifs par voiture, hors trajet</h2>
+      <h2 class="am-title">Prix des parkings à l’aéroport de Beauvais</h2>
       <TripDays class="sm:max-w-44" />
     </div>
     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -31,7 +31,7 @@ const grid = [
         <button :aria-pressed="!walking" @click="walking = false">Tous les parkings</button>
         <button :aria-pressed="walking" @click="walking = true">À pied uniquement</button>
       </div>
-      <p class="text-sm text-muted">Tarifs de référence du {{ result.lastVerifiedFr }}</p>
+      <p class="text-sm text-muted">Par voiture, hors trajet · Tarifs de référence du {{ result.lastVerifiedFr }}</p>
     </div>
     <div class="am-card">
       <table class="am-table" aria-label="Comparatif des parkings">
@@ -54,7 +54,7 @@ const grid = [
     </div>
     <p class="my-3 text-sm text-muted">Le P4 se réserve uniquement en ligne. Son barème de dépassement sert ici de repère. Confirmez le prix à vos dates.</p>
     <AffiliateDisclosure />
-    <h3 class="mt-7 mb-3 text-lg font-bold">Prix pour 1, 3, 7 et 14 jours</h3>
+    <h3 class="mt-7 mb-3 text-lg font-bold">Tarif des parkings de Beauvais pour 1, 3, 7 et 14 jours</h3>
     <div class="am-card overflow-x-auto">
       <table class="w-full text-right text-xs sm:text-sm">
         <caption class="sr-only">Tarifs de référence par voiture hors trajet et hors devis personnalisé</caption>

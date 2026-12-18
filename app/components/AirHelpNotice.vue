@@ -15,7 +15,7 @@ defineProps<Props>()
     aria-labelledby="airhelp-notice-title"
     class="mt-6 rounded-2xl border border-border bg-surface p-5"
   >
-    <h2 id="airhelp-notice-title" class="text-base font-bold text-foreground">
+    <h2 id="airhelp-notice-title" class="scroll-mt-24 text-base font-bold text-foreground">
       Vol retardé ou annulé ?
     </h2>
     <p class="mt-2 max-w-3xl text-sm leading-relaxed text-muted">

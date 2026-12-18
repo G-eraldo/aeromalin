@@ -14,7 +14,7 @@
       "childReturn": 19.9,
       "durationMin": 75,
       "isLivePrice": false,
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-18",
       "sourceUrl": "https://www.aerobus.fr/tarifs",
       "affiliateKey": "aerobus_official"
     },
@@ -23,14 +23,14 @@
       "name": "Aérobus A04 (Paris La Villette)",
       "priceType": "published_online_fare",
       "adultOneWay": 15.9,
-      "adultReturn": 29.9,
+      "adultReturn": 26.7,
       "childOneWay": 9.9,
-      "childReturn": 19.9,
-      "durationMin": 75,
+      "childReturn": 16.6,
+      "durationMin": 90,
       "notes": "Réservation 100% en ligne. 4 premiers sièges dès 9,90 € l'aller simple.",
       "isLivePrice": false,
-      "verifiedAt": "2026-12-17",
-      "sourceUrl": "https://www.aerobus.fr/aeroport-paris-beauvais-paris-la-villette",
+      "verifiedAt": "2026-12-18",
+      "sourceUrl": "https://www.aerobus.fr/tarifs",
       "affiliateKey": "aerobus_official"
     },
     {

@@ -1,8 +1,27 @@
 <script setup>
+import { AFFILIATES } from '#shared/data/affiliates'
+import { calculateOfficialParkingPrice, calculatePrivateParkingEstimate, formatDuration, formatEur } from '~/utils/calculator'
+
 const { airport, result } = useBeauvaisBudget()
+const lot = id => airport.officialParkings.find(item => item.id === id)
+const line = id => airport.shuttles.find(item => item.id === id)
+const [a01, a04, flibco] = ['aerobus-a01', 'aerobus-a04', 'flibco-paris'].map(line)
+const parkingPrices = [
+  ['Parking privé avec navette', '≈ ' + formatEur(calculatePrivateParkingEstimate(airport.privateParkingEstimate, 7))],
+  ['P4, barème de référence', formatEur(calculateOfficialParkingPrice(lot('p4'), 7))],
+  ['P3, tarif officiel', formatEur(calculateOfficialParkingPrice(lot('p3'), 7))]
+]
+const shuttlePrices = [
+  ['Aérobus A04, La Villette', formatEur(a04.adultReturn) + ' A/R'],
+  ['Aérobus A01, Porte Maillot', formatEur(a01.adultReturn) + ' A/R'],
+  ['Flibco, Saint-Denis Université', 'dès ' + formatEur(flibco.adultOneWayMin) + ' l’aller']
+]
+const parkmundoNote = AFFILIATES['parkmundo-bva'].status === 'active'
+  ? 'Lien partenaire · Une commission est possible sans surcoût pour vous.'
+  : 'Site de réservation externe · Aucune commission perçue à ce jour.'
 const guides = [
-  { path: 'parking', name: 'Parkings à Beauvais', text: 'Privés avec navette ou officiels à pied.', link: 'Comparer les parkings', image: 'card-parking' },
-  { path: 'navette-paris', name: 'Navettes depuis Paris', text: 'Aérobus ou Flibco selon votre arrêt.', link: 'Comparer les navettes', image: 'card-navette' }
+  { path: 'parking', name: 'Parkings à Beauvais', text: 'Privés avec navette ou officiels à pied.', link: 'Comparer les parkings', image: 'card-parking', height: 560, alt: 'Parking de plein air face au terminal de l’aéroport' },
+  { path: 'navette-paris', name: 'Navettes depuis Paris', text: 'Aérobus ou Flibco selon votre arrêt.', link: 'Comparer les navettes', image: 'card-navette', height: 472, alt: 'Autocar express devant le terminal de l’aéroport' }
 ]
 useAeroSeo({
   title: 'AeroMalin : parking ou navette pour Paris-Beauvais ?',
@@ -31,16 +50,17 @@ useAeroSeo({
         </p>
       </div>
       <NuxtLink class="am-card group mt-6 grid sm:grid-cols-[42%_1fr]" to="/paris-beauvais">
-        <div class="min-h-32 bg-cover bg-center" style="background-image:url(/images/paris.svg)" />
+        <img src="/images/paris.svg" alt="Illustration de Paris et de la tour Eiffel au bord de la Seine" width="560" height="164" loading="lazy" class="h-full min-h-32 w-full object-cover">
         <div class="p-5 sm:p-7">
-          <p class="text-sm font-semibold text-primary">À environ {{ airport.shuttles[0].durationMin }} min de Paris en navette</p>
+          <p class="text-sm font-semibold text-primary">À environ {{ formatDuration(a01.durationMin) }} de Paris en navette</p>
           <h2 class="am-title mt-2">Aéroport Paris-Beauvais</h2>
           <p class="mt-2 text-muted">Choisissez votre trajet et préparez votre arrivée au terminal, même pour un vol tôt le matin.</p>
           <span class="am-link mt-4 block group-hover:underline">Découvrir le guide de Beauvais →</span>
         </div>
       </NuxtLink>
       <div class="mt-5 grid gap-5 md:grid-cols-2">
-        <NuxtLink v-for="guide in guides" :key="guide.path" :to="'/paris-beauvais/' + guide.path" class="am-card am-photo group p-5 sm:p-6" :style="{ '--photo': 'url(/images/' + guide.image + '.webp)' }">
+        <NuxtLink v-for="guide in guides" :key="guide.path" :to="'/paris-beauvais/' + guide.path" class="am-card am-photo group p-5 sm:p-6">
+          <img :src="'/images/' + guide.image + '.webp'" :alt="guide.alt" width="840" :height="guide.height" loading="lazy">
           <h2 class="text-lg font-bold text-primary sm:text-xl">{{ guide.name }}</h2>
           <p class="my-2 max-w-[65%] text-sm text-muted">{{ guide.text }}</p>
           <span class="am-link text-sm group-hover:underline">{{ guide.link }} →</span>
@@ -49,7 +69,7 @@ useAeroSeo({
       <div class="am-strip">
         <div>
           <b>Vous partez en voiture ?</b>
-          <p class="text-xs text-muted">Lien partenaire · Une commission est possible sans surcoût pour vous.</p>
+          <p class="text-xs text-muted">{{ parkmundoNote }}</p>
         </div>
         <AffiliateCTA affiliate-key="parkmundo-bva" label="Comparer les parkings sur ParkMundo" placement="home_parking_partner" variant="outline" />
       </div>
@@ -57,6 +77,37 @@ useAeroSeo({
         <div><b>Votre vol décolle tôt ?</b><p class="text-muted">Les options pour arriver à Beauvais dès 4 h du matin.</p></div>
         <NuxtLink class="am-link" to="/paris-beauvais/vol-matinal">Lire le guide →</NuxtLink>
       </div>
+      <section class="mt-9">
+        <h2 class="am-title">Combien coûte l’accès à l’aéroport de Beauvais ?</h2>
+        <div class="mt-4 grid gap-5 text-sm leading-relaxed md:grid-cols-2">
+          <article class="am-card p-5 sm:p-6">
+            <h3 class="text-lg font-bold text-primary">Prix du parking pour 7 jours</h3>
+            <dl class="my-3 divide-y">
+              <div v-for="[name, price] in parkingPrices" :key="name" class="flex justify-between gap-3 py-2"><dt>{{ name }}</dt><dd class="font-bold whitespace-nowrap text-primary">{{ price }}</dd></div>
+            </dl>
+            <p class="text-muted">
+              Le <NuxtLink class="am-link" to="/paris-beauvais/parking">parking privé</NuxtLink> est souvent le moins cher pour une semaine, avec une navette et une réservation à l’avance.
+              Le <NuxtLink class="am-link" to="/paris-beauvais/parking-p4">parking officiel P4</NuxtLink> se trouve à 10 minutes à pied du terminal 2 ; son prix en ligne dépend de vos dates.
+              Sur les parkings officiels, vous pouvez <NuxtLink class="am-link" to="/paris-beauvais/parking-sans-cles">garder vos clés</NuxtLink>.
+            </p>
+          </article>
+          <article class="am-card p-5 sm:p-6">
+            <h3 class="text-lg font-bold text-primary">Tarif des navettes par adulte</h3>
+            <dl class="my-3 divide-y">
+              <div v-for="[name, price] in shuttlePrices" :key="name" class="flex justify-between gap-3 py-2"><dt>{{ name }}</dt><dd class="font-bold whitespace-nowrap text-primary">{{ price }}</dd></div>
+            </dl>
+            <p class="text-muted">
+              Comptez environ {{ formatDuration(a01.durationMin) }} depuis Porte Maillot et {{ formatDuration(a04.durationMin) }} depuis La Villette, hors bouchons.
+              Les <NuxtLink class="am-link" to="/paris-beauvais/navette-paris">bus Paris – Beauvais</NuxtLink> se réservent en ligne.
+              Le TER dessert la gare de Beauvais, pas l’aéroport. Un <NuxtLink class="am-link" to="/paris-beauvais/navette-paris#transfert-prive">taxi ou un transfert privé</NuxtLink> évite toute correspondance, à un prix plus élevé.
+            </p>
+          </article>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-muted">
+          Seul ou à deux, la navette revient généralement moins cher que la voiture. À partir de quatre voyageurs, partager une voiture et un parking devient souvent plus avantageux.
+          À trois, l’écart se joue à quelques euros : <NuxtLink class="am-link" to="/outils">faites le calcul avec vos dates →</NuxtLink>
+        </p>
+      </section>
       <section class="mt-7 text-sm leading-relaxed text-muted">
         <h2 class="mb-1 text-lg font-bold text-foreground">Comment estimons-nous votre budget ?</h2>
         <p>Nous comparons les billets Aérobus aller-retour du groupe au coût du stationnement et du trajet en voiture, énergie et péage compris.

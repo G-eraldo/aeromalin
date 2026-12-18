@@ -12,7 +12,7 @@ const bva = useBeauvaisData()
 const verifiedFr = formatDateFr(bva.lastVerified)
 const p4 = bva.officialParkings.find((p) => p.id === 'p4')!
 const p3 = bva.officialParkings.find((p) => p.id === 'p3')!
-const a01 = bva.shuttles.find((s) => s.id === 'aerobus-a01')!
+const a04 = bva.shuttles.find((s) => s.id === 'aerobus-a04')!
 
 useAeroSeo({
   title: `Air Parking BVA Beauvais (${EDITORIAL_YEAR}) : Avis & Alternatives`,
@@ -79,7 +79,7 @@ const faqItems: FaqItem[] = [
   {
     question: 'Comment savoir si un parking privé vaut le coup face au P4 officiel ?',
     answer:
-      'Comparez le devis exact obtenu pour vos dates avec le tarif officiel en ligne du P4 (barème de référence : 78,50 € pour 7 jours, 10 min à pied sans navette) et avec le coût de l’Aérobus (29,90 € A/R par adulte) grâce à notre calculateur.'
+      'Comparez le devis exact obtenu pour vos dates avec le tarif officiel en ligne du P4 (barème de référence : 78,50 € pour 7 jours, 10 min à pied sans navette) et avec le coût de l’Aérobus (dès 26,70 € A/R par adulte) grâce à notre calculateur.'
   }
 ]
 </script>
@@ -220,9 +220,9 @@ const faqItems: FaqItem[] = [
         <div class="rounded-2xl border border-border bg-background p-4">
           <p class="text-xs font-semibold uppercase text-primary">Aérobus A/R adulte</p>
           <p class="mt-1 text-2xl font-extrabold text-foreground">
-            {{ formatEur(a01.adultReturn ?? 29.9) }}
+            {{ formatEur(a04.adultReturn ?? 26.7) }}
           </p>
-          <p class="mt-1 text-xs text-muted">Par adulte en ligne (Porte Maillot ou La Villette).</p>
+          <p class="mt-1 text-xs text-muted">Par adulte en ligne depuis La Villette (29,90 € depuis Porte Maillot).</p>
           <NuxtLink to="/paris-beauvais/navette-paris" class="mt-2 inline-block text-xs font-semibold text-primary underline">
             Guide navettes →
           </NuxtLink>

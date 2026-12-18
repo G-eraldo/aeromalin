@@ -1,5 +1,6 @@
 <script setup>
-import { calculatePrivateParkingEstimate, formatEur, sanitizeCustomPrice, sanitizeDistance } from '~/utils/calculator'
+import { commitField } from '~/utils/beauvaisBudget'
+import { calculatePrivateParkingEstimate, formatEur } from '~/utils/calculator'
 
 const props = defineProps({ airport: { type: Object, required: true }, placement: { type: String, required: true } })
 const { trip, days, result, reset, open } = useBeauvaisBudget()
@@ -14,17 +15,12 @@ const estimate = computed(() => calculatePrivateParkingEstimate(props.airport.pr
 const pricePerKm = computed(() => trip.value.carMode === 'electric' ? cost.electricCostPerKm : cost.thermalCostPerKm)
 
 function normalize(event, field) {
-  const input = event.target
-  const value = input.valueAsNumber
-  trip.value[field] = field === 'distanceKm'
-    ? sanitizeDistance(value, cost.defaultDistanceKm)
-    : sanitizeCustomPrice(value)
-  input.value = trip.value[field] ?? ''
+  commitField(trip.value, field, event.target, cost.defaultDistanceKm)
 }
 </script>
 
 <template>
-  <div :id="placement === 'budget_dialog' ? undefined : 'calculateur'" class="am-card grid scroll-mt-6 lg:grid-cols-[1fr_1.06fr]">
+  <div :id="placement === 'budget_dialog' ? undefined : 'calculateur'" class="am-card grid scroll-mt-24 lg:grid-cols-[1fr_1.06fr]">
     <div class="min-w-0 p-4 sm:p-6">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold">Votre séjour</h3>
@@ -65,7 +61,7 @@ function normalize(event, field) {
     <div class="min-w-0 bg-primary-50 p-4 sm:p-6">
       <h3 class="text-lg font-bold">Budget du groupe</h3>
       <p class="text-sm text-muted">{{ result.group }} · {{ days }} jour{{ days > 1 ? 's' : '' }}</p>
-      <p aria-live="polite" class="mt-3 rounded-xl bg-savings-100 p-3 font-bold text-savings-dark">
+      <p aria-live="polite" class="mt-3 rounded-xl p-3 font-bold" :class="result.comparableWithShuttle ? 'bg-savings-100 text-savings-dark' : 'bg-white text-primary'">
         {{ result.verdict }}
       </p>
       <div v-for="option in result.choices" :key="option.id" class="flex flex-wrap items-center justify-between gap-2 border-b py-3">

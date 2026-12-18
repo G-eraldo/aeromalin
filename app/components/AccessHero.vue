@@ -33,6 +33,7 @@ defineProps({
 </template>
 
 <style scoped>
+/* CSS dédié : cadrage responsive et dégradé ::after, peu lisibles en classes Tailwind. */
 .access-hero {
   padding: clamp(24px, 3vw, 46px) 0 90px;
 }

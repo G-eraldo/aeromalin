@@ -201,6 +201,23 @@ export function calculateAerobusReturnPrice(
   return roundEur(safeAdults * adultUnit + safeChildren * childUnit)
 }
 
+/** Lignes Aérobus, de la moins chère à la plus chère en aller-retour pour le groupe. */
+export function aerobusLinesByPrice(
+  airport: AirportData,
+  adults: number,
+  children: number
+): ShuttleOption[] {
+  const price = (line: ShuttleOption) => calculateAerobusReturnPrice(line, adults, children)
+  return airport.shuttles
+    .filter((line) => line.id.startsWith('aerobus-'))
+    .sort((a, b) => price(a) - price(b))
+}
+
+export function formatDuration(minutes: number): string {
+  const rest = minutes % 60
+  return `${Math.floor(minutes / 60)} h${rest ? ` ${String(rest).padStart(2, '0')}` : ''}`
+}
+
 /**
  * Calcule le coût du trajet voiture A/R (carburant/électricité + péage A/R).
  * Retourne 0 en mode "parking_only".
@@ -255,8 +272,7 @@ export function compareAirportOptions(
     isCustomPrivatePrice: customPrivate !== null
   }
 
-  const aerobus =
-    airport.shuttles.find((s) => s.id === 'aerobus-a01') ?? airport.shuttles[0]
+  const [aerobus, ...otherAerobus] = aerobusLinesByPrice(airport, adults, children)
   const p4 = airport.officialParkings.find((p) => p.id === 'p4')
   const p3 = airport.officialParkings.find((p) => p.id === 'p3')
 
@@ -271,8 +287,10 @@ export function compareAirportOptions(
   const p4OverstayRef = calculateOfficialParkingPrice(p4, days)
   const p3Base = calculateOfficialParkingPrice(p3, days)
 
-  const shuttleScopeNote =
-    'Aérobus A/R hors trajet jusqu’à Porte Maillot ou Paris La Villette.'
+  const shuttleScopeNote = [
+    `${aerobus.name} A/R, hors trajet jusqu’à l’arrêt.`,
+    ...otherAerobus.map((line) => `${line.name} : ${formatEur(line.adultReturn ?? 0)} A/R par adulte.`)
+  ].join(' ')
 
   const scopeSummary =
     input.carMode === 'parking_only'
@@ -319,7 +337,7 @@ export function compareAirportOptions(
     label: 'Aérobus A/R (en ligne)',
     subtitle: `${adults} adulte${adults > 1 ? 's' : ''}${
       children > 0 ? ` + ${children} enfant${children > 1 ? 's' : ''}` : ''
-    } • hors trajet jusqu’à Porte Maillot / La Villette`,
+    } • ${aerobus.name}, hors trajet jusqu’à l’arrêt`,
     basePrice: aerobusBase,
     carTripCost: 0,
     totalPrice: aerobusBase,

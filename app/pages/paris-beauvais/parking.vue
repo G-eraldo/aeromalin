@@ -3,6 +3,7 @@ import { EDITORIAL_YEAR } from '~/config/site'
 import {
   calculateOfficialParkingPrice,
   formatDateLongFr,
+  formatDuration,
   formatEur
 } from '~/utils/calculator'
 
@@ -11,7 +12,7 @@ const verifiedLongFr = formatDateLongFr(bva.lastVerified)
 const p1p2 = bva.officialParkings.find((p) => p.id === 'p1-p2')
 const p3 = bva.officialParkings.find((p) => p.id === 'p3')
 const p4 = bva.officialParkings.find((p) => p.id === 'p4')
-const aerobus = bva.shuttles.find((s) => s.id === 'aerobus-a01')
+const aerobus = bva.shuttles.find((s) => s.id === 'aerobus-a04')
 
 useAeroSeo({
   title: `Parking aéroport Beauvais (${EDITORIAL_YEAR}) : prix et accès`,
@@ -44,7 +45,7 @@ const faqItems = [
   {
     question: 'Vaut-il mieux prendre sa voiture ou l’Aérobus depuis Paris ?',
     answer:
-      'Pour 1 voyageur seul sur 7 jours, l’Aérobus A/R en ligne revient à 29,90 €, soit nettement moins cher qu’un parking. À partir de 2 adultes (59,80 € d’Aérobus A/R), le parking privé (~52 € estimés hors carburant/péage) devient compétitif, mais l’ajout du trajet voiture (carburant/électricité + 12 € de péage A/R) peut faire basculer le résultat en faveur du bus. Utilisez notre simulateur ci-dessus pour estimer votre cas.'
+      'Pour 1 voyageur seul sur 7 jours, l’Aérobus A/R en ligne coûte 26,70 € depuis La Villette et 29,90 € depuis Porte Maillot, soit nettement moins cher qu’un parking. À partir de 2 adultes (53,40 € d’Aérobus A/R depuis La Villette), le parking privé (~52 € estimés hors carburant/péage) devient compétitif, mais l’ajout du trajet voiture (carburant/électricité + 12 € de péage A/R) peut faire basculer le résultat en faveur du bus. Utilisez notre simulateur ci-dessus pour estimer votre cas.'
   },
   {
     question: 'Peut-on garder ses clés dans tous les parkings autour de Beauvais ?',
@@ -62,7 +63,7 @@ const faqItems = [
 <template>
   <div>
     <AccessHero :width="840" :height="560" alt="Parking extérieur devant le terminal" image="card-parking.webp" :breadcrumbs="breadcrumbs" compact>
-      Parking à l’aéroport <br><span class="text-primary">Paris-Beauvais</span>
+      Parking aéroport Beauvais : <br><span class="text-primary">prix et comparatif</span>
       <template #description>Comparez les prix des parkings accessibles à pied et des offres privées avec navette pour la durée de votre séjour.</template>
     </AccessHero>
     <div class="am-wrap">
@@ -126,8 +127,8 @@ const faqItems = [
         <article class="rounded-2xl border border-border bg-background p-5">
           <h3 class="text-base font-bold text-primary">Voiture vs Navette depuis Paris</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">
-            Depuis Paris, l’Aérobus A/R revient à {{ formatEur(aerobus.adultReturn ?? 29.9) }} par adulte
-            (en ligne) pour environ {{ aerobus.durationMin }} minutes de trajet. Retrouvez le match
+            Depuis Paris, l’Aérobus A/R revient à {{ formatEur(aerobus.adultReturn) }} par adulte
+            en ligne depuis La Villette, pour environ {{ formatDuration(aerobus.durationMin) }} de trajet. Retrouvez le match
             complet Aérobus A01, A04, Flibco, TER et VTC dans notre guide
             <NuxtLink to="/paris-beauvais/navette-paris" class="font-semibold text-primary underline hover:no-underline">
               Navette Paris – Beauvais

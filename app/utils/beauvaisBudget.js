@@ -1,9 +1,9 @@
-import { compareAirportOptions, formatEur } from './calculator.ts'
+import { aerobusLinesByPrice, compareAirportOptions, formatEur, sanitizeCustomPrice, sanitizeDistance } from './calculator.ts'
 
 export function budgetFor(airport, input) {
   const result = compareAirportOptions(airport, input)
   const { normalizedInput: trip, comparableWithShuttle: driving } = result
-  const shuttle = airport.shuttles.find(line => line.id === 'aerobus-a01')
+  const [shuttle] = aerobusLinesByPrice(airport, trip.adults, trip.children)
   const count = trip.adults + trip.children
   const group = [trip.adults + (trip.adults > 1 ? ' adultes' : ' adulte')]
   if (trip.children) group.push(trip.children + (trip.children > 1 ? ' enfants' : ' enfant'))
@@ -38,6 +38,13 @@ export function budgetFor(airport, input) {
     ? budgetVerdict(car, bus)
     : budgetVerdict(choices[0], choices[1]) + ' · Aérobus hors classement'
   return { ...result, choices, car, bus, verdict, group: group.join(' et '), scope }
+}
+
+// Valide la saisie en quittant le champ, puis réaffiche la valeur réellement retenue.
+export function commitField(trip, field, input, defaultDistanceKm) {
+  const value = input.valueAsNumber
+  trip[field] = field === 'distanceKm' ? sanitizeDistance(value, defaultDistanceKm) : sanitizeCustomPrice(value)
+  input.value = trip[field] ?? ''
 }
 
 // Même paire pour les deux vues, même si deux parkings passent devant le bus.

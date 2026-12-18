@@ -1,6 +1,6 @@
 <script setup>
 import { EDITORIAL_YEAR } from '~/config/site'
-import { formatDateFr, formatEur } from '~/utils/calculator'
+import { calculateAerobusReturnPrice, formatDateFr, formatDuration, formatEur } from '~/utils/calculator'
 
 const bva = useBeauvaisData()
 const verifiedFr = formatDateFr(bva.lastVerified)
@@ -11,7 +11,7 @@ const flibco = bva.shuttles.find((s) => s.id === 'flibco-paris')
 useAeroSeo({
   title: `Navette Paris – Beauvais (${EDITORIAL_YEAR}) : Aérobus, Flibco, TER`,
   description:
-    'Navettes Paris – Beauvais : Aérobus A01 Porte Maillot et A04 La Villette (29,90 € A/R), Flibco dès 16,90 € (Saint-Denis Université), TER et VTC.',
+    'Navettes Paris – Beauvais : Aérobus A04 La Villette (26,70 € A/R), A01 Porte Maillot (29,90 € A/R), Flibco dès 16,90 € (Saint-Denis), TER et VTC.',
   path: '/paris-beauvais/navette-paris',
   image: '/images/og-navette.jpg',
   imageAlt: 'Car navette express Paris – Aéroport de Beauvais devant le terminal',
@@ -29,12 +29,12 @@ const faqItems = [
   {
     question: 'Quelle différence entre Aérobus A01 (Porte Maillot) et A04 (La Villette) ?',
     answer:
-      'Le tarif aller-retour adulte en ligne est identique sur les deux lignes (29,90 €, et 19,90 € pour un enfant de 4 à 11 ans) pour un temps de trajet indicatif de 75 minutes. En aller simple, la ligne A04 (La Villette) est affichée à 15,90 € (100 % en ligne, avec 4 premiers sièges dès 9,90 €) contre 17,90 € sur la ligne A01 (Porte Maillot).'
+      'Depuis La Villette (A04), l’aller-retour en ligne coûte 26,70 € par adulte et 16,60 € par enfant de 4 à 11 ans, pour environ 1 h 30 de trajet. Depuis Porte Maillot (A01), il coûte 29,90 € et 19,90 €, pour environ 1 h 15 selon la billetterie. Prévoyez une marge : Aérobus annonce « à partir de 1 h 30 » selon la circulation. En aller simple, la ligne A04 (La Villette) est affichée à 15,90 € (100 % en ligne, avec 4 premiers sièges dès 9,90 €) contre 17,90 € sur la ligne A01 (Porte Maillot).'
   },
   {
     question: 'À partir de combien de personnes la voiture devient-elle moins chère que la navette ?',
     answer:
-      'Pour 1 adulte (29,90 € A/R), l’Aérobus reste généralement moins cher que le stationnement. À 2 adultes (59,80 € A/R), le parking privé (~52 € estimés pour 7 jours) peut passer devant en stationnement seul, mais le carburant et les 12 € de péage A/R font souvent repasser l’Aérobus devant. À partir de 3 ou 4 voyageurs, la voiture + parking devient fréquemment la solution la plus économique.'
+      'Pour 1 adulte (dès 26,70 € A/R), l’Aérobus reste généralement moins cher que le stationnement. À 2 adultes (dès 53,40 € A/R), le parking privé (~52 € estimés pour 7 jours) peut passer devant en stationnement seul, mais le carburant et les 12 € de péage A/R font souvent repasser l’Aérobus devant. À 3 adultes, l’écart se joue à quelques euros selon la ligne choisie. À partir de 4 voyageurs, la voiture + parking devient fréquemment la solution la plus économique.'
   },
   {
     question: 'Peut-on rejoindre l’aéroport de Beauvais en TER depuis Paris-Nord ?',
@@ -51,7 +51,9 @@ const stops = [
 ]
 function groupFare(line) {
   const { adults, children } = result.value.normalizedInput
-  return formatEur(adults * line.adultOneWay + children * line.childOneWay)
+  return formatEur(roundTrip.value
+    ? calculateAerobusReturnPrice(line, adults, children)
+    : adults * line.adultOneWay + children * line.childOneWay)
 }
 </script>
 
@@ -59,7 +61,7 @@ function groupFare(line) {
   <div>
     <AccessHero :width="840" :height="472" alt="Autocar devant le terminal de l’aéroport" image="card-navette.webp" :breadcrumbs="breadcrumbs" compact>
       Navettes Paris – <br><span class="text-primary">Aéroport de Beauvais</span>
-      <template #description>Choisissez votre arrêt à Paris ou à Saint-Denis. Comptez environ {{ a01.durationMin }} minutes de trajet hors bouchons.</template>
+      <template #description>Choisissez votre arrêt à Paris ou à Saint-Denis. Comptez environ {{ formatDuration(a01.durationMin) }} à {{ formatDuration(a04.durationMin) }} de trajet hors bouchons.</template>
     </AccessHero>
     <div class="am-wrap">
       <div class="mt-8 mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -83,7 +85,7 @@ function groupFare(line) {
                 <small v-if="!roundTrip && stop.line.id === a04.id" class="font-normal">{{ a04.notes }}</small>
               </td>
               <td class="whitespace-nowrap text-muted">
-                ≈ {{ stop.line.durationMin }} min
+                ≈ {{ formatDuration(stop.line.durationMin) }}
               </td>
               <td class="col-span-2 md:col-auto"><AffiliateCTA :affiliate-key="stop.line.affiliateKey" :label="stop.name" :placement="stop.placement" full-width variant="outline" /></td>
             </tr>
@@ -100,9 +102,8 @@ function groupFare(line) {
       <div class="am-strip">
         <p aria-live="polite">
           <b>Aérobus pour {{ result.group }} · </b>
-          <template v-if="roundTrip">{{ result.bus.total }} aller-retour sur A01 ou A04.</template>
-          <template v-else>{{ groupFare(a04) }} depuis La Villette ou {{ groupFare(a01) }} depuis Porte Maillot à l’aller.</template>
-          <br>Hors trajet jusqu’à l’arrêt. Enfant de 4 à 11 ans · {{ formatEur(a01.childOneWay) }} l’aller, {{ formatEur(a01.childReturn) }} l’aller-retour.
+          {{ groupFare(a04) }} depuis La Villette ou {{ groupFare(a01) }} depuis Porte Maillot {{ roundTrip ? 'aller-retour' : 'à l’aller' }}.
+          <br>Hors trajet jusqu’à l’arrêt. Enfant de 4 à 11 ans · {{ formatEur(a01.childOneWay) }} l’aller, {{ formatEur(a04.childReturn) }} (A04) ou {{ formatEur(a01.childReturn) }} (A01) l’aller-retour.
         </p>
         <button class="am-link" @click="open = true">Modifier le groupe →</button>
       </div>

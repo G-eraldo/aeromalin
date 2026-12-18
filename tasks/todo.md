@@ -117,3 +117,11 @@ Préparer en parallèle du Lot 0, publier après validation Search Console de Be
 - [x] Conserver le référencement, les guides, les affiliations et le consentement.
 - [x] Vérifier les calculs, la navigation et les rendus mobile et bureau.
 - Contrôles locaux : `npm run check`, `node --test tests/beauvaisBudget.test.js`, `npm run generate` et navigation de 320 à 1 440 px.
+
+### Suite de la revue finale (18/12/2026)
+- [x] Aérobus A04 : 26,70 € A/R adulte et 16,60 € enfant, environ 1 h 30 (grille et billetterie officielles). A01 inchangée : 29,90 €, 1 h 15 selon la billetterie.
+- [x] Calculateur : la ligne Aérobus la moins chère pour le groupe est retenue ; l’autre est citée dans la note.
+- [x] Accueil, guide, parking et calculateur : contenus enrichis sous les blocs de conversion, design inchangé.
+- [x] Vraies balises `<img>` sur les cartes, header fixe, mention ParkMundo liée à son statut, test de saisie renforcé.
+- [x] Référence Search Console (`sc-domain:aeromalin.fr`, 18/11 au 15/12/2026, relevé du 18/12) : aucune ligne, ni clic ni impression. Point de départ avant publication : zéro donnée.
+- Contrôles : `npm run check` (43 tests), `npm run generate` (30 routes), 9 pages de 320 à 1 440 px sans débordement.

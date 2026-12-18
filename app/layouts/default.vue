@@ -31,7 +31,7 @@ watch(result, ({ normalizedInput, cheapest }, _, onCleanup) => {
 
 <template>
   <div class="flex min-h-screen flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
-    <header class="border-b bg-white">
+    <header class="sticky top-0 z-40 border-b bg-white">
       <div class="am-wrap flex h-16 items-center justify-between md:h-[76px]">
         <AeroLogo />
         <nav aria-label="Navigation principale" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t bg-white px-1 pt-1 pb-[calc(.25rem+env(safe-area-inset-bottom))] md:static md:flex md:gap-4 md:border-0 md:p-0 lg:gap-8">

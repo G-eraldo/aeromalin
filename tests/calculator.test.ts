@@ -8,13 +8,15 @@ import {
 } from '~/config/affiliates'
 import type { AirportData } from '~/types/airport'
 import {
+  aerobusLinesByPrice,
   calculateAerobusReturnPrice,
   calculateCarTripCost,
   calculateOfficialParkingPrice,
   calculatePrivateParkingEstimate,
   compareAirportOptions,
   formatDateFr,
-  formatDateLongFr
+  formatDateLongFr,
+  formatDuration
 } from '~/utils/calculator'
 
 const bva = beauvaisData as AirportData
@@ -73,6 +75,16 @@ describe('calculator.ts — Aérobus et coût trajet voiture', () => {
     expect(calculateAerobusReturnPrice(aerobus, 6, 4)).toBe(259)
   })
 
+  it('retient la ligne Aérobus la moins chère pour le groupe et cite l’autre', () => {
+    expect(aerobusLinesByPrice(bva, 2, 1).map((s) => s.id)).toEqual(['aerobus-a04', 'aerobus-a01'])
+    const { shuttleScopeNote } = compareAirportOptions(bva, { adults: 2, children: 1, days: 7, carMode: 'thermal' })
+    expect(shuttleScopeNote).toMatch(/La Villette.*Porte Maillot/)
+  })
+
+  it('formate une durée de trajet', () => {
+    expect([60, 65, 90].map(formatDuration)).toEqual(['1 h', '1 h 05', '1 h 30'])
+  })
+
   it('calcule le coût voiture en mode stationnement seul, thermique et électrique', () => {
     expect(calculateCarTripCost(bva.carCost, 'parking_only', 85)).toBe(0)
     // 85 * 2 * 0.13 + 12 = 22.10 + 12 = 34.10
@@ -94,14 +106,14 @@ describe('calculator.ts — fiabilité du classement, P4 exclu et hypothèse mod
       distanceKm: 85
     })
 
-    // Aérobus = 59,80 €, Privé + thermique = 52 + 34,10 = 86,10 €, P3 + thermique = 145,10 €
+    // Aérobus A04 = 53,40 €, Privé + thermique = 52 + 34,10 = 86,10 €, P3 + thermique = 145,10 €
     expect(result.comparableWithShuttle).toBe(true)
     expect(result.carTripCost).toBe(34.1)
     expect(result.cheapest.id).toBe('aerobus')
-    expect(result.cheapest.totalPrice).toBe(59.8)
+    expect(result.cheapest.totalPrice).toBe(53.4)
     expect(result.secondBest?.id).toBe('private_parking')
     expect(result.secondBest?.totalPrice).toBe(86.1)
-    expect(result.savingsVsSecondBest).toBe(26.3)
+    expect(result.savingsVsSecondBest).toBe(32.7)
     expect(result.p4Reference.isCheapest).toBe(false)
     expect(result.p4Reference.excludedFromRanking).toBe(true)
     expect(result.options.some((o) => (o.id as string) === 'official_p4')).toBe(false)
@@ -136,12 +148,12 @@ describe('calculator.ts — fiabilité du classement, P4 exclu et hypothèse mod
       customPrivatePrice: 40
     })
 
-    // Aérobus 3 adultes = 89,70 €, Privé personnalisé 40 + 34,10 = 74,10 € -> Privé gagne
+    // Aérobus A04 3 adultes = 80,10 €, Privé personnalisé 40 + 34,10 = 74,10 € -> Privé gagne
     expect(result.normalizedInput.isCustomPrivatePrice).toBe(true)
     expect(result.cheapest.id).toBe('private_parking')
     expect(result.cheapest.totalPrice).toBe(74.1)
     expect(result.secondBest?.id).toBe('aerobus')
-    expect(result.savingsVsSecondBest).toBe(15.6)
+    expect(result.savingsVsSecondBest).toBe(6)
   })
 
   it('désigne Aérobus comme le moins cher pour 1 adulte, 7 jours en électrique', () => {
@@ -154,7 +166,7 @@ describe('calculator.ts — fiabilité du classement, P4 exclu et hypothèse mod
     })
 
     expect(result.cheapest.id).toBe('aerobus')
-    expect(result.cheapest.totalPrice).toBe(29.9)
+    expect(result.cheapest.totalPrice).toBe(26.7)
     expect(result.options.filter((o) => o.isCheapest)).toHaveLength(1)
   })
 

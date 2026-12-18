@@ -4,6 +4,7 @@ import type { FaqItem } from '~/types/airport'
 import {
   calculateOfficialParkingPrice,
   formatDateFr,
+  formatDuration,
   formatEur
 } from '~/utils/calculator'
 
@@ -12,6 +13,7 @@ const verifiedFr = formatDateFr(bva.lastVerified)
 const p3 = bva.officialParkings.find((p) => p.id === 'p3')!
 const p4 = bva.officialParkings.find((p) => p.id === 'p4')!
 const a01 = bva.shuttles.find((s) => s.id === 'aerobus-a01')!
+const a04 = bva.shuttles.find((s) => s.id === 'aerobus-a04')!
 
 useAeroSeo({
   title: `Beauvais à 4h du matin (${EDITORIAL_YEAR}) : Navettes, Parkings, Hôtels`,
@@ -40,8 +42,8 @@ const verdictPoints = [
   },
   {
     label: 'Navettes depuis Paris',
-    value: `Aérobus ${formatEur(a01.adultReturn ?? 29.9)} A/R`,
-    detail: `Trajet indicatif ~${a01.durationMin} min. Horaires navette du premier départ : à vérifier selon la date du vol.`,
+    value: `Aérobus dès ${formatEur(a04.adultReturn ?? 26.7)} A/R`,
+    detail: `Trajet indicatif : ${formatDuration(a01.durationMin)} (A01) à ${formatDuration(a04.durationMin)} (A04). Horaires navette du premier départ : à vérifier selon la date du vol.`,
     badge: 'Bus direct'
   },
   {
@@ -132,11 +134,11 @@ const faqItems: FaqItem[] = [
             </h3>
             <p class="mt-2 text-sm leading-relaxed text-muted">
               Aérobus (lignes A01 Porte Maillot et A04 La Villette) et Flibco assurent des liaisons
-              directes d’environ 75 minutes. En pleine nuit, anticipez comment rejoindre le point de
+              directes d’environ {{ formatDuration(a01.durationMin) }} à {{ formatDuration(a04.durationMin) }}. En pleine nuit, anticipez comment rejoindre le point de
               départ parisien (métro fermé la nuit : bus Noctilien, taxi ou VTC).
             </p>
             <ul class="mt-3 space-y-1.5 text-xs text-muted">
-              <li>• <strong>Aérobus A/R en ligne :</strong> {{ formatEur(a01.adultReturn ?? 29.9) }} / adulte.</li>
+              <li>• <strong>Aérobus A/R en ligne :</strong> {{ formatEur(a04.adultReturn ?? 26.7) }} (A04) ou {{ formatEur(a01.adultReturn ?? 29.9) }} (A01) / adulte.</li>
               <li>• <strong>Flibco :</strong> dès 16,90 € l’aller simple.</li>
               <li>• <strong>Horaire 1er départ :</strong> <span class="font-semibold text-foreground">À vérifier</span> sur la billetterie à la date du vol.</li>
             </ul>
