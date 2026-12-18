@@ -1,0 +1,111 @@
+{
+  "slug": "paris-beauvais",
+  "name": "Paris-Beauvais",
+  "iata": "BVA",
+  "lastVerified": "2026-12-17",
+  "shuttles": [
+    {
+      "id": "aerobus-a01",
+      "name": "Aérobus A01 (Porte Maillot)",
+      "priceType": "published_online_fare",
+      "adultOneWay": 17.9,
+      "adultReturn": 29.9,
+      "childOneWay": 9.9,
+      "childReturn": 19.9,
+      "durationMin": 75,
+      "isLivePrice": false,
+      "verifiedAt": "2026-12-17",
+      "sourceUrl": "https://www.aerobus.fr/tarifs",
+      "affiliateKey": "aerobus_official"
+    },
+    {
+      "id": "aerobus-a04",
+      "name": "Aérobus A04 (Paris La Villette)",
+      "priceType": "published_online_fare",
+      "adultOneWay": 15.9,
+      "adultReturn": 29.9,
+      "childOneWay": 9.9,
+      "childReturn": 19.9,
+      "durationMin": 75,
+      "notes": "Réservation 100% en ligne. 4 premiers sièges dès 9,90 € l'aller simple.",
+      "isLivePrice": false,
+      "verifiedAt": "2026-12-17",
+      "sourceUrl": "https://www.aerobus.fr/aeroport-paris-beauvais-paris-la-villette",
+      "affiliateKey": "aerobus_official"
+    },
+    {
+      "id": "flibco-paris",
+      "name": "Flibco (Paris – Beauvais)",
+      "priceType": "starting_from_fare",
+      "adultOneWayMin": 16.9,
+      "durationMin": 75,
+      "isLivePrice": false,
+      "verifiedAt": "2026-12-17",
+      "sourceUrl": "https://www.flibco.com/fr/bus-aeroport-paris-beauvais-paris",
+      "affiliateKey": "flibco_beauvais"
+    }
+  ],
+  "officialParkings": [
+    {
+      "id": "p1-p2",
+      "name": "Parkings officiels P1 / P2",
+      "access": "Face aux terminaux T1 et T2 (à pied, non couverts, sans navette)",
+      "priceType": "published_onsite_grid",
+      "day1": 44,
+      "days2": 63,
+      "extraDay3to7": 13,
+      "days8": 160,
+      "extraDayAfter8": 13,
+      "isLivePrice": false,
+      "verifiedAt": "2026-12-17",
+      "sourceUrl": "https://www.aeroportparisbeauvais.com/acces-et-parking/parkings"
+    },
+    {
+      "id": "p3",
+      "name": "Parking officiel P3",
+      "access": "Moins de 4 min à pied du T2 (non couvert, sans navette)",
+      "priceType": "published_onsite_grid",
+      "day1": 27.5,
+      "days2": 46,
+      "extraDay3to7": 13,
+      "days8": 126,
+      "extraDayAfter8": 11,
+      "isLivePrice": false,
+      "verifiedAt": "2026-12-17",
+      "sourceUrl": "https://www.aeroportparisbeauvais.com/acces-et-parking/parkings"
+    },
+    {
+      "id": "p4",
+      "name": "Parking officiel P4 (Longue durée)",
+      "access": "10 min à pied du T2 (non couvert, sans navette, réservation en ligne uniquement)",
+      "priceType": "published_reference_grid",
+      "day1": 15,
+      "days2": 28.5,
+      "extraDay3to7": 10,
+      "days8": 80,
+      "extraDayAfter8": 5,
+      "notes": "Tarif en ligne variable selon les dates ; barème public de dépassement utilisé comme référence.",
+      "isLivePrice": false,
+      "verifiedAt": "2026-12-17",
+      "sourceUrl": "https://www.aeroportparisbeauvais.com/acces-et-parking/parkings"
+    }
+  ],
+  "privateParkingEstimate": {
+    "name": "Parking privé avec navette (hypothèse)",
+    "priceType": "estimated_range",
+    "base3Days": 30,
+    "base7Days": 52,
+    "extraDayPrice": 6,
+    "isLivePrice": false,
+    "verifiedAt": "2026-12-17",
+    "notes": "Hypothèse indicative modifiable hors pics saisonniers ; ajustez-la selon le devis constaté pour vos dates.",
+    "sourceUrl": "https://www.parkmundo.fr/parking-aeroport-beauvais",
+    "affiliateKey": "parkmundo_beauvais"
+  },
+  "carCost": {
+    "defaultDistanceKm": 85,
+    "thermalCostPerKm": 0.13,
+    "electricCostPerKm": 0.05,
+    "tollReturn": 12
+  }
+}
