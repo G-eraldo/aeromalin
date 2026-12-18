@@ -51,7 +51,7 @@ const { result, days } = useBeauvaisBudget()
     <NuxtLink class="am-link" to="/paris-beauvais/vol-matinal">Préparer un départ à 4 h →</NuxtLink>
     <NuxtLink class="am-link mt-3 block" to="/paris-beauvais/parking#calculateur">Comparer les parkings avec votre devis →</NuxtLink>
     <p class="mt-6 text-sm text-muted">
-      <strong>Sources</strong> · Office de tourisme de Beauvais
+      <strong>Sources</strong> · Accès et stationnement : Accor · Prix : office de tourisme de Beauvais
       <template v-for="hotel in hotels.items" :key="hotel.code">
         · <a class="am-link" :href="'https://www.visitbeauvais.fr/fiche/' + hotel.source + '/'">{{ hotel.name }}</a>
       </template>
