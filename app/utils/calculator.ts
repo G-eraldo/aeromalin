@@ -15,6 +15,7 @@ export interface CalculatorInput {
   children: number
   days: number
   carMode: CarMode
+  shuttleId?: string | null
   distanceKm?: number
   customPrivatePrice?: number | null
 }
@@ -47,6 +48,7 @@ export interface CalculatorComparison {
     children: number
     days: number
     carMode: CarMode
+    shuttleId: string
     distanceKm: number
     privateParkingBasePrice: number
     isCustomPrivatePrice: boolean
@@ -235,21 +237,27 @@ export function compareAirportOptions(
   const customPrivate = sanitizeCustomPrice(input.customPrivatePrice)
   const privateBase = customPrivate ?? defaultPrivateBase
 
+  const sortedAerobus = aerobusLinesByPrice(airport, adults, children)
+  const aerobus =
+    (input.shuttleId
+      ? sortedAerobus.find((line) => line.id === input.shuttleId)
+      : undefined) ?? sortedAerobus[0]
+  const otherAerobus = sortedAerobus.filter((line) => line.id !== aerobus?.id)
+  const p3 = airport.officialParkings.find((p) => p.id === 'p3')
+
+  if (!aerobus || !p3) {
+    throw new Error(`Données incomplètes pour l'aéroport ${airport.slug}`)
+  }
+
   const normalizedInput = {
     adults,
     children,
     days,
     carMode: input.carMode,
+    shuttleId: aerobus.id,
     distanceKm,
     privateParkingBasePrice: privateBase,
     isCustomPrivatePrice: customPrivate !== null
-  }
-
-  const [aerobus, ...otherAerobus] = aerobusLinesByPrice(airport, adults, children)
-  const p3 = airport.officialParkings.find((p) => p.id === 'p3')
-
-  if (!aerobus || !p3) {
-    throw new Error(`Données incomplètes pour l'aéroport ${airport.slug}`)
   }
 
   const carTripCost = calculateCarTripCost(airport.carCost, input.carMode, distanceKm)

@@ -36,7 +36,7 @@ useAeroSeo({
   image: '/images/og-parking.jpg',
   imageAlt: 'Parking longue durée à l’aéroport Paris-Beauvais',
   schemaType: 'article',
-  dateModified: p4.verifiedAt
+  dateModified: bva.lastVerified
 })
 
 const breadcrumbs = [
@@ -70,6 +70,16 @@ const faqItems = [
     question: 'Peut-on garder ses clés dans tous les parkings autour de Beauvais ?',
     answer:
       'Vous gardez systématiquement vos clés sur les parkings officiels (P1, P2, P3, P4). Sur les parkings privés avec navette, la règle dépend de chaque opérateur : vérifiez toujours cette condition avant de réserver.'
+  },
+  {
+    question: 'Quelles sont les conditions d’annulation, de modification et de dépassement en cas de vol retour retardé ?',
+    answer:
+      'Sur les parkings officiels (P1, P2, P3, P4), l’annulation est possible jusqu’à 24 h avant la date et l’heure d’entrée réservées (depuis le compte client en ligne ou via service.clients@aeroportbeauvais.com, hors réservations non annulables passées via certains partenaires tiers). Aucune modification directe de dates ou d’horaires n’est acceptée : il faut annuler à plus de 24 h de l’entrée puis effectuer une nouvelle réservation (un changement de plaque ne bloque pas l’accès). En cas de retard du vol retour entraînant un dépassement de l’horaire de sortie réservé, le temps supplémentaire de stationnement est facturé selon la grille en vigueur du parking, payable par carte bancaire à la borne de sortie (ticket « Resaplace ») ou au bureau des parkings en gare routière (vérifié le 19/12/2026). Sur les parkings privés, les règles d’annulation, de modification et de supplément en cas de retard varient selon l’opérateur et le canal de réservation : elles doivent être vérifiées avant paiement (voir nos fiches JT Parking et Air Parking BVA).'
+  },
+  {
+    question: 'Quelle est la fréquence des navettes privées, la marge d’arrivée recommandée et la sécurité des parkings ?',
+    answer:
+      'Navettes privées et marge d’arrivée : elles sont variables selon l’opérateur. Les rotations s’organisent généralement selon le numéro de vol communiqué à la réservation ou à la demande (exemples documentés : 5 à 10 min de trajet chez JT Parking ; environ 5 min de trajet et 10 à 15 min d’attente annoncées après appel au retour chez Air Parking BVA, dont la fiche TravelCar recommande d’arriver au parking au moins 2 h avant la fin de l’enregistrement). Sur les parkings officiels, comptez uniquement la marche jusqu’au terminal (moins de 4 min au P3, 10 min au P4). Sécurité : l’aéroport documente pour les parkings officiels P1 à P4 (extérieurs, clés conservées) un accès par barrières, un éclairage et une vidéosurveillance (présence humaine 24/24 par parc : À vérifier). Pour les parkings privés, la clôture, la vidéosurveillance, la présence 24/24 et les garanties sont variables selon l’opérateur : vérifiez les conditions générales avant paiement, certains exploitants (comme JT Parking dans ses CGV) déclinant toute responsabilité en cas de vol ou de dégradation (vérifié le 19/12/2026).'
   },
   {
     question: 'Existe-t-il un parking gratuit à l’aéroport de Beauvais ?',
@@ -218,6 +228,12 @@ const faqItems = [
             <strong>Seul ou à deux :</strong> comparez aussi avec
             <NuxtLink to="/paris-beauvais/navette-paris" class="font-semibold text-primary underline hover:no-underline">la navette depuis Paris</NuxtLink>,
             souvent moins chère que la voiture et le parking pour une semaine.
+          </li>
+          <li>
+            <strong>Vérifier les conditions d’un parking privé :</strong> horaires de navette, suppléments, remise des clés, sécurité, annulation et retard changent selon l’exploitant. Consultez à titre d’exemples documentés nos fiches
+            <NuxtLink to="/paris-beauvais/avis-jt-parking" class="font-semibold text-primary underline hover:no-underline">JT Parking Beauvais</NuxtLink>
+            et
+            <NuxtLink to="/paris-beauvais/avis-air-parking" class="font-semibold text-primary underline hover:no-underline">Air Parking BVA</NuxtLink>.
           </li>
         </ul>
       </section>

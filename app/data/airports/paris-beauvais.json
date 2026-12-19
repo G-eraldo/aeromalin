@@ -2,7 +2,7 @@
   "slug": "paris-beauvais",
   "name": "Paris-Beauvais",
   "iata": "BVA",
-  "lastVerified": "2026-12-17",
+  "lastVerified": "2026-12-19",
   "hotels": {
     "verifiedAt": "2026-12-18",
     "items": [
@@ -37,7 +37,7 @@
       "childReturn": 19.9,
       "durationMin": 75,
       "isLivePrice": false,
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "sourceUrl": "https://www.aerobus.fr/tarifs",
       "affiliateKey": "aerobus_official"
     },
@@ -52,7 +52,7 @@
       "durationMin": 90,
       "notes": "Réservation 100% en ligne. 4 premiers sièges dès 9,90 € l'aller simple.",
       "isLivePrice": false,
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "sourceUrl": "https://www.aerobus.fr/tarifs",
       "affiliateKey": "aerobus_official"
     },
@@ -63,7 +63,7 @@
       "adultOneWayMin": 16.9,
       "durationMin": 75,
       "isLivePrice": false,
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-19",
       "sourceUrl": "https://www.flibco.com/fr/bus-aeroport-paris-beauvais-paris",
       "affiliateKey": "flibco-bva"
     }

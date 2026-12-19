@@ -3,8 +3,18 @@ import { EDITORIAL_YEAR } from '~/config/site'
 
 const route = useRoute()
 const { bannerOpen, read } = useConsent()
-const { trackCalculatorResult } = useTracking()
+const { trackAffiliateClick, trackCalculatorResult } = useTracking()
 const { airport, trip, result, open } = useBeauvaisBudget()
+
+function trackFooterAirHelp() {
+  if (!airport.flightCompensationKey) return
+  trackAffiliateClick({
+    airport: airport.slug,
+    merchant: airport.flightCompensationKey,
+    pageType: route.path.split('/').filter(Boolean).pop() ?? 'accueil',
+    placement: 'footer_airhelp'
+  })
+}
 const dialog = ref(null)
 const links = [
   ['Accueil', '/', 'M3 10 12 3 21 10V21H15V14H9V21H3Z'],
@@ -67,7 +77,7 @@ v-for="[label, to, icon] in links" :key="to" :to="to"
             <strong>Votre voyage</strong>
             <NuxtLink class="am-link" to="/outils">Calculateur complet</NuxtLink>
             <NuxtLink class="am-link" to="/paris-beauvais/vol-matinal">Vol tôt le matin</NuxtLink>
-            <NuxtLink v-if="isPartnerVisible(airport.flightCompensationKey)" class="am-link" to="/paris-beauvais/parking-p4#airhelp-notice-title">Vol retardé ou annulé · AirHelp dans le guide P4 →</NuxtLink>
+            <AffiliateLink v-if="airport.flightCompensationKey" :slug="airport.flightCompensationKey" placement="footer_airhelp" class="am-link" @click="trackFooterAirHelp" @auxclick.middle="trackFooterAirHelp">Vol retardé ou annulé ? Vérifier mon éligibilité à une indemnisation →</AffiliateLink>
           </div>
           <div class="col-span-2 flex flex-col items-start gap-2 lg:col-span-1">
             <strong>Informations</strong>

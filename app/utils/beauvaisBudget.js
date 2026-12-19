@@ -3,7 +3,9 @@ import { aerobusLinesByPrice, compareAirportOptions, formatEur, sanitizeCustomPr
 export function budgetFor(airport, input) {
   const result = compareAirportOptions(airport, input)
   const { normalizedInput: trip, comparableWithShuttle: driving } = result
-  const [shuttle] = aerobusLinesByPrice(airport, trip.adults, trip.children)
+  const shuttles = aerobusLinesByPrice(airport, trip.adults, trip.children)
+  const shuttle = shuttles.find(line => line.id === trip.shuttleId) ?? shuttles[0]
+  const stopName = shuttle.id === 'aerobus-a01' ? 'Porte Maillot' : 'La Villette'
   const count = trip.adults + trip.children
   const group = [trip.adults + (trip.adults > 1 ? ' adultes' : ' adulte')]
   if (trip.children) group.push(trip.children + (trip.children > 1 ? ' enfants' : ' enfant'))
@@ -25,7 +27,7 @@ export function budgetFor(airport, input) {
       ...option, bus, privateLot, label, comparisonLabel, estimate,
       total: amount(option.totalPrice),
       each: amount(option.totalPrice / count),
-      detail: bus ? tickets.join(' + ') + ' A/R'
+      detail: bus ? stopName + ' · ' + tickets.join(' + ') + ' A/R'
         : driving ? base + ' + ' + formatEur(option.carTripCost) + ' de route'
           : privateLot ? (estimate ? 'Estimation' : 'Votre devis') + ', navette vers le terminal' : 'Prix de base en ligne, accès à pied'
     }
@@ -50,7 +52,7 @@ export function budgetFor(airport, input) {
   const tip = driving ? drivingTip(airport, trip, duration)
     : gap > 0 ? 'Vérifiez les horaires de la navette et les suppléments éventuels.'
       : 'Au P3, vous gardez vos clés et rejoignez le terminal à pied.'
-  return { ...result, parkingTip, tip, duration, pair, choices, car, bus, verdict, group: group.join(' et '), scope }
+  return { ...result, parkingTip, tip, duration, pair, choices, car, bus, shuttle, shuttles, verdict, group: group.join(' et '), scope }
 }
 
 // À partir de combien d'adultes une seule voiture revient moins cher que les billets Aérobus.

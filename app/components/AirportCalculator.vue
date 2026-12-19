@@ -40,6 +40,11 @@ function normalize(event, field) {
         </label>
         <label class="col-span-2 sm:col-span-1">Durée<TripDays class="mt-2" /></label>
       </div>
+      <label v-if="result.comparableWithShuttle" class="mt-3 block text-xs font-semibold text-muted">Ligne Aérobus (0–3 ans gratuit)
+        <select v-model="trip.shuttleId" class="am-input mt-2">
+          <option v-for="line in result.shuttles" :key="line.id" :value="line.id">{{ line.id === 'aerobus-a01' ? 'A01 · Porte Maillot' : 'A04 · La Villette' }} ({{ formatEur(line.adultReturn) }} A/R)</option>
+        </select>
+      </label>
       <h3 v-if="result.comparableWithShuttle" class="mt-5 text-lg font-bold">Frais de route</h3>
       <div v-if="result.comparableWithShuttle" class="am-tabs mt-2 w-full text-xs sm:text-sm">
         <button v-for="[mode,label] in modes" :key="mode" class="!px-1" :aria-pressed="carMode === mode" @click="carMode = mode">{{ label }}</button>

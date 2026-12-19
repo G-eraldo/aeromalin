@@ -1,6 +1,10 @@
 <script setup>
+import { AFFILIATES } from '#shared/data/affiliates'
+import { OFFICIAL_REL } from '~/config/affiliates'
 import { EDITORIAL_YEAR } from '~/config/site'
 import { calculateOfficialParkingPrice, calculatePrivateParkingEstimate, formatDuration, formatEur } from '~/utils/calculator'
+
+const flibcoActive = AFFILIATES['flibco-bva'].status === 'active'
 
 const { result, airport, open } = useBeauvaisBudget()
 const transfer = airport.privateTransfers.find(item => item.id === 'welcome_pickups_bva')
@@ -54,7 +58,11 @@ useAeroSeo({
           <div class="p-4 sm:p-5">
             <div v-if="option.bus" class="flex flex-wrap gap-2">
               <AffiliateCTA affiliate-key="aerobus_official" placement="hub_aerobus" variant="outline" label="Aérobus" class="grow" />
-              <AffiliateCTA affiliate-key="flibco-bva" placement="hub_flibco" variant="outline" :label="'Flibco, dès ' + formatEur(flibco.adultOneWayMin) + ' l’aller'" class="grow" />
+              <AffiliateCTA v-if="flibcoActive" affiliate-key="flibco-bva" placement="hub_flibco" variant="outline" :label="'Flibco, dès ' + formatEur(flibco.adultOneWayMin) + ' l’aller'" class="grow" />
+              <a v-else :href="flibco.sourceUrl" target="_blank" :rel="OFFICIAL_REL" class="inline-flex grow items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-surface">
+                <span>Flibco, dès {{ formatEur(flibco.adultOneWayMin) }} l’aller</span>
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3" /></svg>
+              </a>
             </div>
             <AffiliateCTA v-else :affiliate-key="option.affiliateKey" placement="hub_parking" variant="outline" full-width :label="option.privateLot ? undefined : 'Voir les parkings P3 et P4'" />
             <NuxtLink class="am-link mt-4 block text-sm" :to="'/paris-beauvais/' + (option.bus ? 'navette-paris' : option.privateLot ? 'parking' : 'parking-p4')">

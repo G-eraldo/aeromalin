@@ -1,8 +1,11 @@
 <script setup>
+import { AFFILIATES } from '#shared/data/affiliates'
+import { OFFICIAL_REL } from '~/config/affiliates'
 import { EDITORIAL_YEAR } from '~/config/site'
 import { calculateAerobusReturnPrice, calculatePrivateParkingEstimate, formatDateFr, formatDuration, formatEur } from '~/utils/calculator'
 
 const bva = useBeauvaisData()
+const flibcoActive = AFFILIATES['flibco-bva'].status === 'active'
 const verifiedFr = formatDateFr(bva.lastVerified)
 const a01 = bva.shuttles.find((s) => s.id === 'aerobus-a01')
 const a04 = bva.shuttles.find((s) => s.id === 'aerobus-a04')
@@ -35,6 +38,16 @@ const faqItems = [
     question: 'À partir de combien de personnes la voiture devient-elle moins chère que la navette ?',
     answer:
       `Pour une semaine, l’Aérobus reste généralement moins cher jusqu’à 3 adultes (dès 80,10 € A/R à trois), face à un parking privé (~${formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 7))} estimés pour 7 jours) auquel s’ajoutent le carburant et les 12 € de péage A/R. À 4 adultes, l’écart se joue à quelques euros selon la ligne choisie. À partir de 5 voyageurs, ou à 4 pour un séjour court, la voiture + parking devient fréquemment la solution la plus économique.`
+  },
+  {
+    question: 'Quelles sont les conditions de validité des billets Aérobus et Flibco ?',
+    answer:
+      'Chez Aérobus, les billets achetés en ligne sont nominatifs, non modifiables et non remboursables (hors option d’annulation éventuellement souscrite lors de l’achat). Sur la ligne A01 (Porte Maillot), le billet en ligne est ouvert et valable 12 mois à compter de la date d’achat dans les deux sens (l’horaire saisi est indicatif ; Aérobus recommande un départ 3 h à 3 h 30 avant le vol et une présentation 15 min avant). Sur la ligne A04 (La Villette, réservation 100 % en ligne), le billet vaut uniquement pour la date et le créneau horaire précis inscrits dessus. Chez Flibco (Saint-Denis Université), le billet est émis pour la date et l’horaire réservés ; en cas de retard, il n’est pas remboursable mais Flibco tolère l’embarquement gratuit dans le car suivant sous réserve de places libres (annulation en ligne possible jusqu’à 24 h avant selon le tarif, généralement remboursée en bon d’achat valable 12 mois, hors tarifs promotionnels — vérifié le 19/12/2026).'
+  },
+  {
+    question: 'Que faire en cas de bus complet, retardé ou annulé entre Paris et Beauvais ?',
+    answer:
+      'Si un bus est complet : sur la ligne A01 (Porte Maillot), attendez la rotation suivante ; si votre créneau A04 (La Villette) ou Flibco (Saint-Denis Université) affiche complet en ligne, reportez-vous sur un autre point de départ parisien (Porte Maillot M1/RER C, La Villette M7 ou Saint-Denis M13). Si un départ est annulé ou fortement retardé du fait du transporteur : vous pouvez demander le réacheminement sans surcoût sur un départ suivant ou le remboursement du billet (prévu notamment au-delà de 120 min de retard au départ chez Flibco selon ses conditions). En solution de repli immédiate pour respecter la fin d’enregistrement : prenez le TER à Paris-Nord jusqu’à la gare de Beauvais puis un taxi ou la Navette Express Corolis (4 €) jusqu’au terminal, ou partagez un taxi / VTC (vérifié le 19/12/2026).'
   },
   {
     question: 'Peut-on rejoindre l’aéroport de Beauvais en TER depuis Paris-Nord ?',
@@ -87,7 +100,13 @@ function groupFare(line) {
               <td class="whitespace-nowrap text-muted">
                 ≈ {{ formatDuration(stop.line.durationMin) }}
               </td>
-              <td class="col-span-2 md:col-auto"><AffiliateCTA :affiliate-key="stop.line.affiliateKey" :label="stop.name" :placement="stop.placement" full-width variant="outline" /></td>
+              <td class="col-span-2 md:col-auto">
+                <a v-if="stop.line.id === flibco.id && !flibcoActive" :href="flibco.sourceUrl" target="_blank" :rel="OFFICIAL_REL" class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-surface">
+                  <span>{{ stop.name }}</span>
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3" /></svg>
+                </a>
+                <AffiliateCTA v-else :affiliate-key="stop.line.affiliateKey" :label="stop.name" :placement="stop.placement" full-width variant="outline" />
+              </td>
             </tr>
             <tr v-if="bva.privateTransfers.length">
               <td><b>VTC / transfert privé</b><small>Trajet porte-à-porte</small></td>

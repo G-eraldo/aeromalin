@@ -60,7 +60,8 @@ const breadcrumbs = [
         </li>
         <li>
           <strong class="text-foreground">En navette</strong>, il multiplie le billet Aérobus
-          aller-retour par le nombre d’adultes et d’enfants. La durée du séjour ne change rien au prix.
+          aller-retour de la ligne choisie (A04 La Villette ou A01 Porte Maillot) par le nombre
+          d’adultes et d’enfants (4–11 ans). La durée du séjour ne change rien au prix.
         </li>
         <li>
           <strong class="text-foreground">Le verdict</strong> affiche l’écart entre la voiture avec le
@@ -91,8 +92,9 @@ const breadcrumbs = [
           <ul class="mt-2 list-disc space-y-1.5 pl-5 text-xs leading-relaxed">
             <li>
               <strong>Aérobus A/R en ligne</strong> : 26,70 € / adulte et 16,60 € / enfant (4–11 ans) sur
-              la ligne A04 (La Villette) ; 29,90 € et 19,90 € sur la ligne A01 (Porte Maillot). Le
-              calcul retient la ligne la moins chère.
+              la ligne A04 (Paris La Villette, 30 av. Corentin-Cariou) ; 29,90 € et 19,90 € sur la ligne
+              A01 (Paris Porte Maillot, bd Pershing) ; gratuit de 0 à 3 ans. Sélectionnez votre ligne
+              dans le simulateur (lignes A02, A03 et A05 fermées ou suspendues au {{ verifiedFr }}).
             </li>
             <li>
               <strong>Parkings officiels P3 et P4, en ligne</strong> : {{ formatEur(p4.day1) }} (1 j), {{ formatEur(p4.days2) }} (2 j),
