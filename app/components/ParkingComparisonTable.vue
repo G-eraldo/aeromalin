@@ -31,7 +31,7 @@ const grid = [
         <button :aria-pressed="!walking" @click="walking = false">Tous les parkings</button>
         <button :aria-pressed="walking" @click="walking = true">À pied uniquement</button>
       </div>
-      <p class="text-sm text-muted">Par voiture, hors trajet · Tarifs de référence du {{ result.lastVerifiedFr }}</p>
+      <p class="text-sm text-muted">Par voiture, hors trajet · Tarifs officiels du {{ formatDateFr(official[0].verifiedAt) }}</p>
     </div>
     <div class="am-card">
       <table class="am-table" aria-label="Comparatif des parkings">

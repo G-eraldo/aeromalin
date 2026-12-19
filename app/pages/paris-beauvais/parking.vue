@@ -36,7 +36,7 @@ useAeroSeo({
   image: '/images/og-parking.jpg',
   imageAlt: 'Parking longue durée à l’aéroport Paris-Beauvais',
   schemaType: 'article',
-  dateModified: bva.lastVerified
+  dateModified: '2026-12-19'
 })
 
 const breadcrumbs = [
@@ -72,14 +72,20 @@ const faqItems = [
       'Vous gardez systématiquement vos clés sur les parkings officiels (P1, P2, P3, P4). Sur les parkings privés avec navette, la règle dépend de chaque opérateur : vérifiez toujours cette condition avant de réserver.'
   },
   {
-    question: 'Quelles sont les conditions d’annulation, de modification et de dépassement en cas de vol retour retardé ?',
-    answer:
-      'Sur les parkings officiels (P1, P2, P3, P4), l’annulation est possible jusqu’à 24 h avant la date et l’heure d’entrée réservées (depuis le compte client en ligne ou via service.clients@aeroportbeauvais.com, hors réservations non annulables passées via certains partenaires tiers). Aucune modification directe de dates ou d’horaires n’est acceptée : il faut annuler à plus de 24 h de l’entrée puis effectuer une nouvelle réservation (un changement de plaque ne bloque pas l’accès). En cas de retard du vol retour entraînant un dépassement de l’horaire de sortie réservé, le temps supplémentaire de stationnement est facturé selon la grille en vigueur du parking, payable par carte bancaire à la borne de sortie (ticket « Resaplace ») ou au bureau des parkings en gare routière (vérifié le 19/12/2026). Sur les parkings privés, les règles d’annulation, de modification et de supplément en cas de retard varient selon l’opérateur et le canal de réservation : elles doivent être vérifiées avant paiement (voir nos fiches JT Parking et Air Parking BVA).'
+    question: 'Comment modifier ou annuler une réservation P1 à P4 ?',
+    answer: 'Pour changer de dates, annulez depuis votre compte client plus de 24 h avant l’entrée, puis réservez à nouveau. Un changement de plaque seul ne bloque pas l’accès. Pour un achat via un intermédiaire ou un parking privé, vérifiez les conditions du vendeur.'
   },
   {
-    question: 'Quelle est la fréquence des navettes privées, la marge d’arrivée recommandée et la sécurité des parkings ?',
-    answer:
-      'Navettes privées et marge d’arrivée : elles sont variables selon l’opérateur. Les rotations s’organisent généralement selon le numéro de vol communiqué à la réservation ou à la demande (exemples documentés : 5 à 10 min de trajet chez JT Parking ; environ 5 min de trajet et 10 à 15 min d’attente annoncées après appel au retour chez Air Parking BVA, dont la fiche TravelCar recommande d’arriver au parking au moins 2 h avant la fin de l’enregistrement). Sur les parkings officiels, comptez uniquement la marche jusqu’au terminal (moins de 4 min au P3, 10 min au P4). Sécurité : l’aéroport documente pour les parkings officiels P1 à P4 (extérieurs, clés conservées) un accès par barrières, un éclairage et une vidéosurveillance (présence humaine 24/24 par parc : À vérifier). Pour les parkings privés, la clôture, la vidéosurveillance, la présence 24/24 et les garanties sont variables selon l’opérateur : vérifiez les conditions générales avant paiement, certains exploitants (comme JT Parking dans ses CGV) déclinant toute responsabilité en cas de vol ou de dégradation (vérifié le 19/12/2026).'
+    question: 'Mon vol retour est retardé. Comment payer le dépassement ?',
+    answer: 'Sur les parkings officiels, le temps supplémentaire est facturé au tarif en vigueur. Réglez par carte à la borne de sortie avec le ticket « Resaplace » ou au bureau des parkings en gare routière. Pour un parking privé, contactez l’exploitant.'
+  },
+  {
+    question: 'Quelle marge prévoir pour la navette privée ?',
+    answer: 'JT Parking annonce 5 à 10 min de trajet. Chez Air Parking BVA, comptez environ 5 min de trajet et, au retour, 10 à 15 min d’attente après votre appel. Sa fiche TravelCar conseille d’arriver au parking au moins 2 h avant la clôture de l’enregistrement. Confirmez les rotations avec le parking.'
+  },
+  {
+    question: 'Comment les parkings sont-ils sécurisés ?',
+    answer: 'Les P1 à P4 disposent de barrières, d’éclairage et de vidéosurveillance. Dans le privé, vérifiez les horaires de présence du personnel et les garanties. Les conditions de JT Parking prévoient notamment des exclusions en cas de vol ou de dégradation.'
   },
   {
     question: 'Existe-t-il un parking gratuit à l’aéroport de Beauvais ?',
@@ -239,6 +245,10 @@ const faqItems = [
       </section>
 
       <FaqAccordion :title="`Questions fréquentes — Parkings Paris-Beauvais (${EDITORIAL_YEAR})`" :items="faqItems" />
+      <p class="mt-4 text-sm">
+        <a class="am-link" href="https://www.aeroportparisbeauvais.com/fileadmin/user_upload/redaction/Passagers/Acces_et_parking/CGV_Navette_et_Parking/CGV_PARKINGS__01102024.pdf" target="_blank" rel="noopener noreferrer">Conditions des parkings officiels (PDF)</a>
+        · <a class="am-link" href="https://jtparkingbeauvais.fr/cgv" target="_blank" rel="noopener noreferrer">CGV de JT Parking</a>
+      </p>
 
       <SiloNavCard current-path="/paris-beauvais/parking" />
     </div>

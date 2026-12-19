@@ -26,7 +26,7 @@ useAeroSeo({
   description: 'Préparez votre départ de Beauvais-Tillé. Comparez les parkings privés et officiels, les navettes depuis Paris et les transferts pour les vols matinaux.',
   path: '/paris-beauvais',
   schemaType: 'webpage',
-  dateModified: airport.lastVerified
+  dateModified: '2026-12-19'
 })
 </script>
 
@@ -43,7 +43,7 @@ useAeroSeo({
           <h2 class="am-title">{{ result.comparableWithShuttle ? 'Budget pour ' + result.group : 'Parking pour ' + result.duration }}</h2>
           <p class="mt-1 text-sm text-muted">{{ result.comparableWithShuttle ? result.duration + ' · ' : '' }}{{ result.scope }}</p>
         </div>
-        <p class="text-xs text-muted">Tarifs de référence du {{ result.lastVerifiedFr }}</p>
+        <p class="text-xs text-muted">{{ result.tariffDates }}</p>
       </div>
       <div class="grid gap-5 md:grid-cols-2">
         <article v-for="option in result.pair" :key="option.id" class="am-card flex flex-col" :class="{ 'border-savings': option.isCheapest }">

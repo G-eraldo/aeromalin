@@ -2,7 +2,7 @@
   "slug": "paris-beauvais",
   "name": "Paris-Beauvais",
   "iata": "BVA",
-  "lastVerified": "2026-12-19",
+  "lastVerified": "2026-12-17",
   "hotels": {
     "verifiedAt": "2026-12-18",
     "items": [
@@ -29,6 +29,7 @@
   "shuttles": [
     {
       "id": "aerobus-a01",
+      "stopName": "Porte Maillot",
       "name": "Aérobus A01 (Porte Maillot)",
       "priceType": "published_online_fare",
       "adultOneWay": 17.9,
@@ -43,6 +44,7 @@
     },
     {
       "id": "aerobus-a04",
+      "stopName": "La Villette",
       "name": "Aérobus A04 (Paris La Villette)",
       "priceType": "published_online_fare",
       "adultOneWay": 15.9,

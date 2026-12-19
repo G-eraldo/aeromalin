@@ -6,7 +6,6 @@ import { calculateAerobusReturnPrice, calculatePrivateParkingEstimate, formatDat
 
 const bva = useBeauvaisData()
 const flibcoActive = AFFILIATES['flibco-bva'].status === 'active'
-const verifiedFr = formatDateFr(bva.lastVerified)
 const a01 = bva.shuttles.find((s) => s.id === 'aerobus-a01')
 const a04 = bva.shuttles.find((s) => s.id === 'aerobus-a04')
 const flibco = bva.shuttles.find((s) => s.id === 'flibco-paris')
@@ -19,7 +18,7 @@ useAeroSeo({
   image: '/images/og-navette.jpg',
   imageAlt: 'Car navette express Paris – Aéroport de Beauvais devant le terminal',
   schemaType: 'article',
-  dateModified: bva.lastVerified
+  dateModified: '2026-12-19'
 })
 
 const breadcrumbs = [
@@ -40,14 +39,16 @@ const faqItems = [
       `Pour une semaine, l’Aérobus reste généralement moins cher jusqu’à 3 adultes (dès 80,10 € A/R à trois), face à un parking privé (~${formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 7))} estimés pour 7 jours) auquel s’ajoutent le carburant et les 12 € de péage A/R. À 4 adultes, l’écart se joue à quelques euros selon la ligne choisie. À partir de 5 voyageurs, ou à 4 pour un séjour court, la voiture + parking devient fréquemment la solution la plus économique.`
   },
   {
-    question: 'Quelles sont les conditions de validité des billets Aérobus et Flibco ?',
-    answer:
-      'Chez Aérobus, les billets achetés en ligne sont nominatifs, non modifiables et non remboursables (hors option d’annulation éventuellement souscrite lors de l’achat). Sur la ligne A01 (Porte Maillot), le billet en ligne est ouvert et valable 12 mois à compter de la date d’achat dans les deux sens (l’horaire saisi est indicatif ; Aérobus recommande un départ 3 h à 3 h 30 avant le vol et une présentation 15 min avant). Sur la ligne A04 (La Villette, réservation 100 % en ligne), le billet vaut uniquement pour la date et le créneau horaire précis inscrits dessus. Chez Flibco (Saint-Denis Université), le billet est émis pour la date et l’horaire réservés ; en cas de retard, il n’est pas remboursable mais Flibco tolère l’embarquement gratuit dans le car suivant sous réserve de places libres (annulation en ligne possible jusqu’à 24 h avant selon le tarif, généralement remboursée en bon d’achat valable 12 mois, hors tarifs promotionnels — vérifié le 19/12/2026).'
+    question: 'Mon billet Aérobus est-il valable à un autre horaire ?',
+    answer: 'À Porte Maillot (A01), le billet en ligne est ouvert pendant 12 mois après l’achat. À La Villette (A04), réservez en ligne pour une date et une heure précises. Les billets sont nominatifs, sans modification ni remboursement hors éventuelle option d’annulation.'
   },
   {
-    question: 'Que faire en cas de bus complet, retardé ou annulé entre Paris et Beauvais ?',
-    answer:
-      'Si un bus est complet : sur la ligne A01 (Porte Maillot), attendez la rotation suivante ; si votre créneau A04 (La Villette) ou Flibco (Saint-Denis Université) affiche complet en ligne, reportez-vous sur un autre point de départ parisien (Porte Maillot M1/RER C, La Villette M7 ou Saint-Denis M13). Si un départ est annulé ou fortement retardé du fait du transporteur : vous pouvez demander le réacheminement sans surcoût sur un départ suivant ou le remboursement du billet (prévu notamment au-delà de 120 min de retard au départ chez Flibco selon ses conditions). En solution de repli immédiate pour respecter la fin d’enregistrement : prenez le TER à Paris-Nord jusqu’à la gare de Beauvais puis un taxi ou la Navette Express Corolis (4 €) jusqu’au terminal, ou partagez un taxi / VTC (vérifié le 19/12/2026).'
+    question: 'Que faire si je manque mon départ Flibco ?',
+    answer: 'Présentez votre billet au personnel. Flibco peut vous accepter gratuitement dans le car suivant selon les places disponibles. Si vous anticipez le retard, vérifiez dans votre réservation le délai d’annulation et les conditions du bon d’achat associés à votre tarif.'
+  },
+  {
+    question: 'Quelle solution si le bus est complet, retardé ou annulé ?',
+    answer: 'À Porte Maillot, vérifiez le prochain départ. Sinon, cherchez une place à La Villette ou à Saint-Denis Université. En cas d’annulation ou de retard important, demandez au transporteur les possibilités de réacheminement ou de remboursement. Si le temps presse, comparez le TER Paris-Nord puis Corolis ou taxi à Beauvais avec un VTC partagé.'
   },
   {
     question: 'Peut-on rejoindre l’aéroport de Beauvais en TER depuis Paris-Nord ?',
@@ -127,8 +128,8 @@ function groupFare(line) {
         <button class="am-link" @click="open = true">Modifier le groupe →</button>
       </div>
       <p class="mt-3 text-xs text-muted">
-        Tarifs du {{ verifiedFr }} ·
-        <a v-for="stop in stops" :key="stop.name" :href="stop.line.sourceUrl" class="am-link mr-2" target="_blank" rel="noopener noreferrer">{{ stop.name }} ↗</a>
+        Tarifs et sources ·
+        <a v-for="stop in stops" :key="stop.name" :href="stop.line.sourceUrl" class="am-link mr-2" target="_blank" rel="noopener noreferrer">{{ stop.name }} ({{ formatDateFr(stop.line.verifiedAt) }}) ↗</a>
       </p>
       <AffiliateDisclosure class="mt-4" />
       <div class="mt-6 flex flex-wrap justify-between gap-3 text-sm">
@@ -226,6 +227,10 @@ function groupFare(line) {
       </section>
 
       <FaqAccordion :title="`Questions fréquentes — Navettes Paris – Beauvais (${EDITORIAL_YEAR})`" :items="faqItems" />
+      <p class="mt-4 text-sm">
+        <a class="am-link" href="https://www.aerobus.fr/tarifs" target="_blank" rel="noopener noreferrer">Validité des billets Aérobus</a>
+        · <a class="am-link" href="https://www.flibco.com/fr/legal-pages/conditions-generales-de-vente" target="_blank" rel="noopener noreferrer">CGV de Flibco</a>
+      </p>
 
       <SiloNavCard current-path="/paris-beauvais/navette-paris" />
     </div>

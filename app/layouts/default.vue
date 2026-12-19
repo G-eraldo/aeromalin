@@ -32,6 +32,7 @@ watch(open, visible => {
 // Observe la saisie, pas le résultat : changer de page peut changer le mode sans action du visiteur.
 watch(trip, (_, __, onCleanup) => {
   if (!import.meta.client || !read()?.analytics) return
+  if (!open.value && /^\/paris-beauvais\/hotels\/?$/.test(route.path)) return
   const { normalizedInput: { adults, children, days, carMode }, cheapest } = result.value
   const timer = setTimeout(() => trackCalculatorResult({
     airport: airport.slug, adults, children, days, carMode, cheapestOption: cheapest.id

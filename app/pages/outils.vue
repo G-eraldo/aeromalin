@@ -7,7 +7,6 @@ const example = compareAirportOptions(bva, { adults: 4, children: 0, days: 7, ca
 const bus = example.options.find((option) => option.id === 'aerobus')!
 const car = example.options.find((option) => option.id === 'private_parking')!
 const p4 = bva.officialParkings.find((p) => p.id === 'p4')!
-const verifiedFr = formatDateFr(bva.lastVerified)
 
 useAeroSeo({
   title: `Calculateur Parking vs Navette Aéroport (${EDITORIAL_YEAR}) | AeroMalin`,
@@ -15,7 +14,7 @@ useAeroSeo({
     `Estimez et comparez le coût de votre accès à l’aéroport Paris-Beauvais (BVA) en ${EDITORIAL_YEAR} : parking privé, Aérobus A/R, P4, P3, carburant et péage.`,
   path: '/outils',
   schemaType: 'webpage',
-  dateModified: bva.lastVerified
+  dateModified: '2026-12-19'
 })
 
 const breadcrumbs = [
@@ -84,7 +83,7 @@ const breadcrumbs = [
 
     <section class="mt-10 rounded-2xl border border-border bg-surface p-6" aria-labelledby="calc-hypotheses">
       <h2 id="calc-hypotheses" class="text-lg font-bold text-foreground">
-        Hypothèses de calcul transparentes (vérifiées le {{ verifiedFr }})
+        Hypothèses et dates de vérification des tarifs
       </h2>
       <div class="mt-4 grid gap-4 text-sm text-muted md:grid-cols-2">
         <div class="rounded-xl border border-border bg-background p-4">
@@ -94,7 +93,7 @@ const breadcrumbs = [
               <strong>Aérobus A/R en ligne</strong> : 26,70 € / adulte et 16,60 € / enfant (4–11 ans) sur
               la ligne A04 (Paris La Villette, 30 av. Corentin-Cariou) ; 29,90 € et 19,90 € sur la ligne
               A01 (Paris Porte Maillot, bd Pershing) ; gratuit de 0 à 3 ans. Sélectionnez votre ligne
-              dans le simulateur (lignes A02, A03 et A05 fermées ou suspendues au {{ verifiedFr }}).
+              dans le simulateur (lignes A02, A03 et A05 fermées ou suspendues au 19 décembre 2026).
             </li>
             <li>
               <strong>Parkings officiels P3 et P4, en ligne</strong> : {{ formatEur(p4.day1) }} (1 j), {{ formatEur(p4.days2) }} (2 j),
