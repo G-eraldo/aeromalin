@@ -10,6 +10,7 @@ const DEFAULT_PARTNER_LABELS: Record<AffiliateSlug, string> = {
   'flixbus-bsl': 'Voir les trajets FlixBus',
   'parclick-bva': 'Consulter Parclick',
   'parkmundo-bva': 'Comparer les parkings privés sur ParkMundo',
+  'parkvia-bva': 'Comparer les prix sur ParkVia',
   'looking4-bva': 'Comparer les prix sur Looking4Parking',
   'welcome-pickups': 'Estimer un transfert privé Welcome Pickups',
   welcome_pickups_bva: 'Voir les tarifs',
@@ -49,7 +50,7 @@ export const OFFICIAL_LINKS: Record<OfficialLinkKey, AffiliateEntry> = {
   }
 }
 
-export const AFFILIATE_REL = 'nofollow sponsored noopener noreferrer'
+export const AFFILIATE_REL = 'sponsored noopener'
 export const OFFICIAL_REL = 'noopener noreferrer'
 
 export function getAffiliateEntry(key: AffiliateKey): AffiliateEntry {

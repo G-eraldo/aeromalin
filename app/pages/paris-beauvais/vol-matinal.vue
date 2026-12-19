@@ -183,7 +183,7 @@ const faqItems: FaqItem[] = [
           </div>
           <div class="mt-4 flex flex-col gap-2 border-t border-border pt-4">
             <AffiliateCTA
-              affiliate-key="looking4-bva"
+              :affiliate-key="bva.privateParkingEstimate.affiliateKey"
               placement="bva_morning_private_parking"
               variant="cta"
               size="sm"
@@ -237,7 +237,7 @@ const faqItems: FaqItem[] = [
       </div>
     </section>
 
-    <section class="mt-10" aria-labelledby="morning-transfer-heading">
+    <section v-if="bva.privateTransfers.length" class="mt-10" aria-labelledby="morning-transfer-heading">
       <h2 id="morning-transfer-heading" class="text-xl font-bold text-foreground sm:text-2xl">
         Autre possibilité : le transfert privé de nuit
       </h2>

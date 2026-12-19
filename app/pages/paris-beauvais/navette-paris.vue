@@ -89,9 +89,9 @@ function groupFare(line) {
               </td>
               <td class="col-span-2 md:col-auto"><AffiliateCTA :affiliate-key="stop.line.affiliateKey" :label="stop.name" :placement="stop.placement" full-width variant="outline" /></td>
             </tr>
-            <tr>
+            <tr v-if="bva.privateTransfers.length">
               <td><b>VTC / transfert privé</b><small>Trajet porte-à-porte</small></td>
-              <td>Welcome Pickups ou Kiwitaxi</td>
+              <td>{{ bva.privateTransfers.map(item => item.name).join(' ou ') }}</td>
               <td>Sur devis par véhicule</td>
               <td class="text-muted">Selon le trafic</td>
               <td class="col-span-2 md:col-auto"><a class="am-link" href="#transfert-prive">Comparer les transferts ↓</a></td>
@@ -115,9 +115,9 @@ function groupFare(line) {
       <div class="mt-6 flex flex-wrap justify-between gap-3 text-sm">
         <NuxtLink class="am-link" to="/paris-beauvais/parking#calculateur">Comparer avec la voiture et le parking →</NuxtLink>
       </div>
-      <section id="transfert-prive" class="mt-10 scroll-mt-24" aria-labelledby="private-transfer-heading">
+      <section v-if="bva.privateTransfers.length" id="transfert-prive" class="mt-10 scroll-mt-24" aria-labelledby="private-transfer-heading">
         <h2 id="private-transfer-heading" class="text-xl font-bold text-foreground sm:text-2xl">
-          Taxi, VTC ou transfert privé : deux services à comparer
+          Taxi, VTC ou transfert privé
         </h2>
         <p class="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
           Un transfert privé se réserve à l’avance pour un trajet porte-à-porte. Comparez le montant

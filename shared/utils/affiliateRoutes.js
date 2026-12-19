@@ -37,6 +37,7 @@ export function affiliateRedirects() {
   const routes = new Map()
   for (const entry of Object.values(AFFILIATES)) {
     const target = resolveAffiliateUrl(entry.slug)
+    if (!target) continue
     routes.set(entry.slug, target)
     for (const subId of placements.get(entry.slug)?.values() ?? []) {
       const url = new URL(target)

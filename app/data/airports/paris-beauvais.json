@@ -141,9 +141,9 @@
     "extraDayPrice": 5,
     "isLivePrice": false,
     "verifiedAt": "2026-12-18",
-    "notes": "Médiane de 4 parkings avec navette (Tilt Park sur Looking4Parking ; Mélissandre, Argun et Fly Park sur ParkMundo), relevée pour janvier et mars 2027, arrondie à 5 € près. Hypothèse modifiable hors pics saisonniers ; ajustez-la selon le devis constaté pour vos dates.",
+    "notes": "Médiane de 4 parkings avec navette (Tilt Park, Mélissandre, Argun et Fly Park), relevée pour janvier et mars 2027, arrondie à 5 € près. Hypothèse modifiable hors pics saisonniers ; ajustez-la selon le devis constaté pour vos dates.",
     "sourceUrl": "https://www.parkmundo.fr/parking-aeroport-beauvais",
-    "affiliateKey": "looking4-bva"
+    "affiliateKey": "parkvia-bva"
   },
   "privateOperators": [
     {

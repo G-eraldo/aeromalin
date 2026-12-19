@@ -149,3 +149,6 @@ Préparer en parallèle du Lot 0, publier après validation Search Console de Be
 ### Liens partenaires
 - [x] Booking en CPC (pas de CPA dans Takeads), une fiche par hôtel ; lien AirHelp définitif.
 - [ ] Début janvier 2027 : vérifier dans Takeads que les tarifs CPC Booking sont reconduits après le 31/12/2026 et que la France est couverte.
+
+### Affiliations du 19 décembre 2026
+- [x] Suspendre Looking4Parking, intégrer ParkVia à Beauvais et vérifier le rendu, les redirections et le build.

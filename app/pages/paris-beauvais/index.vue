@@ -74,7 +74,7 @@ useAeroSeo({
         <button class="am-link" @click="open = true">Détail du calcul →</button>
       </div>
       <AffiliateDisclosure class="mt-3" />
-      <div class="am-strip">
+      <div v-if="transfer" class="am-strip">
         <div>
           <b>Besoin d’un transfert porte-à-porte ?</b>
           <p class="mt-1 text-muted">Aéroport de Beauvais → Paris · Exemple à {{ formatEur(transfer.example.price) }} pour {{ transfer.example.passengers }} passagers, en journée.</p>

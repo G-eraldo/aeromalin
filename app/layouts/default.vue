@@ -67,7 +67,7 @@ v-for="[label, to, icon] in links" :key="to" :to="to"
             <strong>Votre voyage</strong>
             <NuxtLink class="am-link" to="/outils">Calculateur complet</NuxtLink>
             <NuxtLink class="am-link" to="/paris-beauvais/vol-matinal">Vol tôt le matin</NuxtLink>
-            <NuxtLink class="am-link" to="/paris-beauvais/parking-p4#airhelp-notice-title">Vol retardé ou annulé · AirHelp dans le guide P4 →</NuxtLink>
+            <NuxtLink v-if="isPartnerVisible(airport.flightCompensationKey)" class="am-link" to="/paris-beauvais/parking-p4#airhelp-notice-title">Vol retardé ou annulé · AirHelp dans le guide P4 →</NuxtLink>
           </div>
           <div class="col-span-2 flex flex-col items-start gap-2 lg:col-span-1">
             <strong>Informations</strong>

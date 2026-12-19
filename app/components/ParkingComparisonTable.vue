@@ -43,7 +43,7 @@ const grid = [
             <td class="whitespace-nowrap text-lg font-bold text-primary">{{ result.normalizedInput.isCustomPrivatePrice ? '' : '≈ ' }}{{ formatEur(result.normalizedInput.privateParkingBasePrice) }}</td>
             <td>
               <div class="grid gap-2">
-                <AffiliateCTA affiliate-key="looking4-bva" variant="primary" placement="bva_parking_pillar_table_private" full-width />
+                <AffiliateCTA :affiliate-key="airport.privateParkingEstimate.affiliateKey" variant="primary" placement="bva_parking_pillar_table_private" full-width />
                 <AffiliateCTA affiliate-key="parkmundo-bva" label="ParkMundo" variant="outline" placement="bva_parking_pillar_table_private" full-width />
               </div>
             </td>

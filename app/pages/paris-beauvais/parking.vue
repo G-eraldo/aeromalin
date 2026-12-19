@@ -120,7 +120,7 @@ const faqItems = [
           </p>
           <div class="mt-4">
             <AffiliateCTA
-              affiliate-key="looking4-bva"
+              :affiliate-key="bva.privateParkingEstimate.affiliateKey"
               placement="bva_pillar_week_card"
               size="sm"
             />

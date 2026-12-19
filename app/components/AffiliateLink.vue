@@ -19,6 +19,7 @@ const defaultText = computed(() => props.label ?? AFFILIATES[props.slug].name)
 
 <template>
   <a
+    v-if="isPartnerVisible(slug)"
     :href="href"
     target="_blank"
     :rel="AFFILIATE_REL"

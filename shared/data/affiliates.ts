@@ -17,7 +17,7 @@ export type AffiliateCategory =
 
 export type AffiliateAirport = 'BVA' | 'BOD' | 'BSL' | 'CRL' | 'ALL'
 
-export type AffiliateStatus = 'pending' | 'active'
+export type AffiliateStatus = 'pending' | 'active' | 'disabled'
 
 export interface AffiliateProgram<TSlug extends string = string> {
   slug: TSlug
@@ -27,6 +27,7 @@ export interface AffiliateProgram<TSlug extends string = string> {
   airport: AffiliateAirport
   status: AffiliateStatus
   affiliateUrl: string | null
+  verifiedAt?: string
   fallbackUrl: string
 }
 
@@ -83,13 +84,27 @@ export const AFFILIATES = defineAffiliates({
     affiliateUrl: null,
     fallbackUrl: 'https://www.parkmundo.fr/parking-aeroport-beauvais'
   },
+  // Parkvia IT (152756), France. CPA observé : 3,05 %, panier moyen 37,99 €, sans garantie.
+  // Générique hors BVA uniquement après vérification : https://tatrck.com/h/0Hu30_fr0bIq?model=cpa
+  'parkvia-bva': {
+    slug: 'parkvia-bva',
+    name: 'ParkVia',
+    network: 'takeads',
+    category: 'parking',
+    airport: 'BVA',
+    status: 'active',
+    verifiedAt: '2026-12-19',
+    affiliateUrl: 'https://tatrck.com/h/0Hu30_fr0bIq?model=cpa&s=BVA&url=https%3A%2F%2Fwww.parkvia.com%2Ffr-FR%2Fparking-aeroport%2Fbeauvais-tille',
+    fallbackUrl: 'https://www.parkvia.com/fr-FR/parking-aeroport/beauvais-tille'
+  },
+  // Takeads 167337 : après confirmation, réactiver et sélectionner la clé dans privateParkingEstimate.
   'looking4-bva': {
     slug: 'looking4-bva',
     name: 'Looking4Parking',
     network: 'takeads',
     category: 'parking',
     airport: 'BVA',
-    status: 'active',
+    status: 'disabled',
     affiliateUrl: 'https://tatrck.com/h/0Hu30_fr0esf?model=cpa&s=aeromalin_bva_parking&url=https%3A%2F%2Fwww.looking4.com%2Ffr%2Fparking-a-aeroport%2Fparis-beauvais-bva',
     fallbackUrl: 'https://www.looking4.com/fr/parking-a-aeroport/paris-beauvais-bva'
   },
@@ -183,6 +198,7 @@ export function isAffiliateSlug(value: string | undefined): value is AffiliateSl
 
 export function resolveAffiliateUrl(slug: AffiliateSlug): string {
   const entry = AFFILIATES[slug]
+  if (entry.status === 'disabled') return ''
   const trimmedAffiliateUrl = entry.affiliateUrl?.trim()
 
   if (entry.status === 'active' && trimmedAffiliateUrl) {

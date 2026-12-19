@@ -24,13 +24,14 @@ describe('shared/data/affiliates.ts — catalogue et résolution des liens', () 
       [
         ...pendingSlugs,
         'looking4-bva',
+        'parkvia-bva',
         'booking-bva',
         'welcome_pickups_bva',
         'kiwitaxi_bva',
         'airhelp_bva'
       ].sort()
     )
-    expect(resolveAffiliateUrl('looking4-bva')).toBe(
+    expect(AFFILIATES['looking4-bva'].affiliateUrl).toBe(
       'https://tatrck.com/h/0Hu30_fr0esf?model=cpa&s=aeromalin_bva_parking&url=https%3A%2F%2Fwww.looking4.com%2Ffr%2Fparking-a-aeroport%2Fparis-beauvais-bva'
     )
     expect(resolveAffiliateUrl('booking-bva')).toBe(

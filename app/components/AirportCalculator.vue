@@ -72,7 +72,7 @@ function normalize(event, field) {
         <NuxtLink v-if="placement === 'budget_dialog'" class="am-link whitespace-nowrap" :to="option.bus ? '/paris-beauvais/navette-paris' : '/paris-beauvais/parking'" @click="selectResult(option)">{{ option.total }} →</NuxtLink>
         <div v-else class="flex items-center gap-3">
           <strong class="whitespace-nowrap text-primary">{{ option.total }}</strong>
-          <AffiliateCTA :affiliate-key="option.affiliateKey" :label="option.bus ? 'Aérobus' : option.privateLot ? 'Prix sur Looking4Parking' : 'Site officiel'" :placement="placement + '_' + option.id" variant="outline" size="sm" />
+          <AffiliateCTA :affiliate-key="option.affiliateKey" :label="option.bus ? 'Aérobus' : option.privateLot ? 'Voir les prix' : 'Site officiel'" :placement="placement + '_' + option.id" variant="outline" size="sm" />
         </div>
       </div>
       <p class="my-3 text-xs text-muted">{{ result.comparableWithShuttle ? result.shuttleScopeNote + ' Une voiture pour le groupe.' : 'Prix par voiture, hors trajet.' }} Écarts estimés avant arrondi.</p>

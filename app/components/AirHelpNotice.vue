@@ -11,7 +11,7 @@ defineProps<Props>()
 
 <template>
   <aside
-    v-if="airport.flightCompensationKey"
+    v-if="airport.flightCompensationKey && isPartnerVisible(airport.flightCompensationKey)"
     aria-labelledby="airhelp-notice-title"
     class="mt-6 rounded-2xl border border-border bg-surface p-5"
   >

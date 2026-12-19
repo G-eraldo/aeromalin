@@ -237,7 +237,7 @@ const faqItems: FaqItem[] = [
         </ul>
         <div class="mt-4 flex flex-wrap gap-2.5">
           <AffiliateCTA
-            affiliate-key="looking4-bva"
+            :affiliate-key="bva.privateParkingEstimate.affiliateKey"
             placement="bva_p4_alt_private"
             size="sm"
           />

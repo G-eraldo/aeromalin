@@ -1,5 +1,4 @@
 <script setup>
-import { AFFILIATES } from '#shared/data/affiliates'
 import { calculateOfficialParkingPrice, calculatePrivateParkingEstimate, formatDuration, formatEur } from '~/utils/calculator'
 
 const { airport, result } = useBeauvaisBudget()
@@ -17,9 +16,6 @@ const shuttlePrices = [
   ['Aérobus A01, Porte Maillot', formatEur(a01.adultReturn) + ' A/R'],
   ['Flibco, Saint-Denis Université', 'dès ' + formatEur(flibco.adultOneWayMin) + ' l’aller']
 ]
-const partnerNote = AFFILIATES['looking4-bva'].status === 'active'
-  ? 'Lien partenaire · Une commission est possible sans surcoût pour vous.'
-  : 'Site de réservation externe · Aucune commission perçue à ce jour.'
 const guides = [
   { path: 'parking', name: 'Parkings à Beauvais', text: 'Privés avec navette ou officiels à pied.', link: 'Comparer les parkings', image: 'card-parking', height: 560, alt: 'Parking de plein air face au terminal de l’aéroport' },
   { path: 'navette-paris', name: 'Navettes depuis Paris', text: 'Aérobus ou Flibco selon votre arrêt.', link: 'Comparer les navettes', image: 'card-navette', height: 472, alt: 'Autocar express devant le terminal de l’aéroport' }
@@ -67,12 +63,12 @@ useAeroSeo({
           <span class="am-link text-sm group-hover:underline">{{ guide.link }} →</span>
         </NuxtLink>
       </div>
-      <div class="am-strip">
+      <div v-if="isPartnerVisible(airport.privateParkingEstimate.affiliateKey)" class="am-strip">
         <div>
           <b>Vous partez en voiture ?</b>
-          <p class="text-xs text-muted">{{ partnerNote }}</p>
+          <p class="text-xs text-muted">Lien partenaire · Une commission est possible sans surcoût pour vous.</p>
         </div>
-        <AffiliateCTA affiliate-key="looking4-bva" placement="home_parking_partner" variant="outline" />
+        <AffiliateCTA :affiliate-key="airport.privateParkingEstimate.affiliateKey" placement="home_parking_partner" variant="outline" />
       </div>
       <div class="am-strip">
         <div><b>Votre vol décolle tôt ?</b><p class="text-muted">Les options pour arriver à Beauvais dès 4 h du matin.</p></div>

@@ -119,7 +119,7 @@ const faqItems: FaqItem[] = [
       </p>
       <div class="mt-4 flex flex-wrap gap-3">
         <AffiliateCTA
-          affiliate-key="looking4-bva"
+          :affiliate-key="bva.privateParkingEstimate.affiliateKey"
           placement="bva_jt_hero_compare"
         />
         <NuxtLink

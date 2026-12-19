@@ -108,7 +108,7 @@ const breadcrumbs = [
             <li>
               <strong>Parking privé avec navette (estimation)</strong> : base {{ formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 3)) }} jusqu’à 3 jours,
               {{ formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 7)) }} pour 7 jours, puis +{{ formatEur(bva.privateParkingEstimate.extraDayPrice) }}/jour supplémentaire (hors pics saisonniers).
-              Médiane arrondie de 4 parkings, relevée le {{ formatDateFr(bva.privateParkingEstimate.verifiedAt) }} sur Looking4Parking et ParkMundo.
+              Médiane arrondie de 4 parkings, relevée le {{ formatDateFr(bva.privateParkingEstimate.verifiedAt) }}.
             </li>
             <li>
               <strong>Trajet thermique</strong> : 0,13 €/km aller-retour + 12 € de péage A/R
