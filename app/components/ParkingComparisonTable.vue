@@ -31,7 +31,7 @@ const grid = [
         <button :aria-pressed="!walking" @click="walking = false">Tous les parkings</button>
         <button :aria-pressed="walking" @click="walking = true">À pied uniquement</button>
       </div>
-      <p class="text-sm text-muted">Par voiture, hors trajet · Tarifs de référence du {{ result.lastVerifiedFr }}</p>
+      <p class="text-sm text-muted">Par voiture, hors trajet · Tarifs officiels du {{ formatDateFr(official[0].verifiedAt) }}</p>
     </div>
     <div class="am-card">
       <table class="am-table" aria-label="Comparatif des parkings">
@@ -39,7 +39,7 @@ const grid = [
         <tbody>
           <tr v-if="!walking">
             <td><b>Parking privé</b><small>{{ result.normalizedInput.isCustomPrivatePrice ? 'Votre devis' : 'Estimation hors pics saisonniers' }}</small></td>
-            <td>Navette incluse · Vérifiez les horaires et les conditions de remise des clés.</td>
+            <td>Navette incluse · Les conditions (horaires, remise des clés, sécurité, annulation, modification et retard) varient selon l’opérateur et doivent être vérifiées avant paiement.</td>
             <td class="whitespace-nowrap text-lg font-bold text-primary">{{ result.normalizedInput.isCustomPrivatePrice ? '' : '≈ ' }}{{ formatEur(result.normalizedInput.privateParkingBasePrice) }}</td>
             <td>
               <div class="grid gap-2">
@@ -57,7 +57,7 @@ const grid = [
         </tbody>
       </table>
     </div>
-    <p class="my-3 text-sm text-muted">Parkings officiels : prix de base de la réservation en ligne, relevés le {{ formatDateFr(official[0].verifiedAt) }} et variables selon les dates. Le P4 se réserve uniquement en ligne.</p>
+    <p class="my-3 text-sm text-muted">Parkings officiels : prix de base de la réservation en ligne, relevés le {{ formatDateFr(official[0].verifiedAt) }} et variables selon les dates (barrières d’accès, éclairage et vidéosurveillance documentés par l’aéroport ; annulation jusqu’à 24 h avant l’entrée, sans modification directe). Le P4 se réserve uniquement en ligne.</p>
     <AffiliateDisclosure />
     <h3 class="mt-7 mb-3 text-lg font-bold">Tarif des parkings de Beauvais pour 1, 3, 7 et 14 jours</h3>
     <div class="am-card overflow-x-auto">

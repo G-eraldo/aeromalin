@@ -7,7 +7,7 @@ export function useBeauvaisBudget() {
   const { currentRoute } = useRouter()
   const airport = useBeauvaisData()
   const defaults = () => ({
-    adults: 2, children: 0, days: 7, carMode: null,
+    adults: 2, children: 0, days: 7, carMode: null, shuttleId: 'aerobus-a04',
     distanceKm: airport.carCost.defaultDistanceKm, customPrivatePrice: null
   })
   const trip = useState('beauvais-trip', defaults)

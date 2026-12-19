@@ -65,3 +65,15 @@ test('Le conseil donne le seuil où la voiture passe devant l’Aérobus', () =>
   assert.match(simulate({ children: 1 }).tip, /adultes avec 1 enfant/)
   assert.match(simulate({ carMode: 'parking_only' }).tip, /horaires de la navette/)
 })
+
+test('Le sélecteur Aérobus adapte le budget A/R, le détail et le verdict entre A04 et A01, y compris en mode parking_only', () => {
+  const a01 = simulate({ adults: 4, shuttleId: 'aerobus-a01' })
+  assert.deepEqual(a01.shuttles.map(line => line.id), ['aerobus-a04', 'aerobus-a01'])
+  assert.equal(a01.bus.totalPrice, 119.6)
+  assert.match(a01.bus.detail, /^Porte Maillot · 4 × 29,90/)
+  assert.equal(a01.verdict, 'Voiture + parking privé · 15,50 € de moins que l’Aérobus')
+
+  const hotelBus = simulate({ adults: 2, children: 2, carMode: 'parking_only', shuttleId: 'aerobus-a01' })
+  assert.equal(hotelBus.bus.totalPrice, 99.6)
+  assert.match(hotelBus.bus.detail, /^Porte Maillot · 2 × 29,90.*2 × 19,90/)
+})

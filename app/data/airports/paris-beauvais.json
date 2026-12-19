@@ -29,6 +29,7 @@
   "shuttles": [
     {
       "id": "aerobus-a01",
+      "stopName": "Porte Maillot",
       "name": "Aérobus A01 (Porte Maillot)",
       "priceType": "published_online_fare",
       "adultOneWay": 17.9,
@@ -37,12 +38,13 @@
       "childReturn": 19.9,
       "durationMin": 75,
       "isLivePrice": false,
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "sourceUrl": "https://www.aerobus.fr/tarifs",
       "affiliateKey": "aerobus_official"
     },
     {
       "id": "aerobus-a04",
+      "stopName": "La Villette",
       "name": "Aérobus A04 (Paris La Villette)",
       "priceType": "published_online_fare",
       "adultOneWay": 15.9,
@@ -52,7 +54,7 @@
       "durationMin": 90,
       "notes": "Réservation 100% en ligne. 4 premiers sièges dès 9,90 € l'aller simple.",
       "isLivePrice": false,
-      "verifiedAt": "2026-12-18",
+      "verifiedAt": "2026-12-19",
       "sourceUrl": "https://www.aerobus.fr/tarifs",
       "affiliateKey": "aerobus_official"
     },
@@ -63,7 +65,7 @@
       "adultOneWayMin": 16.9,
       "durationMin": 75,
       "isLivePrice": false,
-      "verifiedAt": "2026-12-17",
+      "verifiedAt": "2026-12-19",
       "sourceUrl": "https://www.flibco.com/fr/bus-aeroport-paris-beauvais-paris",
       "affiliateKey": "flibco-bva"
     }

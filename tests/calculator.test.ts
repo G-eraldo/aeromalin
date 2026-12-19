@@ -72,10 +72,32 @@ describe('calculator.ts — Aérobus et coût trajet voiture', () => {
     expect(calculateAerobusReturnPrice(aerobus, 6, 4)).toBe(259)
   })
 
-  it('retient la ligne Aérobus la moins chère pour le groupe et cite l’autre', () => {
+  it('retient la ligne Aérobus la moins chère par défaut, permet de choisir A01 et exclut Flibco', () => {
     expect(aerobusLinesByPrice(bva, 2, 1).map((s) => s.id)).toEqual(['aerobus-a04', 'aerobus-a01'])
-    const { shuttleScopeNote } = compareAirportOptions(bva, { adults: 2, children: 1, days: 7, carMode: 'thermal' })
-    expect(shuttleScopeNote).toMatch(/La Villette.*Porte Maillot/)
+    const defaultRes = compareAirportOptions(bva, { adults: 2, children: 1, days: 7, carMode: 'thermal' })
+    expect(defaultRes.normalizedInput.shuttleId).toBe('aerobus-a04')
+    expect(defaultRes.shuttleScopeNote).toMatch(/La Villette.*Porte Maillot/)
+
+    const a01Res = compareAirportOptions(bva, {
+      adults: 2,
+      children: 1,
+      days: 7,
+      carMode: 'thermal',
+      shuttleId: 'aerobus-a01'
+    })
+    // 2 * 29,90 + 1 * 19,90 = 79,70 €
+    expect(a01Res.normalizedInput.shuttleId).toBe('aerobus-a01')
+    expect(a01Res.options.find((o) => o.id === 'aerobus')?.totalPrice).toBe(79.7)
+    expect(a01Res.shuttleScopeNote).toMatch(/Porte Maillot.*La Villette/)
+
+    const flibcoFallback = compareAirportOptions(bva, {
+      adults: 2,
+      children: 0,
+      days: 7,
+      carMode: 'thermal',
+      shuttleId: 'flibco-paris'
+    })
+    expect(flibcoFallback.normalizedInput.shuttleId).toBe('aerobus-a04')
   })
 
   it('formate une durée de trajet', () => {

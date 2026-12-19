@@ -152,3 +152,8 @@ Préparer en parallèle du Lot 0, publier après validation Search Console de Be
 
 ### Affiliations du 19 décembre 2026
 - [x] Suspendre Looking4Parking, intégrer ParkVia à Beauvais et vérifier le rendu, les redirections et le build.
+
+### PR #20 — corrections avant fusion
+- [x] Ajuster les chambres, isoler le suivi du comparatif hôtelier et partager les libellés Aérobus.
+- [x] Séparer les dates éditoriales et tarifaires, raccourcir les FAQ et vérifier les liens.
+- [x] Contrôler les calculs, le rendu et le build avant envoi sur la branche de la PR.

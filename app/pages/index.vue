@@ -109,7 +109,7 @@ useAeroSeo({
         <h2 class="mb-1 text-lg font-bold text-foreground">Comment estimons-nous votre budget ?</h2>
         <p>Nous comparons les billets Aérobus aller-retour du groupe au coût du stationnement et du trajet en voiture, énergie et péage compris.
           Les parkings officiels P3 et <NuxtLink class="am-link" to="/paris-beauvais/parking-p4">P4</NuxtLink> ont le même prix de base, variable selon les dates.</p>
-        <p class="mt-1">Tarifs vérifiés le {{ result.lastVerifiedFr }} · <NuxtLink class="am-link" to="/a-propos">Découvrir notre méthode →</NuxtLink></p>
+        <p class="mt-1">{{ result.tariffDates }} · <NuxtLink class="am-link" to="/a-propos">Découvrir notre méthode →</NuxtLink></p>
       </section>
     </div>
   </div>

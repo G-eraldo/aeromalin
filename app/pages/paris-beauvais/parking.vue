@@ -36,7 +36,7 @@ useAeroSeo({
   image: '/images/og-parking.jpg',
   imageAlt: 'Parking longue durée à l’aéroport Paris-Beauvais',
   schemaType: 'article',
-  dateModified: p4.verifiedAt
+  dateModified: '2026-12-19'
 })
 
 const breadcrumbs = [
@@ -70,6 +70,22 @@ const faqItems = [
     question: 'Peut-on garder ses clés dans tous les parkings autour de Beauvais ?',
     answer:
       'Vous gardez systématiquement vos clés sur les parkings officiels (P1, P2, P3, P4). Sur les parkings privés avec navette, la règle dépend de chaque opérateur : vérifiez toujours cette condition avant de réserver.'
+  },
+  {
+    question: 'Comment modifier ou annuler une réservation P1 à P4 ?',
+    answer: 'Pour changer de dates, annulez depuis votre compte client plus de 24 h avant l’entrée, puis réservez à nouveau. Un changement de plaque seul ne bloque pas l’accès. Pour un achat via un intermédiaire ou un parking privé, vérifiez les conditions du vendeur.'
+  },
+  {
+    question: 'Mon vol retour est retardé. Comment payer le dépassement ?',
+    answer: 'Sur les parkings officiels, le temps supplémentaire est facturé au tarif en vigueur. Réglez par carte à la borne de sortie avec le ticket « Resaplace » ou au bureau des parkings en gare routière. Pour un parking privé, contactez l’exploitant.'
+  },
+  {
+    question: 'Quelle marge prévoir pour la navette privée ?',
+    answer: 'JT Parking annonce 5 à 10 min de trajet. Chez Air Parking BVA, comptez environ 5 min de trajet et, au retour, 10 à 15 min d’attente après votre appel. Sa fiche TravelCar conseille d’arriver au parking au moins 2 h avant la clôture de l’enregistrement. Confirmez les rotations avec le parking.'
+  },
+  {
+    question: 'Comment les parkings sont-ils sécurisés ?',
+    answer: 'Les P1 à P4 disposent de barrières, d’éclairage et de vidéosurveillance. Dans le privé, vérifiez les horaires de présence du personnel et les garanties. Les conditions de JT Parking prévoient notamment des exclusions en cas de vol ou de dégradation.'
   },
   {
     question: 'Existe-t-il un parking gratuit à l’aéroport de Beauvais ?',
@@ -219,10 +235,20 @@ const faqItems = [
             <NuxtLink to="/paris-beauvais/navette-paris" class="font-semibold text-primary underline hover:no-underline">la navette depuis Paris</NuxtLink>,
             souvent moins chère que la voiture et le parking pour une semaine.
           </li>
+          <li>
+            <strong>Vérifier les conditions d’un parking privé :</strong> horaires de navette, suppléments, remise des clés, sécurité, annulation et retard changent selon l’exploitant. Consultez à titre d’exemples documentés nos fiches
+            <NuxtLink to="/paris-beauvais/avis-jt-parking" class="font-semibold text-primary underline hover:no-underline">JT Parking Beauvais</NuxtLink>
+            et
+            <NuxtLink to="/paris-beauvais/avis-air-parking" class="font-semibold text-primary underline hover:no-underline">Air Parking BVA</NuxtLink>.
+          </li>
         </ul>
       </section>
 
       <FaqAccordion :title="`Questions fréquentes — Parkings Paris-Beauvais (${EDITORIAL_YEAR})`" :items="faqItems" />
+      <p class="mt-4 text-sm">
+        <a class="am-link" href="https://www.aeroportparisbeauvais.com/fileadmin/user_upload/redaction/Passagers/Acces_et_parking/CGV_Navette_et_Parking/CGV_PARKINGS__01102024.pdf" target="_blank" rel="noopener noreferrer">Conditions des parkings officiels (PDF)</a>
+        · <a class="am-link" href="https://jtparkingbeauvais.fr/cgv" target="_blank" rel="noopener noreferrer">CGV de JT Parking</a>
+      </p>
 
       <SiloNavCard current-path="/paris-beauvais/parking" />
     </div>

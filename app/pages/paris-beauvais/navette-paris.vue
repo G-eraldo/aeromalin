@@ -1,9 +1,11 @@
 <script setup>
+import { AFFILIATES } from '#shared/data/affiliates'
+import { OFFICIAL_REL } from '~/config/affiliates'
 import { EDITORIAL_YEAR } from '~/config/site'
 import { calculateAerobusReturnPrice, calculatePrivateParkingEstimate, formatDateFr, formatDuration, formatEur } from '~/utils/calculator'
 
 const bva = useBeauvaisData()
-const verifiedFr = formatDateFr(bva.lastVerified)
+const flibcoActive = AFFILIATES['flibco-bva'].status === 'active'
 const a01 = bva.shuttles.find((s) => s.id === 'aerobus-a01')
 const a04 = bva.shuttles.find((s) => s.id === 'aerobus-a04')
 const flibco = bva.shuttles.find((s) => s.id === 'flibco-paris')
@@ -16,7 +18,7 @@ useAeroSeo({
   image: '/images/og-navette.jpg',
   imageAlt: 'Car navette express Paris – Aéroport de Beauvais devant le terminal',
   schemaType: 'article',
-  dateModified: bva.lastVerified
+  dateModified: '2026-12-19'
 })
 
 const breadcrumbs = [
@@ -35,6 +37,18 @@ const faqItems = [
     question: 'À partir de combien de personnes la voiture devient-elle moins chère que la navette ?',
     answer:
       `Pour une semaine, l’Aérobus reste généralement moins cher jusqu’à 3 adultes (dès 80,10 € A/R à trois), face à un parking privé (~${formatEur(calculatePrivateParkingEstimate(bva.privateParkingEstimate, 7))} estimés pour 7 jours) auquel s’ajoutent le carburant et les 12 € de péage A/R. À 4 adultes, l’écart se joue à quelques euros selon la ligne choisie. À partir de 5 voyageurs, ou à 4 pour un séjour court, la voiture + parking devient fréquemment la solution la plus économique.`
+  },
+  {
+    question: 'Mon billet Aérobus est-il valable à un autre horaire ?',
+    answer: 'À Porte Maillot (A01), le billet en ligne est ouvert pendant 12 mois après l’achat. À La Villette (A04), réservez en ligne pour une date et une heure précises. Les billets sont nominatifs, sans modification ni remboursement hors éventuelle option d’annulation.'
+  },
+  {
+    question: 'Que faire si je manque mon départ Flibco ?',
+    answer: 'Présentez votre billet au personnel. Flibco peut vous accepter gratuitement dans le car suivant selon les places disponibles. Si vous anticipez le retard, vérifiez dans votre réservation le délai d’annulation et les conditions du bon d’achat associés à votre tarif.'
+  },
+  {
+    question: 'Quelle solution si le bus est complet, retardé ou annulé ?',
+    answer: 'À Porte Maillot, vérifiez le prochain départ. Sinon, cherchez une place à La Villette ou à Saint-Denis Université. En cas d’annulation ou de retard important, demandez au transporteur les possibilités de réacheminement ou de remboursement. Si le temps presse, comparez le TER Paris-Nord puis Corolis ou taxi à Beauvais avec un VTC partagé.'
   },
   {
     question: 'Peut-on rejoindre l’aéroport de Beauvais en TER depuis Paris-Nord ?',
@@ -87,7 +101,13 @@ function groupFare(line) {
               <td class="whitespace-nowrap text-muted">
                 ≈ {{ formatDuration(stop.line.durationMin) }}
               </td>
-              <td class="col-span-2 md:col-auto"><AffiliateCTA :affiliate-key="stop.line.affiliateKey" :label="stop.name" :placement="stop.placement" full-width variant="outline" /></td>
+              <td class="col-span-2 md:col-auto">
+                <a v-if="stop.line.id === flibco.id && !flibcoActive" :href="flibco.sourceUrl" target="_blank" :rel="OFFICIAL_REL" class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-surface">
+                  <span>{{ stop.name }}</span>
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3" /></svg>
+                </a>
+                <AffiliateCTA v-else :affiliate-key="stop.line.affiliateKey" :label="stop.name" :placement="stop.placement" full-width variant="outline" />
+              </td>
             </tr>
             <tr v-if="bva.privateTransfers.length">
               <td><b>VTC / transfert privé</b><small>Trajet porte-à-porte</small></td>
@@ -108,8 +128,8 @@ function groupFare(line) {
         <button class="am-link" @click="open = true">Modifier le groupe →</button>
       </div>
       <p class="mt-3 text-xs text-muted">
-        Tarifs du {{ verifiedFr }} ·
-        <a v-for="stop in stops" :key="stop.name" :href="stop.line.sourceUrl" class="am-link mr-2" target="_blank" rel="noopener noreferrer">{{ stop.name }} ↗</a>
+        Tarifs et sources ·
+        <a v-for="stop in stops" :key="stop.name" :href="stop.line.sourceUrl" class="am-link mr-2" target="_blank" rel="noopener noreferrer">{{ stop.name }} ({{ formatDateFr(stop.line.verifiedAt) }}) ↗</a>
       </p>
       <AffiliateDisclosure class="mt-4" />
       <div class="mt-6 flex flex-wrap justify-between gap-3 text-sm">
@@ -207,6 +227,10 @@ function groupFare(line) {
       </section>
 
       <FaqAccordion :title="`Questions fréquentes — Navettes Paris – Beauvais (${EDITORIAL_YEAR})`" :items="faqItems" />
+      <p class="mt-4 text-sm">
+        <a class="am-link" href="https://www.aerobus.fr/tarifs" target="_blank" rel="noopener noreferrer">Validité des billets Aérobus</a>
+        · <a class="am-link" href="https://www.flibco.com/fr/legal-pages/conditions-generales-de-vente" target="_blank" rel="noopener noreferrer">CGV de Flibco</a>
+      </p>
 
       <SiloNavCard current-path="/paris-beauvais/navette-paris" />
     </div>
